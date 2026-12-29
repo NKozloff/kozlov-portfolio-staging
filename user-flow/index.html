@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>User Flow — компонентная система</title>
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="./user-flow.css" />
+  <style>
+    :root {
+      color-scheme: light;
+    }
+
+    body {
+      margin: 0;
+      padding: 48px 32px 96px;
+      background: #ffffff;
+      color: #111111;
+      font-family: var(--uf-font-family);
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    .docs {
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+
+    .docs__eyebrow {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .docs h1 {
+      max-width: 820px;
+      margin: 0 0 16px;
+      font-family: "Singel Portfolio", sans-serif;
+      font-size: clamp(36px, 4vw, 56px);
+      line-height: 0.98;
+      letter-spacing: -0.025em;
+    }
+
+    .docs__lead {
+      max-width: 760px;
+      margin: 0 0 40px;
+      font-size: 18px;
+      line-height: 1.45;
+    }
+
+    .docs__section {
+      display: grid;
+      gap: 20px;
+      padding: 32px 0;
+      border-top: 1px solid #dedede;
+      overflow-x: auto;
+    }
+
+    .docs__section h2 {
+      margin: 0;
+      font-family: "Singel Portfolio", sans-serif;
+      font-size: 28px;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+    }
+
+    .docs__section p {
+      max-width: 720px;
+      margin: 0;
+      color: #555555;
+    }
+
+    .docs__meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .docs__meta code {
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: #f3f3f3;
+      color: #2d2d2d;
+      font: 13px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .docs__example {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      gap: 32px;
+    }
+
+    .docs__example .uf-flow {
+      flex: 0 0 auto;
+    }
+
+    .docs__spec {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <main class="docs">
+    <p class="docs__eyebrow">Тестовая версия · компонентная система</p>
+    <h1>User Flow</h1>
+    <p class="docs__lead">
+      Переиспользуемые компоненты аналитических схем: FlowContainer, FlowNode,
+      FlowConnector, FlowPort и FlowLabel. Схемы собираются из декларативного
+      JSON-описания; HTML-плашки и SVG-коннекторы строятся автоматически и
+      пересчитываются при изменении размеров.
+    </p>
+    <div class="docs__meta">
+      <code>user-flow.css</code>
+      <code>user-flow.js</code>
+      <code>FlowContainer</code>
+      <code>FlowNode</code>
+      <code>FlowConnector</code>
+      <code>FlowPort</code>
+      <code>FlowLabel</code>
+    </div>
+
+    <section class="docs__section">
+      <h2>Прямое соединение и иконка</h2>
+      <p>Основной направленный коннектор, горизонтальный поток слева направо, иконка перед текстом в FlowNode.</p>
+      <div class="docs__example">
+        <figure class="uf-flow" data-uf-flow aria-label="Пример прямого направленного потока">
+          <script type="application/json" data-uf-spec class="docs__spec">
+          {
+            "nodes": [
+              {
+                "id": "request",
+                "label": "Заявка",
+                "icon": "<svg viewBox='0 0 20 20' fill='none' stroke='currentColor' stroke-width='1.6' aria-hidden='true'><path d='M4 10.5l4 4 8-9'/><circle cx='10' cy='10' r='8.25'/></svg>",
+                "row": 0,
+                "column": 0
+              },
+              { "id": "review", "label": "Проверка", "row": 0, "column": 1 },
+              { "id": "done", "label": "Согласовано", "row": 0, "column": 2 }
+            ],
+            "connectors": [
+              { "id": "request-review", "from": "request", "to": "review", "route": "straight" },
+              { "id": "review-done", "from": "review", "to": "done", "route": "straight" }
+            ]
+          }
+          </script>
+        </figure>
+      </div>
+    </section>
+
+    <section class="docs__section">
+      <h2>Разветвление</h2>
+      <p>Два вторичных потока расходятся от одной плашки по ортогональным траекториям со скруглёнными углами.</p>
+      <div class="docs__example">
+        <figure class="uf-flow" data-uf-flow aria-label="Пример разветвления">
+          <script type="application/json" data-uf-spec class="docs__spec">
+          {
+            "nodes": [
+              { "id": "request", "label": "Заявка", "row": 0, "column": 0 },
+              { "id": "check", "label": "Автопроверка", "row": 0, "column": 1 },
+              { "id": "auto-ok", "label": "Одобрено", "row": 0, "column": 2 },
+              { "id": "manual", "label": "Ручной разбор", "row": 1, "column": 2 }
+            ],
+            "connectors": [
+              { "id": "request-check", "from": "request", "to": "check", "route": "straight" },
+              { "id": "check-auto", "from": "check", "to": "auto-ok", "route": "branch" },
+              { "id": "check-manual", "from": "check", "to": "manual", "route": "branch" }
+            ],
+            "labels": [
+              { "connector": "check-auto", "text": "Без замечаний" },
+              { "connector": "check-manual", "text": "Нужна проверка" }
+            ]
+          }
+          </script>
+        </figure>
+      </div>
+    </section>
+
+    <section class="docs__section">
+      <h2>Плавный изгиб и обратная связь</h2>
+      <p>Плавное соединение между разными рядами и возврат secondary-коннектором по нижней направляющей.</p>
+      <div class="docs__example">
+        <figure class="uf-flow" data-uf-flow aria-label="Пример плавного изгиба и обратной связи">
+          <script type="application/json" data-uf-spec class="docs__spec">
+          {
+            "nodes": [
+              { "id": "draft", "label": "Черновик", "row": 0, "column": 0 },
+              { "id": "review", "label": "Согласование", "row": 0, "column": 1 },
+              { "id": "published", "label": "Публикация", "row": 0, "column": 2 },
+              { "id": "rework", "label": "Доработка", "row": 1, "column": 2 }
+            ],
+            "connectors": [
+              { "id": "draft-review", "from": "draft", "to": "review", "route": "straight" },
+              { "id": "review-published", "from": "review", "to": "published", "route": "straight" },
+              { "id": "review-rework", "from": "review", "to": "rework", "route": "curved", "label": "Нужны правки" },
+              { "id": "rework-draft", "from": "rework", "to": "draft", "route": "loop", "side": "bottom", "variant": "secondary", "label": "Вернуть на доработку" }
+            ]
+          }
+          </script>
+        </figure>
+      </div>
+    </section>
+
+    <section class="docs__section">
+      <h2>Ненаправленная связь с круглыми точками</h2>
+      <p>Коннектор без стрелки: FlowPort на обоих концах линии, цвет наследуется от варианта коннектора.</p>
+      <div class="docs__example">
+        <figure class="uf-flow" data-uf-flow aria-label="Пример ненаправленной связи">
+          <script type="application/json" data-uf-spec class="docs__spec">
+          {
+            "nodes": [
+              { "id": "event", "label": "Событие", "row": 0, "column": 0 },
+              { "id": "state", "label": "Состояние", "row": 0, "column": 1 }
+            ],
+            "connectors": [
+              { "id": "event-state", "from": "event", "to": "state", "route": "straight", "markers": "undirected", "label": "Связь без направления" }
+            ]
+          }
+          </script>
+        </figure>
+      </div>
+    </section>
+
+    <section class="docs__section">
+      <h2>Secondary-вариант основного коннектора</h2>
+      <p>Вторичный коннектор использует тот же компонент и наследует форму, меняя только цвет линии, точек и подписи.</p>
+      <div class="docs__example">
+        <figure class="uf-flow" data-uf-flow aria-label="Пример основного и secondary-коннектора">
+          <script type="application/json" data-uf-spec class="docs__spec">
+          {
+            "nodes": [
+              { "id": "source", "label": "Источник", "row": 0, "column": 0 },
+              { "id": "primary", "label": "Основной сценарий", "row": 0, "column": 1 },
+              { "id": "secondary", "label": "Альтернативный сценарий", "row": 1, "column": 1 }
+            ],
+            "connectors": [
+              { "id": "source-primary", "from": "source", "to": "primary", "route": "straight", "label": "Основной" },
+              { "id": "source-secondary", "from": "source", "to": "secondary", "route": "branch", "variant": "secondary", "label": "Вторичный" }
+            ]
+          }
+          </script>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <script src="./user-flow.js" defer></script>
+</body>
+</html>

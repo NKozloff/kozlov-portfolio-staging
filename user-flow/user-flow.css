@@ -1,0 +1,213 @@
+/* ============================================================
+   User Flow — reusable analytical diagram components
+   FlowContainer / FlowNode / FlowConnector / FlowPort / FlowLabel
+
+   All visual decisions live in the --uf-* token set below. Existing
+   global design-system tokens are read as fallbacks, never redefined.
+   ============================================================ */
+
+:root {
+  /* Typography — P1 from the design system (fallback keeps staging compatible). */
+  --uf-font-family: var(--p1-font-family, "Arial Portfolio", Arial, sans-serif);
+  --uf-font-size: var(--p1-font-size, var(--text-size, 1rem));
+  --uf-font-weight: var(--p1-font-weight, 400);
+  --uf-line-height: var(--p1-line-height, 1.4);
+  --uf-letter-spacing: var(--p1-letter-spacing, 0);
+
+  /* FlowContainer */
+  --uf-container-bg: #f3f3f3;
+  --uf-container-radius: var(--card-radius, 12px);
+  --uf-container-padding-block: 56px;
+  --uf-container-padding-inline: 32px;
+  --uf-flow-column-gap: 72px;
+  --uf-flow-row-gap: 56px;
+
+  /* FlowNode */
+  --uf-node-bg: #ffffff;
+  --uf-node-color: #000000;
+  --uf-node-height: 57px;
+  --uf-node-padding-inline: 24px;
+  --uf-node-radius: 8px;
+  --uf-node-icon-size: 20px;
+  --uf-node-icon-gap: 12px;
+
+  /* FlowConnector / FlowPort */
+  --uf-connector-primary-color: #2d2d2d;
+  --uf-connector-secondary-color: #b4b4b4;
+  --uf-connector-stroke-width: 2px;
+  --uf-connector-port-radius: 4px;
+  --uf-connector-port-fill: var(--uf-container-bg);
+  --uf-connector-arrow-length: 10px;
+  --uf-connector-arrow-width: 8px;
+  --uf-connector-corner-radius: 12px;
+  --uf-connector-curve-min: 48px;
+
+  /* FlowLabel */
+  --uf-label-gap: 8px;
+
+  /* FlowConnector loop routing */
+  --uf-loop-rail-offset: 16px;
+}
+
+/* ------------------------------------------------------------
+   FlowContainer
+   Sizes itself to the grid of nodes; labels and routes live in
+   the container padding, so loops never increase its outer box.
+   ------------------------------------------------------------ */
+.uf-flow {
+  /* Derived locally so an instance-level --uf-container-bg override also
+     updates the "unfilled" FlowPort fill. */
+  --uf-connector-port-fill: var(--uf-container-bg);
+
+  position: relative;
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0;
+  padding: var(--uf-container-padding-block) var(--uf-container-padding-inline);
+  box-sizing: border-box;
+  border-radius: var(--uf-container-radius);
+  background: var(--uf-container-bg);
+  color: var(--uf-node-color);
+  font-family: var(--uf-font-family);
+  font-size: var(--uf-font-size);
+  font-weight: var(--uf-font-weight);
+  line-height: var(--uf-line-height);
+  letter-spacing: var(--uf-letter-spacing);
+  -webkit-font-smoothing: antialiased;
+}
+
+.uf-flow__stage {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(var(--uf-flow-columns, 1), max-content);
+  grid-template-rows: repeat(var(--uf-flow-rows, 1), var(--uf-node-height));
+  column-gap: var(--uf-flow-column-gap);
+  row-gap: var(--uf-flow-row-gap);
+  align-items: center;
+  justify-items: center;
+  width: max-content;
+  margin: 0;
+}
+
+.uf-flow__edges {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* ------------------------------------------------------------
+   FlowNode
+   ------------------------------------------------------------ */
+.uf-node {
+  display: inline-flex;
+  grid-row: var(--uf-node-row);
+  grid-column: var(--uf-node-column);
+  align-items: center;
+  justify-content: center;
+  gap: var(--uf-node-icon-gap);
+  box-sizing: border-box;
+  width: max-content;
+  height: var(--uf-node-height);
+  padding: 0 var(--uf-node-padding-inline);
+  border-radius: var(--uf-node-radius);
+  background: var(--uf-node-bg);
+  color: var(--uf-node-color);
+  font: inherit;
+  letter-spacing: inherit;
+  white-space: nowrap;
+}
+
+.uf-node__icon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: var(--uf-node-icon-size);
+  height: var(--uf-node-icon-size);
+  color: currentColor;
+}
+
+.uf-node__icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.uf-node__label {
+  display: block;
+}
+
+/* ------------------------------------------------------------
+   FlowConnector + FlowPort
+   Secondary is a variant of the same component, driven by the
+   shared --uf-connector-color custom property.
+   ------------------------------------------------------------ */
+.uf-connector {
+  --uf-connector-color: var(--uf-connector-primary-color);
+}
+
+.uf-connector[data-variant="secondary"] {
+  --uf-connector-color: var(--uf-connector-secondary-color);
+}
+
+.uf-connector__line {
+  fill: none;
+  stroke: var(--uf-connector-color);
+  stroke-width: var(--uf-connector-stroke-width);
+  stroke-linecap: butt;
+  stroke-linejoin: round;
+}
+
+.uf-port {
+  fill: var(--uf-connector-port-fill);
+  stroke: var(--uf-connector-color);
+  stroke-width: var(--uf-connector-stroke-width);
+}
+
+.uf-connector__arrow {
+  fill: var(--uf-connector-color);
+  stroke: none;
+}
+
+/* ------------------------------------------------------------
+   FlowLabel
+   Color follows the connector variant; geometry is placed by JS
+   outside nodes, connector lines and other labels.
+   ------------------------------------------------------------ */
+.uf-label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  display: block;
+  margin: 0;
+  padding: 0;
+  color: var(--uf-connector-primary-color);
+  font-family: var(--uf-font-family);
+  font-size: var(--uf-font-size);
+  font-weight: var(--uf-font-weight);
+  line-height: var(--uf-line-height);
+  letter-spacing: var(--uf-letter-spacing);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.uf-label[data-variant="secondary"] {
+  color: var(--uf-connector-secondary-color);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .uf-flow,
+  .uf-node,
+  .uf-label {
+    transition: none !important;
+    animation: none !important;
+  }
+}
