@@ -14,7 +14,7 @@
     <link rel="icon" type="image/png" sizes="192x192" href="../favicon-192.png?v=240" />
     <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png?v=240" />
     <link rel="preload" as="image" href="../assets/echo-cover-v298.png" />
-<link rel="stylesheet" href="../styles.css?v=434-case-rhythm" />
+<link rel="stylesheet" href="../styles.css?v=435-no-anchor-nav" />
   <style>
 /* ECHO tables: keep the existing 720px editorial grid and safe wrapping. */
 .core-page.echo-page .case-body .case-outline-table-wrap {
@@ -79,18 +79,17 @@ body.core-page.echo-page .case-body :is(
 
 /* ECHO gallery image sizing. The Image Frame owns the frame itself. */
 body.core-page.echo-page .case-body .echo-desktop-gallery {
-  --echo2-nav-space: calc(2.533333rem + 24px + 24px);
   --echo2-label-space: 0px;
   --echo2-viewport-media-height: max(
     120px,
-    calc(100svh - var(--image-frame-padding) - var(--image-frame-padding) - var(--echo2-nav-space) - var(--echo2-label-space))
+    calc(100svh - var(--image-frame-padding) - var(--image-frame-padding) - var(--echo2-label-space))
   );
 }
 @supports (height: 100dvh) {
   body.core-page.echo-page .case-body .echo-desktop-gallery {
     --echo2-viewport-media-height: max(
       120px,
-      calc(100dvh - var(--image-frame-padding) - var(--image-frame-padding) - var(--echo2-nav-space) - var(--echo2-label-space))
+      calc(100dvh - var(--image-frame-padding) - var(--image-frame-padding) - var(--echo2-label-space))
     );
   }
 }
@@ -231,11 +230,11 @@ body.core-page.echo-page .case-body .echo-desktop-gallery img.echo-desktop-galle
       <img src="../assets/icon-close.svg" alt="" width="24" height="24" />
     </a>
 
-    <div class="case-body"><section class="case-section"><div class="content-group"><div class="semantic-block semantic-block--headed" id="anchor-task" data-nav-anchor="task"><div class="case-section__header"><p class="case-section__label">Проблема</p><h2 class="case-heading">Бизнес-концепция существовала, но продукт не был сформирован</h2></div><div class="semantic-block__body case-article-copy"><p>У заказчика не было определённой архитектуры, функционального состава и пользовательских сценариев платформы.</p></div></div><div class="semantic-block semantic-block--headed"><div class="case-section__header"><p class="case-section__label">Задача</p><h2 class="case-heading">Спроектировать MVP с учётом бизнес-модели, сроков и бюджета</h2></div><div class="semantic-block__body case-article-copy"><p>Дополнительно — подготовить продукт к демонстрации потенциальным клиентам.</p></div></div></div></section><section class="case-section"><div class="content-group"><div class="semantic-block semantic-block--headed" id="anchor-discovery" data-nav-anchor="discovery"><div class="case-section__header"><p class="case-section__label">Discovery</p><h2 class="case-heading">Платформа объединяет две аудитории с разными целями и моделями поведения</h2></div><div class="semantic-block__body case-article-copy"><div class="case-outline-table-wrap"><table class="case-outline-table"><thead><tr><th scope="col">Бизнес</th><th scope="col">Блогеры</th></tr></thead><tbody><tr><td>Менеджеры ресторанов, которым необходимо управлять продвижением с минимумом ручных операций.</td><td>Авторы контента, заинтересованные в бартерных предложениях без сложных согласований и лишней коммуникации.</td></tr></tbody></table></div></div></div><div class="semantic-block semantic-block--headed"><div class="case-section__header"><h2 class="case-heading">Определил ключевые задачи обеих аудиторий</h2></div><div class="semantic-block__body case-article-copy"><div class="case-outline-table-wrap"><table class="case-outline-table"><thead><tr><th scope="col">Бизнес</th><th scope="col">Блогеры</th></tr></thead><tbody>
+    <div class="case-body"><section class="case-section"><div class="content-group"><div class="semantic-block semantic-block--headed" id="anchor-task"><div class="case-section__header"><p class="case-section__label">Проблема</p><h2 class="case-heading">Бизнес-концепция существовала, но продукт не был сформирован</h2></div><div class="semantic-block__body case-article-copy"><p>У заказчика не было определённой архитектуры, функционального состава и пользовательских сценариев платформы.</p></div></div><div class="semantic-block semantic-block--headed"><div class="case-section__header"><p class="case-section__label">Задача</p><h2 class="case-heading">Спроектировать MVP с учётом бизнес-модели, сроков и бюджета</h2></div><div class="semantic-block__body case-article-copy"><p>Дополнительно — подготовить продукт к демонстрации потенциальным клиентам.</p></div></div></div></section><section class="case-section"><div class="content-group"><div class="semantic-block semantic-block--headed" id="anchor-discovery"><div class="case-section__header"><p class="case-section__label">Discovery</p><h2 class="case-heading">Платформа объединяет две аудитории с разными целями и моделями поведения</h2></div><div class="semantic-block__body case-article-copy"><div class="case-outline-table-wrap"><table class="case-outline-table"><thead><tr><th scope="col">Бизнес</th><th scope="col">Блогеры</th></tr></thead><tbody><tr><td>Менеджеры ресторанов, которым необходимо управлять продвижением с минимумом ручных операций.</td><td>Авторы контента, заинтересованные в бартерных предложениях без сложных согласований и лишней коммуникации.</td></tr></tbody></table></div></div></div><div class="semantic-block semantic-block--headed"><div class="case-section__header"><h2 class="case-heading">Определил ключевые задачи обеих аудиторий</h2></div><div class="semantic-block__body case-article-copy"><div class="case-outline-table-wrap"><table class="case-outline-table"><thead><tr><th scope="col">Бизнес</th><th scope="col">Блогеры</th></tr></thead><tbody>
 <tr><td>Запуск кампаний и подбор участников</td><td>Получение и оценка предложений</td></tr>
 <tr><td>Контроль сроков и этапов коллабораций</td><td>Выполнение условий сотрудничества</td></tr>
 <tr><td>Проверка и согласование материалов</td><td>Отправка материалов и получение обратной связи</td></tr>
-</tbody></table></div></div></div><div class="semantic-block"><div class="semantic-block__body case-article-copy"><p class="case-highlight"><span class="case-conclusion-mark">Связать задачи обеих аудиторий в единый рабочий цикл — от запуска кампании до публикации.</span></p></div></div><div class="semantic-block semantic-block--headed"><div class="case-section__header"><h2 class="case-heading">Сфокусировал MVP на полном рабочем цикле</h2></div><div class="semantic-block__body case-article-copy"><p>В первую версию включил только функциональность, необходимую для взаимодействия обеих аудиторий — от создания кампании до согласования публикации.</p></div></div></div></section><div class="scenario-group"><section class="case-section" id="anchor-ux" data-nav-anchor="approval"><div class="case-section__header"><p class="case-section__label">Согласование</p><h2 class="case-heading">Начал проектирование с ключевого сценария — согласования видеоматериалов</h2></div><div class="content-group"><div class="semantic-block"><div class="semantic-block__body case-article-copy"><p>Согласование — регулярно повторяющаяся задача менеджера, которую необходимо выполнять с минимумом операционных действий.</p><p>Сравнил удачные и неудачные реализации работы с видеоматериалами в существующих на рынке сервисах и выделил общий принцип эффективных решений.</p></div></div><div class="semantic-block"><div class="semantic-block__body case-article-copy"><p class="case-highlight"><span class="case-conclusion-mark">Взял за основу принцип непрерывного согласования — просмотр материала и выполнение целевых действий в рамках одного рабочего пространства без лишних переходов.</span></p></div></div><div class="semantic-block"><div class="semantic-block__body case-article-copy"><p>На основе требований заказчика и анализа рыночных решений сформировал критерии качества проектирования MVP, которые легли в основу интерфейса:</p><ul class="core-intro__value core-tracker-intro__value-list">
+</tbody></table></div></div></div><div class="semantic-block"><div class="semantic-block__body case-article-copy"><p class="case-highlight"><span class="case-conclusion-mark">Связать задачи обеих аудиторий в единый рабочий цикл — от запуска кампании до публикации.</span></p></div></div><div class="semantic-block semantic-block--headed"><div class="case-section__header"><h2 class="case-heading">Сфокусировал MVP на полном рабочем цикле</h2></div><div class="semantic-block__body case-article-copy"><p>В первую версию включил только функциональность, необходимую для взаимодействия обеих аудиторий — от создания кампании до согласования публикации.</p></div></div></div></section><div class="scenario-group"><section class="case-section" id="anchor-ux"><div class="case-section__header"><p class="case-section__label">Согласование</p><h2 class="case-heading">Начал проектирование с ключевого сценария — согласования видеоматериалов</h2></div><div class="content-group"><div class="semantic-block"><div class="semantic-block__body case-article-copy"><p>Согласование — регулярно повторяющаяся задача менеджера, которую необходимо выполнять с минимумом операционных действий.</p><p>Сравнил удачные и неудачные реализации работы с видеоматериалами в существующих на рынке сервисах и выделил общий принцип эффективных решений.</p></div></div><div class="semantic-block"><div class="semantic-block__body case-article-copy"><p class="case-highlight"><span class="case-conclusion-mark">Взял за основу принцип непрерывного согласования — просмотр материала и выполнение целевых действий в рамках одного рабочего пространства без лишних переходов.</span></p></div></div><div class="semantic-block"><div class="semantic-block__body case-article-copy"><p>На основе требований заказчика и анализа рыночных решений сформировал критерии качества проектирования MVP, которые легли в основу интерфейса:</p><ul class="core-intro__value core-tracker-intro__value-list">
 <li>Закрытие ключевых JTBD без избыточной функциональности.</li>
 <li>Минимум действий для выполнения регулярных задач.</li>
 <li>Выполнение задач без потери контекста и лишних переходов.</li>
@@ -246,7 +245,7 @@ body.core-page.echo-page .case-body .echo-desktop-gallery img.echo-desktop-galle
   <div class="echo-desktop-gallery__item image-frame__item">
     <img class="echo-desktop-gallery__image image-frame__image" src="../assets/echo-collaboration-review-v300.png" width="2048" height="1200" alt="Рабочий режим коллаборации ECHO с проверкой Reels и быстрым согласованием" loading="lazy" decoding="async">
   </div>
-</div></section><section class="case-section" id="anchor-campaign-create" data-nav-anchor="campaign-create"><div class="case-section__header"><p class="case-section__label">Создание кампании</p><h2 class="case-heading">Адаптировал создание рекламных кампаний под пользователей без опыта в SMM</h2></div><div class="content-group"><div class="semantic-block"><div class="semantic-block__body case-article-copy"><p>При анализе специфики работы менеджера ресторана выделил потенциальные сложности:</p><ul class="core-intro__value core-tracker-intro__value-list">
+</div></section><section class="case-section" id="anchor-campaign-create"><div class="case-section__header"><p class="case-section__label">Создание кампании</p><h2 class="case-heading">Адаптировал создание рекламных кампаний под пользователей без опыта в SMM</h2></div><div class="content-group"><div class="semantic-block"><div class="semantic-block__body case-article-copy"><p>При анализе специфики работы менеджера ресторана выделил потенциальные сложности:</p><ul class="core-intro__value core-tracker-intro__value-list">
 <li>Выбор подходящей рекламной задачи.</li>
 <li>Составление технического задания для блогера.</li>
 <li>Ограниченное время на настройку кампании.</li>
@@ -267,7 +266,7 @@ body.core-page.echo-page .case-body .echo-desktop-gallery img.echo-desktop-galle
               <div class="echo-desktop-gallery__label image-frame__caption">Шаг 2</div>
               <img class="echo-desktop-gallery__image image-frame__image" src="../assets/echo-campaign-data-v283.png" width="2048" height="1216" alt="Заполнение данных новой кампании в ECHO" loading="lazy" decoding="async">
             </div>
-          </div></section><section class="case-section" id="anchor-blogger-matching" data-nav-anchor="matching"><div class="case-section__header"><p class="case-section__label">Подбор блогеров</p><h2 class="case-heading">Выявил бутылочное горлышко в сценарии подбора блогеров</h2></div><div class="content-group"><div class="semantic-block"><div class="semantic-block__body case-article-copy"><p>При анализе рыночных решений выявил прямую зависимость между количеством откликов и операционной нагрузкой на менеджера: каждый новый отклик требует ручной проверки кандидата.</p><div class="case-outline-table-wrap"><table class="case-outline-table"><thead><tr><th scope="col">Ручной подбор</th><th scope="col">Автоматический подбор</th></tr></thead><tbody><tr><td>Менеджер самостоятельно обрабатывает заявки.</td><td>Система подбирает участников по заданным условиям и отправляет им предложения.</td></tr></tbody></table></div></div></div><div class="semantic-block"><div class="semantic-block__body case-article-copy"><p class="case-highlight"><span class="case-conclusion-mark">Автоматический подбор позволяет масштабировать количество коллабораций без пропорционального роста операционной нагрузки.</span></p></div></div><div class="semantic-block"><div class="semantic-block__body case-article-copy"><p>Для подбора используются данные о соцсетях, указанные блогером в профиле:</p><ul class="core-intro__value core-tracker-intro__value-list">
+          </div></section><section class="case-section" id="anchor-blogger-matching"><div class="case-section__header"><p class="case-section__label">Подбор блогеров</p><h2 class="case-heading">Выявил бутылочное горлышко в сценарии подбора блогеров</h2></div><div class="content-group"><div class="semantic-block"><div class="semantic-block__body case-article-copy"><p>При анализе рыночных решений выявил прямую зависимость между количеством откликов и операционной нагрузкой на менеджера: каждый новый отклик требует ручной проверки кандидата.</p><div class="case-outline-table-wrap"><table class="case-outline-table"><thead><tr><th scope="col">Ручной подбор</th><th scope="col">Автоматический подбор</th></tr></thead><tbody><tr><td>Менеджер самостоятельно обрабатывает заявки.</td><td>Система подбирает участников по заданным условиям и отправляет им предложения.</td></tr></tbody></table></div></div></div><div class="semantic-block"><div class="semantic-block__body case-article-copy"><p class="case-highlight"><span class="case-conclusion-mark">Автоматический подбор позволяет масштабировать количество коллабораций без пропорционального роста операционной нагрузки.</span></p></div></div><div class="semantic-block"><div class="semantic-block__body case-article-copy"><p>Для подбора используются данные о соцсетях, указанные блогером в профиле:</p><ul class="core-intro__value core-tracker-intro__value-list">
 <li>Социальные сети.</li>
 <li>Количество подписчиков.</li>
 <li>Показатель вовлечённости (IR).</li>
@@ -275,7 +274,7 @@ body.core-page.echo-page .case-body .echo-desktop-gallery img.echo-desktop-galle
             <div class="echo-desktop-gallery__item image-frame__item">
               <img class="echo-desktop-gallery__image image-frame__image" src="../assets/echo-campaign-running-v285.png" width="2048" height="1216" alt="Список кампаний ECHO с активным подбором блогеров" loading="lazy" decoding="async">
             </div>
-          </div></section><section class="case-section" id="anchor-campaign-page" data-nav-anchor="campaign-page"><div class="case-section__header"><p class="case-section__label">Страница кампании</p><h2 class="case-heading">Сфокусировал рабочее пространство на задачах, а не на данных</h2></div><div class="content-group"><div class="semantic-block"><div class="semantic-block__body case-article-copy"><p>Построил архитектуру продукта вокруг компании, чтобы сохранить рабочий контекст и исключить необходимость постоянно фильтровать данные разных компаний.</p><p>При проектировании страницы кампании опирался на частотность обращения к информации:</p><div class="case-outline-table-wrap"><table class="case-outline-table"><thead><tr><th scope="col">Приоритет</th><th scope="col">Содержание</th></tr></thead><tbody>
+          </div></section><section class="case-section" id="anchor-campaign-page"><div class="case-section__header"><p class="case-section__label">Страница кампании</p><h2 class="case-heading">Сфокусировал рабочее пространство на задачах, а не на данных</h2></div><div class="content-group"><div class="semantic-block"><div class="semantic-block__body case-article-copy"><p>Построил архитектуру продукта вокруг компании, чтобы сохранить рабочий контекст и исключить необходимость постоянно фильтровать данные разных компаний.</p><p>При проектировании страницы кампании опирался на частотность обращения к информации:</p><div class="case-outline-table-wrap"><table class="case-outline-table"><thead><tr><th scope="col">Приоритет</th><th scope="col">Содержание</th></tr></thead><tbody>
 <tr><td><strong>Высокий</strong></td><td>Задачи, требующие внимания менеджера.</td></tr>
 <tr><td><strong>Средний</strong></td><td>Состояние кампании и ход подбора блогеров.</td></tr>
 <tr><td><strong>Низкий</strong></td><td>Условия кампании и справочная информация.</td></tr>
@@ -283,7 +282,7 @@ body.core-page.echo-page .case-body .echo-desktop-gallery img.echo-desktop-galle
             <div class="echo-desktop-gallery__item image-frame__item">
               <img class="echo-desktop-gallery__image image-frame__image" src="../assets/echo-company-page-v288.png" width="2048" height="1351" alt="Страница компании ECHO с быстрым переходом к коллаборациям" loading="lazy" decoding="async">
             </div>
-          </div></section><section class="case-section" id="anchor-registration" data-nav-anchor="registration"><div class="case-section__header"><p class="case-section__label">Регистрация и профиль</p><h2 class="case-heading">Разделил первый вход в продукт на две самостоятельные задачи</h2></div><div class="content-group"><div class="semantic-block"><div class="semantic-block__body case-article-copy"><p>Заложил ролевую логику уже на этапе регистрации. Дальнейший сценарий зависит от выбранной роли:</p><div class="case-outline-table-wrap"><table class="case-outline-table"><thead><tr><th scope="col">Бизнес</th><th scope="col">Блогеры</th></tr></thead><tbody>
+          </div></section><section class="case-section" id="anchor-registration"><div class="case-section__header"><p class="case-section__label">Регистрация и профиль</p><h2 class="case-heading">Разделил первый вход в продукт на две самостоятельные задачи</h2></div><div class="content-group"><div class="semantic-block"><div class="semantic-block__body case-article-copy"><p>Заложил ролевую логику уже на этапе регистрации. Дальнейший сценарий зависит от выбранной роли:</p><div class="case-outline-table-wrap"><table class="case-outline-table"><thead><tr><th scope="col">Бизнес</th><th scope="col">Блогеры</th></tr></thead><tbody>
 <tr><td>Регистрация</td><td>Регистрация</td></tr>
 <tr><td>Добавление информации о компании</td><td>Заполнение профиля и данных о соцсетях</td></tr>
 <tr><td>Создание кампании</td><td>Получение предложений</td></tr>
@@ -301,7 +300,7 @@ body.core-page.echo-page .case-body .echo-desktop-gallery img.echo-desktop-galle
             <div class="echo-desktop-gallery__item image-frame__item">
               <img class="echo-desktop-gallery__image image-frame__image" src="../assets/echo-company-registration-v277.png" width="2048" height="1274" alt="Экран добавления компании в ECHO" loading="lazy" decoding="async">
             </div>
-          </div></section></div><section class="case-section" id="anchor-ui" data-nav-anchor="ui"><div class="case-section__header"><p class="case-section__label">Дизайн-система</p><h2 class="case-heading">Определил визуальные принципы интерфейса</h2></div><div class="content-group"><div class="semantic-block"><div class="semantic-block__body case-article-copy"><p>На старте проекта у заказчика был логотип, но отсутствовал сформированный фирменный стиль.</p><p>При формировании визуальной концепции опирался на три исходных условия:</p><div class="case-outline-table-wrap"><table class="case-outline-table"><colgroup><col style="width: 34%"><col style="width: 66%"></colgroup><thead><tr><th scope="col">Исходные условия</th><th scope="col">Описание</th></tr></thead><tbody>
+          </div></section></div><section class="case-section" id="anchor-ui"><div class="case-section__header"><p class="case-section__label">Дизайн-система</p><h2 class="case-heading">Определил визуальные принципы интерфейса</h2></div><div class="content-group"><div class="semantic-block"><div class="semantic-block__body case-article-copy"><p>На старте проекта у заказчика был логотип, но отсутствовал сформированный фирменный стиль.</p><p>При формировании визуальной концепции опирался на три исходных условия:</p><div class="case-outline-table-wrap"><table class="case-outline-table"><colgroup><col style="width: 34%"><col style="width: 66%"></colgroup><thead><tr><th scope="col">Исходные условия</th><th scope="col">Описание</th></tr></thead><tbody>
 <tr><td><strong>Требования заказчика</strong></td><td>Яркий, динамичный визуальный образ, передающий характер рекламной индустрии.</td></tr>
 <tr><td><strong>Специфика аудитории</strong></td><td>Ориентация на молодых предпринимателей, маркетологов, SMM-специалистов и авторов контента.</td></tr>
 <tr><td><strong>Назначение продукта</strong></td><td>Профессиональный инструмент для регулярной операционной работы.</td></tr>
@@ -309,34 +308,13 @@ body.core-page.echo-page .case-body .echo-desktop-gallery img.echo-desktop-galle
 <tr><td><strong>Простота восприятия</strong></td><td>Крупная типографика, свободное пространство и привычные паттерны взаимодействия.</td></tr>
 <tr><td><strong>Визуальная иерархия</strong></td><td>Монохромная основа и оранжевые акценты на ключевых действиях.</td></tr>
 <tr><td><strong>Характер бренда</strong></td><td>Энергичная промографика и акцентная типографика в имиджевых зонах интерфейса.</td></tr>
-</tbody></table></div></div></div></div></section><section class="case-section" id="anchor-presentation" data-nav-anchor="presentation"><div class="case-section__header"><p class="case-section__label">Презентация</p><h2 class="case-heading">Применил продуктовый подход к подготовке презентации</h2></div><div class="content-group"><div class="semantic-block"><div class="semantic-block__body case-article-copy"><p>Рассмотрел презентацию как самостоятельный инструмент продаж со своей аудиторией, задачами и контекстом использования.</p><p>Перед разработкой определил ключевые требования:</p><div class="case-outline-table-wrap"><table class="case-outline-table"><colgroup><col style="width: 34%"><col style="width: 66%"></colgroup><thead><tr><th scope="col">Критерий</th><th scope="col">Что учитывал</th></tr></thead><tbody>
+</tbody></table></div></div></div></div></section><section class="case-section" id="anchor-presentation"><div class="case-section__header"><p class="case-section__label">Презентация</p><h2 class="case-heading">Применил продуктовый подход к подготовке презентации</h2></div><div class="content-group"><div class="semantic-block"><div class="semantic-block__body case-article-copy"><p>Рассмотрел презентацию как самостоятельный инструмент продаж со своей аудиторией, задачами и контекстом использования.</p><p>Перед разработкой определил ключевые требования:</p><div class="case-outline-table-wrap"><table class="case-outline-table"><colgroup><col style="width: 34%"><col style="width: 66%"></colgroup><thead><tr><th scope="col">Критерий</th><th scope="col">Что учитывал</th></tr></thead><tbody>
 <tr><td><strong>Целевая аудитория</strong></td><td>Собственники ресторанов и руководители, принимающие решение о подключении платформы.</td></tr>
 <tr><td><strong>Мотивация аудитории</strong></td><td>Бизнес-ценность продукта и его применимость в операционной работе.</td></tr>
 <tr><td><strong>Контекст использования</strong></td><td>Онлайн-встречи и очные переговоры.</td></tr>
 <tr><td><strong>Глубина повествования</strong></td><td>Отбор ключевых сценариев вместо демонстрации всей функциональности.</td></tr>
 <tr><td><strong>Формат демонстрации</strong></td><td>Выбор между статичными интерфейсами и интерактивными прототипами.</td></tr>
 </tbody></table></div></div></div><div class="semantic-block"><div class="semantic-block__body case-article-copy"><p class="case-highlight"><span class="case-conclusion-mark">В основу повествования заложил демонстрацию бизнес-ценности, а не возможностей интерфейса.</span></p></div></div></div></section></div>
-
-    <nav class="core-nav" aria-label="Разделы кейса" aria-hidden="true" inert>
-      <ul class="core-nav__list">
-        <li><a class="core-nav__link" href="#anchor-task" data-nav-key="task" aria-current="location">Задача</a></li>
-        <li><a class="core-nav__link" href="#anchor-discovery" data-nav-key="discovery">Discovery</a></li>
-        <li class="core-nav__scenarios">
-          <button class="core-nav__toggle" type="button" aria-expanded="false" aria-controls="echo2-nav-scenario-links">
-            Сценарии <span class="core-nav__chevron" aria-hidden="true"></span>
-          </button>
-          <ul class="core-nav__submenu" id="echo2-nav-scenario-links" aria-label="Сценарии" hidden>
-            <li><a class="core-nav__link core-nav__sublink" href="#anchor-ux" data-nav-key="approval">Согласование</a></li>
-            <li><a class="core-nav__link core-nav__sublink" href="#anchor-campaign-create" data-nav-key="campaign-create">Создание кампании</a></li>
-            <li><a class="core-nav__link core-nav__sublink" href="#anchor-blogger-matching" data-nav-key="matching">Подбор блогеров</a></li>
-            <li><a class="core-nav__link core-nav__sublink" href="#anchor-campaign-page" data-nav-key="campaign-page">Страница кампании</a></li>
-            <li><a class="core-nav__link core-nav__sublink" href="#anchor-registration" data-nav-key="registration">Регистрация и профиль</a></li>
-          </ul>
-        </li>
-        <li><a class="core-nav__link" href="#anchor-ui" data-nav-key="ui">Дизайн-система</a></li>
-        <li><a class="core-nav__link" href="#anchor-presentation" data-nav-key="presentation">Презентация</a></li>
-      </ul>
-    </nav>
 
     <main class="mobile-note">
       <div class="mobile-note__content">
@@ -345,156 +323,5 @@ body.core-page.echo-page .case-body .echo-desktop-gallery img.echo-desktop-galle
       </div>
     </main>
 
-    <script>
-      (() => {
-        const intro = document.querySelector(".core-intro");
-        const nav = document.querySelector(".core-nav");
-        const links = [...nav.querySelectorAll(".core-nav__link")];
-        const scenarioToggle = nav.querySelector(".core-nav__toggle");
-        const scenarioContainer = nav.querySelector(".core-nav__scenarios");
-        const scenarioSubmenu = nav.querySelector(".core-nav__submenu");
-        const scenarioKeys = new Set(["approval", "campaign-create", "matching", "campaign-page", "registration"]);
-
-        const setScenarioMenuOpen = (open) => {
-          scenarioSubmenu.hidden = !open;
-          scenarioToggle.setAttribute("aria-expanded", String(open));
-        };
-        setScenarioMenuOpen(false);
-        window.addEventListener("pageshow", () => setScenarioMenuOpen(false));
-
-        const anchors = links
-          .map((link) => {
-            const href = link.getAttribute("href");
-            const target = href ? document.querySelector(href) : null;
-            return target ? { link, target, key: link.dataset.navKey } : null;
-          })
-          .filter(Boolean);
-
-        const rootFontSize = () =>
-          parseFloat(getComputedStyle(document.documentElement).fontSize);
-        const anchorOffset = () => rootFontSize() * 6.912;
-
-        let frameId = 0;
-        let pendingNavigation = null;
-
-        const setActive = (key) => {
-          for (const item of anchors) {
-            if (item.key === key) {
-              item.link.setAttribute("aria-current", "location");
-            } else {
-              item.link.removeAttribute("aria-current");
-            }
-          }
-          scenarioToggle.classList.toggle("is-current", scenarioKeys.has(key));
-        };
-
-        const updateNavigation = () => {
-          const isVisible = intro.getBoundingClientRect().bottom <= 0;
-          nav.classList.toggle("is-visible", isVisible);
-          nav.setAttribute("aria-hidden", String(!isVisible));
-          nav.inert = !isVisible;
-
-          if (pendingNavigation) {
-            setActive(pendingNavigation.key);
-
-            if (Math.abs(window.scrollY - pendingNavigation.top) <= 2) {
-              pendingNavigation = null;
-            }
-
-            frameId = 0;
-            return;
-          }
-
-          const activationLine = anchorOffset() + 2;
-          let currentKey = anchors[0]?.key || "task";
-
-          for (const item of anchors) {
-            if (item.target.getBoundingClientRect().top <= activationLine) {
-              currentKey = item.key;
-            }
-          }
-
-          const reachedCaseEnd =
-            window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4;
-
-          if (reachedCaseEnd) {
-            currentKey = anchors[anchors.length - 1]?.key || "task";
-          }
-
-          setActive(currentKey);
-          frameId = 0;
-        };
-
-        const scheduleUpdate = () => {
-          if (frameId) return;
-          frameId = window.requestAnimationFrame(updateNavigation);
-        };
-
-        scenarioToggle.addEventListener("click", () => {
-          setScenarioMenuOpen(scenarioSubmenu.hidden);
-        });
-
-        document.addEventListener("pointerdown", (event) => {
-          if (!scenarioContainer.contains(event.target) && !scenarioSubmenu.hidden) {
-            setScenarioMenuOpen(false);
-          }
-        });
-
-        scenarioContainer.addEventListener("keydown", (event) => {
-          if (event.key === "Escape" && !scenarioSubmenu.hidden) {
-            setScenarioMenuOpen(false);
-            scenarioToggle.focus();
-          }
-        });
-
-        for (const item of anchors) {
-          item.link.addEventListener("click", (event) => {
-            event.preventDefault();
-            setScenarioMenuOpen(false);
-
-            const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-            const desiredTop =
-              item.target.getBoundingClientRect().top + window.scrollY - anchorOffset();
-            const maxScroll = Math.max(
-              0,
-              document.documentElement.scrollHeight - window.innerHeight
-            );
-            const destinationTop = Math.max(0, Math.min(desiredTop, maxScroll));
-
-            pendingNavigation = { key: item.key, top: destinationTop };
-            setActive(item.key);
-
-            window.scrollTo({
-              top: destinationTop,
-              behavior: reduceMotion ? "auto" : "smooth",
-            });
-
-            window.history.replaceState(null, "", `#${item.target.id}`);
-          });
-        }
-
-        const cancelPendingNavigation = () => {
-          pendingNavigation = null;
-          scheduleUpdate();
-        };
-
-        window.addEventListener("wheel", cancelPendingNavigation, { passive: true });
-        window.addEventListener("touchstart", cancelPendingNavigation, { passive: true });
-        window.addEventListener("scroll", scheduleUpdate, { passive: true });
-        window.addEventListener("resize", scheduleUpdate);
-
-        const initialAnchor = anchors.find((item) => item.target.id === window.location.hash.slice(1));
-        if (initialAnchor) {
-          window.requestAnimationFrame(() => {
-            const desiredTop =
-              initialAnchor.target.getBoundingClientRect().top + window.scrollY - anchorOffset();
-            window.scrollTo({ top: Math.max(0, desiredTop), behavior: "auto" });
-            setActive(initialAnchor.key);
-          });
-        }
-
-        updateNavigation();
-      })();
-    </script>
   </body>
 </html>

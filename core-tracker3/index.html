@@ -7,7 +7,7 @@
   <meta name="description" content="Переработка UX UI консьерж-сервиса и упрощение ключевых рабочих сценариев с помощью AI без Figma. Кейс продуктового дизайнера Никиты Козлова." />
   <title>Переосмыслил UX UI консьерж-сервиса и упростил ключевые рабочие сценарии, используя AI вместо Figma — Козлов Никита</title>
   <link rel="icon" href="../favicon.ico?v=240" sizes="any" />
-  <link rel="stylesheet" href="../styles.css?v=427-unified-nav" />
+  <link rel="stylesheet" href="../styles.css?v=435-no-anchor-nav" />
 <style>
 .x5-page .core-intro__media{background:#f4f4f4}
 .x5-page .x5-intro__media{justify-content:flex-end;align-items:center;background:#f4f4f4}
@@ -31,9 +31,7 @@
 .x5-page .x5-table{width:100%;max-width:none;table-layout:fixed}
 .x5-page .case-body .x5-table{table-layout:fixed !important}.x5-page .case-body .x5-table th,.x5-page .case-body .x5-table td{width:auto !important; min-width:0; max-width:none;text-align:left;vertical-align:top;overflow-wrap:break-word;word-break:normal;box-sizing:border-box}
 .x5-page .x5-table th{font-weight:700}
-.x5-page .core-nav__scenarios{position:relative}
 @media(max-width:1280px) and (min-width:1024px){.x5-page .case-section .case-block--section-start>.case-section__label{position:static;margin:0 auto 1.333333rem;width:min(100%,720px)}}
-@media(prefers-reduced-motion:reduce){.x5-page .core-nav{transition:none}}
 /* Match ECHO's visible cover placement: keep the screenshot at 80% height,
    show its left edge with a 10% inset, and clip the right side. */
 .x5-page .core-tracker-intro__media {
@@ -55,10 +53,9 @@
 .core-page.x5-page #financial-approvals .core-tracker-financial-gallery,
 .core-page.x5-page #okr .core-tracker-okr-gallery {
   --tracker-gallery-pad-block: clamp(24px, 3.2rem, 60px);
-  --tracker-gallery-nav-space: calc(2.533333rem + 24px + 24px);
   --tracker-gallery-media-height: max(
     120px,
-    calc(100svh - var(--tracker-gallery-pad-block) - var(--tracker-gallery-pad-block) - var(--tracker-gallery-nav-space))
+    calc(100svh - var(--tracker-gallery-pad-block) - var(--tracker-gallery-pad-block))
   );
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -73,7 +70,7 @@
 .core-page.x5-page #okr .core-tracker-okr-gallery {
     --tracker-gallery-media-height: max(
       120px,
-      calc(100dvh - var(--tracker-gallery-pad-block) - var(--tracker-gallery-pad-block) - var(--tracker-gallery-nav-space))
+      calc(100dvh - var(--tracker-gallery-pad-block) - var(--tracker-gallery-pad-block))
     );
   }
 }
@@ -224,70 +221,6 @@ body.core-page.core-tracker2-page .case-block > .case-lead + .x5-conclusion { ma
   margin-top: 6.912rem !important;
 }
 
-/* ===== CORE Tracker 3 experiment: sidebar layout (page-scoped) ===== */
-body.core-tracker3-page .ct3-layout { background: #ffffff; }
-body.core-tracker3-page .ct3-sidebar {
-  box-sizing: border-box;
-  padding: var(--page-space);
-  padding-top: 24px;
-  background: #ffffff;
-  border-right: 1px solid #dedede;
-}
-body.core-tracker3-page .ct3-menu-toggle {
-  display: none;
-  align-items: center;
-  gap: 8px;
-  width: 100%;
-  margin: 0;
-  padding: 10px 12px;
-  border: 1px solid #d8d8d8;
-  border-radius: 8px;
-  background: transparent;
-  color: #111;
-  font: 400 15px/1.3 "Arial Portfolio", Arial, sans-serif;
-  text-align: left;
-  cursor: pointer;
-}
-body.core-tracker3-page .ct3-menu-toggle::after {
-  content: "";
-  width: 7px; height: 7px;
-  margin-left: auto;
-  border-right: 1.5px solid currentColor;
-  border-bottom: 1.5px solid currentColor;
-  transform: rotate(45deg);
-  transition: transform .2s;
-}
-body.core-tracker3-page .ct3-menu-toggle[aria-expanded="true"]::after { transform: rotate(-135deg); }
-body.core-tracker3-page .ct3-menu ul {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-body.core-tracker3-page .ct3-menu li { margin: 0; }
-body.core-tracker3-page .ct3-menu a {
-  display: block;
-  width: fit-content;
-  max-width: 100%;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: #8a8a8a;
-  font: 400 15px/1.35 "Arial Portfolio", Arial, sans-serif;
-  text-decoration: none;
-  overflow-wrap: anywhere;
-}
-body.core-tracker3-page .ct3-menu a:hover:not([aria-current="true"]) { color: #111; }
-body.core-tracker3-page .ct3-menu a:focus-visible {
-  color: #111;
-  outline: 2px solid #111;
-  outline-offset: 2px;
-  border-radius: 2px;
-}
-body.core-tracker3-page .ct3-menu a[aria-current="true"] { color: #111; }
 /* Descriptors sit above their headings inside the same 720px text column.
    The 24px gap is the computed paragraph-to-table rhythm used in the case. */
 body.core-tracker3-page .case-section[data-case-section] > .case-block--section-start > .case-section__label {
@@ -298,44 +231,13 @@ body.core-tracker3-page .case-section[data-case-section] > .case-block--section-
   text-align: left !important;
   white-space: normal;
 }
-/* Experimental media frames: rounded gray container with a 24px right inset.
-   The width/margin pair keeps media flush to the menu on the left and ends 24px
-   before the viewport edge without touching the 720px text column. */
+/* Experimental media frames: full-bleed rounded container. */
 body.core-page.core-tracker3-page .case-body .core-tracker-task-gallery {
-  width: calc(100% + var(--page-space));
+  width: calc(100% + 2 * var(--page-space));
   margin-left: calc(-1 * var(--page-space));
-  margin-right: 0;
+  margin-right: calc(-1 * var(--page-space));
   background: transparent;
   border-radius: 40px;
-}
-/* Both columns start 24px below the top of the case content container. */
-body.core-tracker3-page .case-body { padding-top: 24px !important; }
-@media (min-width: 1100px) {
-  body.core-tracker3-page .ct3-layout {
-    display: grid;
-    grid-template-columns: 224px minmax(0, 1fr);
-    column-gap: 0;
-    align-items: start;
-  }
-  body.core-tracker3-page .ct3-sidebar {
-    position: sticky;
-    top: 0;
-    min-height: 100dvh;
-    max-height: 100dvh;
-    overflow-y: auto;
-    overflow-x: hidden;
-    scrollbar-width: thin;
-    margin-top: var(--ct3-menu-offset, calc(6.912rem - var(--page-space)));
-  }
-}
-@media (max-width: 1099px) {
-  body.core-tracker3-page .ct3-sidebar { border-right: 0; }
-  body.core-tracker3-page .ct3-menu-toggle { display: inline-flex; }
-  body.core-tracker3-page .ct3-menu { display: none; margin-top: 12px; }
-  body.core-tracker3-page .ct3-menu.is-open { display: block; }
-}
-@media (max-device-width: 1023px) {
-  body.core-tracker3-page .ct3-layout { display: none; }
 }
 </style>
 </head>
@@ -368,37 +270,21 @@ body.core-tracker3-page .case-body { padding-top: 24px !important; }
   <a class="core-close" href="../#projects" aria-label="Закрыть кейс">
     <img src="../assets/icon-close.svg" alt="" width="24" height="24" />
   </a>
-  <div class="ct3-layout">
-<aside class="ct3-sidebar" aria-label="Содержание кейса">
-<button class="ct3-menu-toggle" type="button" aria-expanded="true" aria-controls="ct3-menu">Содержание</button>
-<nav class="ct3-menu" id="ct3-menu" aria-label="Разделы кейса">
-<ul>
-<li><a href="#context">Контекст</a></li>
-<li><a href="#problem">Проблема</a></li>
-<li><a href="#users">Пользователи</a></li>
-<li><a href="#discovery">Discovery</a></li>
-<li><a href="#priorities">Приоритизация</a></li>
-<li><a href="#calendar">Централизовал управление задачами заказчика, бизнес-ассистента и персонала</a></li>
-<li><a href="#scenario-overview">Сократил количество кликов в ключевом сценарии на 43%</a></li>
-<li><a href="#notes">Снизил риски утечки данных, запустив модуль заметок</a></li>
-<li><a href="#design-system">Устранил UI-долг без полного редизайна</a></li>
-</ul>
-</nav>
-</aside>
+
 <div class="case-body">
-<section class="case-section" id="context" data-case-section data-nav-anchor="context">
+<section class="case-section" id="context" data-case-section>
 <div class="case-block case-block--section-start"><p class="case-section__label">Контекст</p><h2 class="case-heading">Веб-платформа объединила личные и рабочие процессы частного бизнесмена в едином пространстве</h2><p class="case-lead x5-copy">Платформа обеспечивает централизованное хранение данных, управление операционной деятельностью и контроль исполнения.</p></div>
 </section>
 
-<section class="case-section" id="problem" data-case-section data-nav-anchor="problem">
+<section class="case-section" id="problem" data-case-section>
 <div class="case-block case-block--section-start"><p class="case-section__label">Проблема</p><h2 class="case-heading">По мере развития платформы накапливались проблемы в рабочих сценариях и росло недовольство заказчика</h2><p class="case-lead x5-copy">Часть функций была неудобной, необходимых возможностей не хватало, а команде разработки не хватало дизайн-экспертизы для дальнейшего развития интерфейса.</p></div>
 </section>
 
-<section class="case-section" id="users" data-case-section data-nav-anchor="users">
+<section class="case-section" id="users" data-case-section>
 <div class="case-block case-block--section-start"><p class="case-section__label">Пользователи</p><h2 class="case-heading">Основную работу с платформой выполнял бизнес-ассистент</h2><p class="case-lead x5-copy">Он вёл большую часть операционных процессов и пользовался сервисом чаще самого заказчика.</p></div>
 </section>
 
-<section class="case-section" id="discovery" data-case-section data-nav-anchor="discovery">
+<section class="case-section" id="discovery" data-case-section>
 <div class="case-block case-block--section-start"><p class="case-section__label">Discovery</p><h2 class="case-heading">Провёл брифинг с заказчиком, выделил Jobs to Be Done и построил CJM</h2>
 <div class="case-outline-table-wrap x5-table-wrap"><table class="case-outline-table x5-table"><colgroup><col style="width:32%"><col style="width:68%"></colgroup><thead><tr><th scope="col">Этап</th><th scope="col">Что сделал</th></tr></thead><tbody>
 <tr><td><strong>Брифинг</strong></td><td>Уточнил причины недовольства заказчика и собрал обратную связь о проблемах платформы.</td></tr>
@@ -408,7 +294,7 @@ body.core-tracker3-page .case-body { padding-top: 24px !important; }
 </tbody></table></div></div>
 </section>
 
-<section class="case-section" id="priorities" data-case-section data-nav-anchor="priorities">
+<section class="case-section" id="priorities" data-case-section>
 <div class="case-block case-block--section-start"><p class="case-section__label">Приоритизация</p><h2 class="case-heading">Расставил приоритеты разработки по влиянию на работу пользователей</h2>
 <div class="case-outline-table-wrap x5-table-wrap"><table class="case-outline-table x5-table "><colgroup><col style="width:39%"><col style="width:61%"></colgroup><thead><tr><th scope="col">Приоритет</th><th scope="col">Обоснование</th></tr></thead><tbody>
 <tr><td><strong>1. Доработка ключевых рабочих сценариев</strong></td><td>Устранить проблемы в существующих функциях, которыми бизнес-ассистент пользуется в основной работе.</td></tr>
@@ -418,7 +304,7 @@ body.core-tracker3-page .case-body { padding-top: 24px !important; }
 </tbody></table></div></div>
 </section>
 
-<section class="case-section" id="calendar" data-case-section data-nav-anchor="calendar">
+<section class="case-section" id="calendar" data-case-section>
 <div class="case-block case-block--section-start"><p class="case-section__label">Раздел беклог</p><h2 class="case-heading">Снизил риски утечки рабочих данных, создав альтернативу стороннему таск-трекеру</h2></div>
 <div class="case-block"><p class="case-lead x5-copy">В ходе брифинга выделил 3 сценария управления задачами:</p>
 <div class="case-outline-table-wrap x5-table-wrap"><table class="case-outline-table x5-table"><colgroup><col style="width:32%"><col style="width:68%"></colgroup><thead><tr><th scope="col">Сценарий</th><th scope="col">Потребность</th></tr></thead><tbody>
@@ -453,7 +339,7 @@ body.core-tracker3-page .case-body { padding-top: 24px !important; }
 </div></div>
 </section>
 
-<section class="case-section" id="scenario-overview" data-case-section data-nav-anchor="scenario-overview">
+<section class="case-section" id="scenario-overview" data-case-section>
 <div class="case-block case-block--section-start"><p class="case-section__label">Раздел задач</p><h2 class="case-heading">Начал с ключевого рабочего сценария — сократил количество кликов при создании связанных задач на <span class="core-tracker-result-metric">43<span class="core-tracker-result-percent">%</span></span></h2>
 <p class="case-lead x5-copy">По итогам брифинга определил удобный для бизнес-ассистента порядок работы с поручениями:</p>
 <div class="case-outline-table-wrap x5-table-wrap"><table class="case-outline-table x5-table"><colgroup><col style="width:12%"><col style="width:88%"></colgroup><thead><tr><th scope="col">Шаг</th><th scope="col">Действие</th></tr></thead><tbody>
@@ -492,7 +378,7 @@ body.core-tracker3-page .case-body { padding-top: 24px !important; }
 </div></div>
 </section>
 
-<section class="case-section" id="notes" data-case-section data-nav-anchor="notes">
+<section class="case-section" id="notes" data-case-section>
 <div class="case-block case-block--section-start"><p class="case-section__label">Раздел заметки</p><h2 class="case-heading">Снизил риски утечки конфиденциальных данных, запустив собственный модуль заметок</h2></div>
 <div class="case-block"><p class="case-lead x5-copy">В ходе брифинга выделил 2 сценария использования заметок:</p>
 <div class="case-outline-table-wrap x5-table-wrap"><table class="case-outline-table x5-table"><colgroup><col style="width:32%"><col style="width:68%"></colgroup><thead><tr><th scope="col">Сценарий</th><th scope="col">Потребность</th></tr></thead><tbody>
@@ -536,7 +422,7 @@ body.core-tracker3-page .case-body { padding-top: 24px !important; }
 </div></div>
 </section>
 
-<section class="case-section" id="design-system" data-case-section data-nav-anchor="design-system">
+<section class="case-section" id="design-system" data-case-section>
 <div class="case-block case-block--section-start"><p class="case-section__label">Дизайн-система</p><h2 class="case-heading">Устранил накопленный UI-долг и систематизировал интерфейс без полного редизайна</h2></div>
 <div class="case-block"><p class="case-lead x5-copy">Проанализировал процесс разработки платформы и выделил 3 особенности проекта:</p>
 <div class="case-outline-table-wrap x5-table-wrap"><table class="case-outline-table x5-table"><colgroup><col style="width:32%"><col style="width:68%"></colgroup><thead><tr><th scope="col">Вводные условия</th><th scope="col">Описание</th></tr></thead><tbody>
@@ -569,47 +455,8 @@ body.core-tracker3-page .case-body { padding-top: 24px !important; }
 </tbody></table></div></div>
 </section>
 </div>
-</div>
 
 <main class="mobile-note"><div class="mobile-note__content"><h1>Проекты лучше смотреть на большом экране</h1><p>Откройте сайт на компьютере — так макеты сохранят все детали.</p></div></main>
-<script>
-(()=>{
-const toggle=document.querySelector('.ct3-menu-toggle');
-const menu=document.getElementById('ct3-menu');
-if(!toggle||!menu)return;
-const wide=()=>window.matchMedia('(min-width: 1100px)').matches;
-const layout=document.querySelector('.ct3-layout');
-const side=document.querySelector('.ct3-sidebar');
-const firstAnchor=document.querySelector('#context .case-section__label')||document.querySelector('#context .case-heading');
-const alignMenu=()=>{
- if(!layout||!side||!firstAnchor)return;
- if(!wide()){side.style.marginTop='';return;}
- const offset=firstAnchor.getBoundingClientRect().top-layout.getBoundingClientRect().top;
- const pad=parseFloat(window.getComputedStyle(side).paddingTop)||0;
- side.style.marginTop=(offset-pad)+'px';
-};
-alignMenu();
-window.addEventListener('load',alignMenu);
-window.addEventListener('resize',alignMenu,{passive:true});
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(alignMenu);
-const setOpen=open=>{menu.classList.toggle('is-open',open);toggle.setAttribute('aria-expanded',String(open));};
-setOpen(wide());
-toggle.addEventListener('click',()=>setOpen(!menu.classList.contains('is-open')));
-window.addEventListener('resize',()=>{if(wide())setOpen(true);},{passive:true});
-const links=[...menu.querySelectorAll('a')];
-links.forEach(a=>a.addEventListener('click',()=>{if(!wide())setOpen(false);}));
-const items=links.map(a=>({a,sec:document.getElementById(a.getAttribute('href').slice(1))})).filter(x=>x.sec);
-const spy=()=>{
- let active=items[0];
- for(const it of items){if(it.sec.getBoundingClientRect().top<=window.innerHeight*.35)active=it;else break;}
- for(const it of items){it.a.setAttribute('aria-current',it===active?'true':'false');}
-};
-window.addEventListener('scroll',spy,{passive:true});
-window.addEventListener('resize',spy,{passive:true});
-window.addEventListener('pageshow',spy);
-spy();
-})();
-</script>
 
 </body>
 </html>
