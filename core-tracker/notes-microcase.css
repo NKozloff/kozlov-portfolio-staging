@@ -1,0 +1,89 @@
+/* ============================================================
+   Core Tracker microcase "Прикрепление заметок к задачам"
+   Scoped additions for User Flow schemes and table helpers.
+   Reuses existing P1, Case Body, Image Frame, Case Media,
+   User Flow and case table components.
+   ============================================================ */
+
+/* User Flow instances live inside the shared full-width Image Frame. */
+.notes-case .notes-flow {
+  --uf-container-bg: transparent;
+  --uf-container-radius: 0;
+  --uf-container-padding-block: 0px;
+  --uf-container-padding-inline: 0px;
+  --uf-connector-port-fill: var(--image-frame-bg, #f4f4f4);
+  --uf-node-height: auto;
+  --uf-flow-column-gap: clamp(32px, 4vw, 72px);
+  --uf-flow-row-gap: 40px;
+  max-width: 100%;
+}
+
+.notes-case .notes-flow .uf-flow__stage {
+  justify-items: start;
+}
+
+.notes-case .notes-flow .uf-node {
+  box-sizing: border-box;
+  max-width: none;
+  height: auto;
+  padding: 16px 24px;
+  white-space: nowrap;
+  text-align: center;
+}
+
+/* Existing User Flow problem variant: red outline and red text. */
+.notes-case .notes-flow .uf-node[data-uf-node^="problem-"] {
+  color: #d72727;
+  box-shadow: inset 0 0 0 1px #d72727;
+}
+
+/* Space under the problem cards is part of the scheme composition so the
+   caption bounds are included in the User Flow runtime height calculation. */
+.notes-case [data-notes-flow="architecture"] .uf-flow__stage {
+  padding-bottom: var(--notes-caption-space, calc(var(--uf-label-gap, 8px) + 1.4em));
+}
+
+.notes-case .notes-node-caption {
+  position: absolute;
+  z-index: 3;
+  display: block;
+  margin: 0;
+  padding: 0;
+  color: var(--visual-secondary-text-color, #717171);
+  font-family: var(--uf-font-family);
+  font-size: var(--uf-font-size);
+  font-weight: var(--uf-font-weight);
+  line-height: var(--uf-line-height);
+  letter-spacing: var(--uf-letter-spacing);
+  white-space: nowrap;
+  pointer-events: none;
+  text-align: left;
+}
+
+/* Priority table: the first column hugs its content, the remaining space is
+   split between direction and rationale columns. */
+#notes-discovery .notes-priority-table {
+  table-layout: auto !important;
+}
+
+#notes-discovery .notes-priority-table th:first-child,
+#notes-discovery .notes-priority-table td:first-child {
+  width: 1% !important;
+  white-space: nowrap;
+}
+
+#notes-discovery .notes-priority-table th:nth-child(2),
+#notes-discovery .notes-priority-table td:nth-child(2) {
+  width: 34% !important;
+}
+
+#notes-discovery .notes-priority-table th:last-child,
+#notes-discovery .notes-priority-table td:last-child {
+  width: auto !important;
+}
+
+@media (max-width: 1220px) {
+  .notes-case .notes-flow .uf-node {
+    padding-inline: 16px;
+  }
+}
