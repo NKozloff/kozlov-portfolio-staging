@@ -722,6 +722,12 @@ a:focus-visible {
   outline-offset: 3px;
 }
 
+/* Staging: the case close button is hidden globally but kept intact.
+   Remove this rule to restore the button on all case pages. */
+.core-close {
+  display: none;
+}
+
 .core-nav {
   position: fixed;
   right: 0;
