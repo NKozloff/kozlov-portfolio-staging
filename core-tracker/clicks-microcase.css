@@ -55,6 +55,7 @@
 
 /* Scheme 01: horizontal participant flow with a secondary bottom loop. */
 .clicks-case [data-clicks-diagram="scheme01"] {
+  --uf-node-icon-size: 19px;
   --uf-container-padding-block: 0px;
   --uf-container-padding-inline: 0px;
   --uf-flow-column-gap: clamp(40px, 6.5vw, 104px);
