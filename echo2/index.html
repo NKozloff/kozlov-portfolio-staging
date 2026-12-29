@@ -13,7 +13,7 @@
     <link rel="icon" type="image/png" sizes="192x192" href="../favicon-192.png?v=240" />
     <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png?v=240" />
     <link rel="preload" as="image" href="../assets/echo-cover-v298.png" />
-<link rel="stylesheet" href="../styles.css?v=435-no-anchor-nav" />
+<link rel="stylesheet" href="../styles.css?v=427-unified-nav" />
     <meta name="robots" content="noindex,nofollow" />
   </head>
   <body class="core-page echo-page typography-only">
@@ -61,7 +61,7 @@
 
     <div class="case-body">
       <section class="case-section" id="task" data-case-section>
-        <div class="case-block case-block--section-start" id="anchor-task">
+        <div class="case-block case-block--section-start" id="anchor-task" data-nav-anchor="task">
           <p class="case-section__label">Задача</p>
           <h2 class="case-heading">«Сделайте <a class="case-heading__link" href="https://rippla.com/" target="_blank" rel="noopener noreferrer">Rippla</a>, только в России»</h2>
 
@@ -83,7 +83,7 @@
       </section>
 
       <section class="case-section" id="discovery" data-case-section>
-        <div class="case-block case-block--section-start" id="anchor-discovery">
+        <div class="case-block case-block--section-start" id="anchor-discovery" data-nav-anchor="discovery">
           <p class="case-section__label">Discovery</p>
           <h2 class="case-heading">Вместо ТЗ — ссылка на <a class="case-heading__link" href="https://rippla.com/" target="_blank" rel="noopener noreferrer">Rippla</a></h2>
 
@@ -548,7 +548,7 @@
       </section>
 
       <section class="case-section" id="ui" data-case-section>
-        <div class="case-block case-block--section-start case-block--visual-system" id="anchor-ui">
+        <div class="case-block case-block--section-start case-block--visual-system" id="anchor-ui" data-nav-anchor="ui">
           <p class="case-section__label">UI</p>
           <h2 class="case-heading">Собрал визуальную систему продукта</h2>
 
@@ -561,7 +561,7 @@
       </section>
 
       <section class="case-section" id="results" data-case-section>
-        <div class="case-block case-block--section-start" id="anchor-results">
+        <div class="case-block case-block--section-start" id="anchor-results" data-nav-anchor="results">
           <p class="case-section__label">Итоги</p>
           <h2 class="case-heading">Подготовил MVP к презентации</h2>
 
@@ -578,6 +578,15 @@
 
     </div>
 
+    <nav class="core-nav" aria-label="Разделы кейса" aria-hidden="true" inert>
+      <ul class="core-nav__list">
+        <li><a class="core-nav__link" href="#anchor-task" data-nav-key="task" aria-current="location">Задача</a></li>
+        <li><a class="core-nav__link" href="#anchor-discovery" data-nav-key="discovery">Discovery</a></li>
+        <li><a class="core-nav__link" href="#anchor-ui" data-nav-key="ui">UI</a></li>
+        <li><a class="core-nav__link" href="#anchor-results" data-nav-key="results">Итоги</a></li>
+      </ul>
+    </nav>
+
     <main class="mobile-note">
       <div class="mobile-note__content">
         <h1>Проекты лучше смотреть на большом экране</h1>
@@ -585,5 +594,107 @@
       </div>
     </main>
 
+    <script>
+      (() => {
+        const intro = document.querySelector(".core-intro");
+        const nav = document.querySelector(".core-nav");
+        const links = [...nav.querySelectorAll(".core-nav__link")];
+        const anchors = links
+          .map((link) => {
+            const href = link.getAttribute("href");
+            const target = href ? document.querySelector(href) : null;
+            return target ? { link, target, key: link.dataset.navKey } : null;
+          })
+          .filter(Boolean);
+
+        const rootFontSize = () =>
+          parseFloat(getComputedStyle(document.documentElement).fontSize);
+        const anchorOffset = () => rootFontSize() * 6.912;
+
+        let frameId = 0;
+        let pendingNavigation = null;
+
+        const setActive = (key) => {
+          for (const item of anchors) {
+            if (item.key === key) {
+              item.link.setAttribute("aria-current", "location");
+            } else {
+              item.link.removeAttribute("aria-current");
+            }
+          }
+        };
+
+        const updateNavigation = () => {
+          const isVisible = intro.getBoundingClientRect().bottom <= 0;
+          nav.classList.toggle("is-visible", isVisible);
+          nav.setAttribute("aria-hidden", String(!isVisible));
+          nav.inert = !isVisible;
+
+          if (pendingNavigation) {
+            setActive(pendingNavigation.key);
+
+            if (Math.abs(window.scrollY - pendingNavigation.top) <= 2) {
+              pendingNavigation = null;
+            }
+
+            frameId = 0;
+            return;
+          }
+
+          const activationLine = anchorOffset() + 2;
+          let currentKey = anchors[0]?.key || "task";
+
+          for (const item of anchors) {
+            if (item.target.getBoundingClientRect().top <= activationLine) {
+              currentKey = item.key;
+            }
+          }
+
+          setActive(currentKey);
+          frameId = 0;
+        };
+
+        const scheduleUpdate = () => {
+          if (frameId) return;
+          frameId = window.requestAnimationFrame(updateNavigation);
+        };
+
+        for (const item of anchors) {
+          item.link.addEventListener("click", (event) => {
+            event.preventDefault();
+
+            const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            const desiredTop =
+              item.target.getBoundingClientRect().top + window.scrollY - anchorOffset();
+            const maxScroll = Math.max(
+              0,
+              document.documentElement.scrollHeight - window.innerHeight
+            );
+            const destinationTop = Math.max(0, Math.min(desiredTop, maxScroll));
+
+            pendingNavigation = { key: item.key, top: destinationTop };
+            setActive(item.key);
+
+            window.scrollTo({
+              top: destinationTop,
+              behavior: reduceMotion ? "auto" : "smooth",
+            });
+
+            window.history.replaceState(null, "", `#${item.target.id}`);
+          });
+        }
+
+        const cancelPendingNavigation = () => {
+          pendingNavigation = null;
+          scheduleUpdate();
+        };
+
+        window.addEventListener("wheel", cancelPendingNavigation, { passive: true });
+        window.addEventListener("touchstart", cancelPendingNavigation, { passive: true });
+        window.addEventListener("scroll", scheduleUpdate, { passive: true });
+        window.addEventListener("resize", scheduleUpdate);
+        updateNavigation();
+      })();
+    </script>
   </body>
 </html>

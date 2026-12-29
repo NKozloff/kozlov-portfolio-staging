@@ -11,13 +11,8 @@
 <link rel="icon" type="image/png" sizes="192x192" href="../favicon-192.png?v=240"/>
 <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png?v=240"/>
 <link rel="preload" as="image" href="../assets/x5-cover-v3-sharp-2167x2096.webp"/>
-<link rel="stylesheet" href="../styles.css?v=435-no-anchor-nav"/>
+<link rel="stylesheet" href="../styles.css?v=467-case-anchor-bottom"/>
 <style>
-.x5-page .core-intro__media{background:#f4f4f4}
-.x5-page .x5-intro__media{justify-content:flex-end;align-items:center;background:#f4f4f4}
-/* Match ECHO’s visible cover rectangle while keeping the X5 screenshot’s aspect ratio undistorted. */
-.x5-page .x5-intro__cover-frame{height:80%;aspect-ratio:1473 / 1425;flex:0 0 auto;overflow:hidden}
-.x5-page .x5-intro__cover-frame .x5-intro__cover-image{display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:left center}
 .x5-page .case-body :is(.case-heading,.case-lead,.case-highlight,.x5-copy,.x5-table-wrap){width:min(100%,720px);max-width:720px;margin-left:auto;margin-right:auto;box-sizing:border-box}
 .x5-page .x5-copy{font:400 var(--text-size)/1.4 "Arial Portfolio",Arial,sans-serif}
 .x5-page .x5-conclusion{padding:0;background:transparent;line-height:1.4}
@@ -26,7 +21,9 @@
 .x5-page .x5-table{width:100%;max-width:none;table-layout:fixed}
 .x5-page .case-body .x5-table{table-layout:fixed !important}.x5-page .case-body .x5-table th,.x5-page .case-body .x5-table td{width:auto !important; min-width:0; max-width:none;text-align:left;vertical-align:top;overflow-wrap:break-word;word-break:normal;box-sizing:border-box}
 .x5-page .x5-table th{font-weight:700}
+.x5-page .core-nav__scenarios{position:relative}
 @media(max-width:1280px) and (min-width:1024px){.x5-page .case-section__header{gap:var(--case-gap-label)}.x5-page .case-section__header>.case-section__label{position:static;width:min(100%,720px);max-width:720px;margin:0 auto;white-space:normal}}
+@media(prefers-reduced-motion:reduce){.x5-page .core-nav{transition:none}}
 /* X5: matching task and delivery checklists, using the existing editorial table. */
 .x5-page .x5-target-table td:first-child{font-weight:600}
 .x5-page .x5-target-list{list-style:none;margin:0;padding:0;display:grid;gap:0.7em}
@@ -34,18 +31,29 @@
 .x5-page .x5-target-list--done li{grid-template-columns:1.15em minmax(0,1fr);column-gap:0.55em}
 .x5-page .x5-done-mark{color:#23884c;font-weight:700;line-height:inherit}
 
+
 </style>
 </head>
-<body class="core-page core-page--condensed typography-only x5-page">
-<main class="core-intro" id="cover">
-<section class="core-intro__copy" aria-labelledby="x5-title">
-<h1 class="core-intro__title" id="x5-title">Исключил риски утечки данных, сократил трудозатраты сотрудников и устранил разрозненность коммуникаций для ритейл-гиганта Х5</h1>
-<div class="core-intro__details"><section class="core-intro__group"><p class="core-intro__label">Мой вклад</p><p class="core-intro__value">Discovery, UX/UI Design, Usability Testing, Branding</p></section></div>
-<p class="core-intro__year">2026</p>
-</section><div class="core-intro__media x5-intro__media">
-  <div class="x5-intro__cover-frame">
+<body class="case-page core-page core-page--condensed typography-only x5-page">
+<main class="hero-card core-intro" id="cover">
+<section class="hero-card__content core-intro__copy" aria-labelledby="x5-title">
+<div class="case-card__header">
+  <p class="case-card__client">Ритейл-гигант X5</p>
+</div>
+<div class="case-card__result-group">
+  <h1 class="core-intro__title" id="x5-title">От разрозненных процессов к единой веб-платформе управления аудитом для 5 ролей</h1>
+  <ul class="achievement-list" aria-label="Результаты">
+    <li class="achievement-tag">Продуктовая и визуальная концепции</li>
+    <li class="achievement-tag">Снижение риска утечки данных</li>
+    <li class="achievement-tag">Снижение дискоммуникации пользователей</li>
+  </ul>
+</div>
+<div class="case-card__footer">
+  <p class="case-card__year">2026</p>
+</div>
+</section><div class="hero-card__media core-intro__media x5-intro__media">
   <img
-    class="x5-intro__cover-image"
+    class="hero-card__image x5-intro__cover-image"
     src="../assets/x5-cover-v3-sharp-2167x2096.webp"
     alt="Интерфейс страницы заявки в системе аудита X5"
     width="2167"
@@ -53,11 +61,10 @@
     fetchpriority="high"
     decoding="async"
   />
-  </div>
 </div>
 </main>
 <a class="core-close" href="../#projects" aria-label="Закрыть кейс"><img src="../assets/icon-close.svg" alt="" width="24" height="24"/></a>
-<div class="case-body"><section class="case-section" id="problem" data-case-section="">
+<div class="case-body"><section class="case-section" id="problem" data-case-section="" data-nav-anchor="problem">
 <div class="content-group"><div class="case-block case-block--section-start semantic-block--headed"><div class="case-section__header"><p class="case-section__label">Проблема</p><h2 class="case-heading">Аудиторы X5 проводили проверки в разрозненных инструментах, не имея единой рабочей системы</h2></div>
 <div class="semantic-block__body"><p class="case-lead x5-copy">Для внутренних и внешних проверок производственных площадок использовали несколько не связанных между собой инструментов.</p><div class="case-outline-table-wrap x5-table-wrap"><table class="case-outline-table x5-table x5-target-table"><colgroup><col style="width:34%"><col style="width:66%"></colgroup><thead><tr><th scope="col">Проблема</th><th scope="col">Как проявлялась</th></tr></thead><tbody>
 <tr><td>Нет единого хранения данных</td><td>Заявки, расписание и результаты проверок фиксировали в Excel-файлах. Рабочие данные оставались вне единой корпоративной платформы.</td></tr>
@@ -67,13 +74,13 @@
 </div></div>
 </section>
 
-<section class="case-section" id="task" data-case-section="">
+<section class="case-section" id="task" data-case-section="" data-nav-anchor="task">
 <div class="content-group"><div class="case-block case-block--section-start semantic-block--headed"><div class="case-section__header"><p class="case-section__label">Задача</p><h2 class="case-heading">Объединить данные и проведение аудитов в одной корпоративной платформе</h2></div>
 <div class="semantic-block__body"><p class="case-lead x5-copy">Передо мной стояли 3 задачи: централизовать данные аудитов, обеспечить работу с чек-листами внутри платформы и исключить необходимость хранения рабочих материалов во внешних инструментах.</p><div class="case-outline-table-wrap x5-table-wrap"><table class="case-outline-table x5-table x5-target-table"><colgroup><col style="width:34%"><col style="width:66%"></colgroup><thead><tr><th scope="col">Направление</th><th scope="col">Что необходимо было сделать</th></tr></thead><tbody><tr><td>Централизация данных</td><td><ul class="x5-target-list"><li><span>Объединить заявки, проверки, документы и результаты аудитов в одной корпоративной системе.</span></li><li><span>Связать данные и материалы с конкретными проверками.</span></li></ul></td></tr><tr><td>Удобная работа с чек-листами</td><td><ul class="x5-target-list"><li><span>Перенести заполнение чек-листов из Excel в платформу.</span></li><li><span>Предусмотреть фиксацию ответов, комментариев и вложений по вопросам.</span></li><li><span>Организовать согласование отчётов и работу с замечаниями.</span></li></ul></td></tr><tr><td>Исключение внешнего хранения</td><td><ul class="x5-target-list"><li><span>Хранить рабочие данные и материалы аудитов внутри корпоративной системы.</span></li><li><span>Исключить необходимость использования внешних сервисов для хранения и передачи рабочих материалов в основных сценариях.</span></li></ul></td></tr></tbody></table></div></div>
 </div></div>
 </section>
 
-<section class="case-section" id="discovery" data-case-section="">
+<section class="case-section" id="discovery" data-case-section="" data-nav-anchor="discovery">
 <div class="content-group"><div class="case-block case-block--section-start semantic-block--headed"><div class="case-section__header"><p class="case-section__label">Discovery</p><h2 class="case-heading">4 роли с разными задачами внутри одного рабочего процесса</h2></div>
 <div class="semantic-block__body"><div class="case-outline-table-wrap x5-table-wrap"><table class="case-outline-table x5-table"><colgroup><col style="width:35%"><col style="width:65%"></colgroup><thead><tr><th scope="col">Роль</th><th scope="col">Основные задачи</th></tr></thead><tbody><tr><td>Инициатор проверки</td><td>Создаёт заявки, назначает аудиторов и наблюдателей, отслеживает статусы заявок.</td></tr>
 <tr><td>Руководитель аудита</td><td>Управляет площадками и командами, проверяет результаты аудитов, оставляет замечания и согласовывает отчёты.</td></tr>
@@ -82,12 +89,12 @@
 </div><div class="case-block case-block--conclusion"><p class="case-highlight x5-conclusion"><span class="case-conclusion-mark">Единая система со сквозными сценариями и разграниченными правами доступа.</span></p></div></div>
 </section>
 
-<section class="case-section" id="mvp" data-case-section="">
+<section class="case-section" id="mvp" data-case-section="" data-nav-anchor="mvp">
 <div class="content-group"><div class="case-block case-block--section-start semantic-block--headed"><div class="case-section__header"><p class="case-section__label">MVP</p><h2 class="case-heading">Определил MVP через ключевые сценарии 4 пользовательских ролей</h2></div>
 <div class="semantic-block__body"><p class="case-lead x5-copy">MVP должен был охватить полный цикл аудита — от создания заявки и планирования до проведения проверки, фиксации результатов и коммуникации внутри платформы. Для этого определил ключевые сценарии каждой роли: вместе они составили минимальный функциональный объём первой версии продукта.</p></div></div></div>
 </section>
 
-<section class="case-section" id="initiator" data-case-section="">
+<section class="case-section" id="initiator" data-case-section="" data-nav-anchor="initiator">
 <div class="content-group"><div class="case-block case-block--section-start semantic-block--headed"><div class="case-section__header"><p class="case-section__label">Инициатор</p><h2 class="case-heading">Начал с инициатора проверки: сформулировал Jobs to Be Done</h2></div>
 <div class="semantic-block__body"><div class="case-outline-table-wrap x5-table-wrap"><table class="case-outline-table x5-table"><colgroup><col style="width:55%"><col style="width:45%"></colgroup><thead><tr><th scope="col">Jobs to Be Done</th><th scope="col">Ожидаемый результат</th></tr></thead><tbody><tr><td>Когда требуется провести аудит, хочу выбрать его вид, площадку и объекты, чтобы задать область проверки.</td><td>Определены объекты аудита; видны связанные чек-листы, ответственные и их контакты.</td></tr>
 <tr><td>Когда планирую аудит, хочу указать тип проведения и дату, чтобы зафиксировать параметры будущей проверки.</td><td>В заявке сохранены периодичность и запланированная дата.</td></tr>
@@ -108,9 +115,10 @@
 <tr><td>История изменений</td><td>Предусмотрел просмотр действий с датами, временем и участниками, а также связанных проверок.</td></tr></tbody></table></div></div>
 </div><div class="case-block case-block--conclusion"><p class="case-highlight x5-conclusion"><span class="case-conclusion-mark">Для инициатора предусмотрел разделы «Заявки» и «Профиль». Управление шаблонами чек-листов и администрирование площадок в эту роль не входят.</span></p></div></div>
 
+
 </section>
 
-<section class="case-section" id="manager" data-case-section="">
+<section class="case-section" id="manager" data-case-section="" data-nav-anchor="manager">
 <div class="content-group"><div class="case-block case-block--section-start semantic-block--headed"><div class="case-section__header"><p class="case-section__label">Руководитель</p><h2 class="case-heading">Для руководителя аудита определил Jobs to Be Done</h2></div>
 <div class="semantic-block__body"><div class="case-outline-table-wrap x5-table-wrap"><table class="case-outline-table x5-table"><colgroup><col style="width:55%"><col style="width:45%"></colgroup><thead><tr><th scope="col">Jobs to Be Done</th><th scope="col">Ожидаемый результат</th></tr></thead><tbody><tr><td>Когда в команду приходит новый сотрудник, хочу добавить его в систему и назначить нужные роли, чтобы предоставить доступ к рабочим функциям.</td><td>Создан профиль сотрудника с соответствующими ролями и правами доступа.</td></tr>
 <tr><td>Когда управляю командой, хочу видеть сотрудников, их роли и статус активности, чтобы контролировать состав участников аудита.</td><td>Доступны контактные и организационные данные сотрудников, назначенные роли и статусы.</td></tr>
@@ -138,9 +146,11 @@
 <tr><td>Кнопка «Вернуть на доработку» находилась отдельно от работы с комментариями. Руководители нажимали её до того, как завершали список замечаний; после отправки добавлять новые правки было нельзя, пока аудитор не вернёт исправленный отчёт.</td><td>Перенёс действие «Отправить на доработку» внутрь области комментариев и добавил подсказку при наведении: после отправки новые замечания будут недоступны до следующей итерации.</td><td>Разделить этапы «сформулировать замечания» и «передать отчёт аудитору» и предупредить о последствиях отправки.</td></tr></tbody></table></div></div>
 </div><div class="case-block case-block--conclusion"><p class="case-highlight x5-conclusion"><span class="case-conclusion-mark">В ходе тестирования выяснил, что проблема заключалась не только в расположении элементов: <strong>момент передачи отчёта на доработку был непонятен пользователям</strong>. Поэтому переработал последовательность действий, а не просто переименовал кнопку.</span></p></div></div>
 
+
+
 </section>
 
-<section class="case-section" id="auditor" data-case-section="">
+<section class="case-section" id="auditor" data-case-section="" data-nav-anchor="auditor">
 <div class="content-group"><div class="case-block case-block--section-start semantic-block--headed"><div class="case-section__header"><p class="case-section__label">Аудитор</p><h2 class="case-heading">Для аудитора определил Jobs to Be Done</h2></div>
 <div class="semantic-block__body"><div class="case-outline-table-wrap x5-table-wrap"><table class="case-outline-table x5-table"><colgroup><col style="width:55%"><col style="width:45%"></colgroup><thead><tr><th scope="col">Jobs to Be Done</th><th scope="col">Ожидаемый результат</th></tr></thead><tbody><tr><td>Когда мне назначают проверки, хочу видеть их список и состояния, чтобы понимать, какие задачи требуют внимания.</td><td>Проверки доступны с группировкой по площадкам и статусам.</td></tr>
 <tr><td>Когда приступаю к аудиту, хочу изучить данные площадки, объекта и участников, чтобы понимать контекст проверки.</td><td>Сведения о проверке доступны без поиска в отдельных файлах.</td></tr>
@@ -172,9 +182,11 @@
 <div class="semantic-block__body"><div class="case-outline-table-wrap x5-table-wrap"><table class="case-outline-table x5-table"><colgroup><col style="width:36%"><col style="width:40%"><col style="width:24%"></colgroup><thead><tr><th scope="col">Выявленная проблема</th><th scope="col">Что изменил после тестирования</th><th scope="col">Для чего</th></tr></thead><tbody><tr><td>В первоначальном списке проверки были разделены только по статусам. Аудиторам было сложно найти объекты нужной площадки, а фильтра по площадкам не было.</td><td>Сохранил переключение по рабочим статусам, но внутри списка сгруппировал проверки по площадкам; объекты каждой площадки собрал в отдельную группу.</td><td>Сделать связь «площадка → объекты → проверки» видимой и облегчить поиск нужного объекта.</td></tr></tbody></table></div></div>
 </div><div class="case-block case-block--conclusion"><p class="case-highlight x5-conclusion"><span class="case-conclusion-mark">Обратная связь аудиторов показала, что одного деления по статусам недостаточно: <strong>для поиска работы им важна принадлежность объекта к площадке</strong>. Это повлияло на структуру списка проверок.</span></p></div></div>
 
+
+
 </section>
 
-<section class="case-section" id="superuser" data-case-section="">
+<section class="case-section" id="superuser" data-case-section="" data-nav-anchor="superuser">
 <div class="content-group"><div class="case-block case-block--section-start semantic-block--headed"><div class="case-section__header"><p class="case-section__label">Суперпользователь</p><h2 class="case-heading">Для суперпользователя определил Jobs to Be Done</h2></div>
 <div class="semantic-block__body"><div class="case-outline-table-wrap x5-table-wrap"><table class="case-outline-table x5-table"><colgroup><col style="width:55%"><col style="width:45%"></colgroup><thead><tr><th scope="col">Jobs to Be Done</th><th scope="col">Ожидаемый результат</th></tr></thead><tbody><tr><td>Когда сотруднику необходимо предоставить или изменить доступ, хочу управлять его ролями и правами, чтобы он мог выполнять свои задачи.</td><td>Пользователь получает необходимые права доступа.</td></tr>
 <tr><td>Когда пользователь ошибся при работе с данными, хочу иметь возможность исправить информацию, чтобы восстановить её корректность.</td><td>Администратор может скорректировать доступные ему данные без обращения к разработчикам.</td></tr>
@@ -182,14 +194,55 @@
 <div class="semantic-block__body"><div class="case-outline-table-wrap x5-table-wrap"><table class="case-outline-table x5-table"><colgroup><col style="width:24%"><col style="width:38%"><col style="width:38%"></colgroup><thead><tr><th scope="col">Процесс</th><th scope="col">AS-IS</th><th scope="col">TO-BE</th></tr></thead><tbody><tr><td>Исправление ошибок</td><td>Рабочие данные были распределены по Excel-файлам и другим инструментам.</td><td>Администратор может корректировать информацию в единой системе.</td></tr></tbody></table></div></div></div><div class="case-block semantic-block--headed"><h2 class="case-heading">Предусмотрел административную роль с полным доступом к платформе</h2>
 <div class="semantic-block__body"><p class="case-lead x5-copy">Суперпользователь получил доступ ко всем разделам и функциям системы, чтобы решать нестандартные ситуации, управлять правами и исправлять ошибки пользователей.</p></div></div></div>
 
+
 </section>
 
-<section class="case-section" id="result" data-case-section="">
+<section class="case-section" id="result" data-case-section="" data-nav-anchor="result">
 <div class="content-group"><div class="case-block case-block--section-start semantic-block--headed"><div class="case-section__header"><p class="case-section__label">Результат</p><h2 class="case-heading">Реализовали ключевые задачи и запустили MVP корпоративной платформы</h2></div>
 <div class="semantic-block__body"><p class="case-lead x5-copy">В MVP реализовали все 3 направления, определённые в начале проекта:</p><div class="case-outline-table-wrap x5-table-wrap"><table class="case-outline-table x5-table x5-target-table"><colgroup><col style="width:34%"><col style="width:66%"></colgroup><thead><tr><th scope="col">Направление</th><th scope="col">Что необходимо было сделать</th></tr></thead><tbody><tr><td>Централизация данных</td><td><ul class="x5-target-list x5-target-list--done"><li><span class="x5-done-mark" aria-label="Выполнено">✓</span><span>Объединить заявки, проверки, документы и результаты аудитов в одной корпоративной системе.</span></li><li><span class="x5-done-mark" aria-label="Выполнено">✓</span><span>Связать данные и материалы с конкретными проверками.</span></li></ul></td></tr><tr><td>Удобная работа с чек-листами</td><td><ul class="x5-target-list x5-target-list--done"><li><span class="x5-done-mark" aria-label="Выполнено">✓</span><span>Перенести заполнение чек-листов из Excel в платформу.</span></li><li><span class="x5-done-mark" aria-label="Выполнено">✓</span><span>Предусмотреть фиксацию ответов, комментариев и вложений по вопросам.</span></li><li><span class="x5-done-mark" aria-label="Выполнено">✓</span><span>Организовать согласование отчётов и работу с замечаниями.</span></li></ul></td></tr><tr><td>Исключение внешнего хранения</td><td><ul class="x5-target-list x5-target-list--done"><li><span class="x5-done-mark" aria-label="Выполнено">✓</span><span>Хранить рабочие данные и материалы аудитов внутри корпоративной системы.</span></li><li><span class="x5-done-mark" aria-label="Выполнено">✓</span><span>Исключить необходимость использования внешних сервисов для хранения и передачи рабочих материалов в основных сценариях.</span></li></ul></td></tr></tbody></table></div></div>
 
+
 </div><div class="case-block case-block--conclusion"><p class="case-highlight x5-conclusion"><span class="case-conclusion-mark">Платформа вышла в эксплуатацию: подразделения X5 начали осваивать работу с заявками, проверками и отчётами и предоставлять первую обратную связь. На момент завершения проекта внедрение ещё продолжалось, поэтому полный отказ сотрудников от внешних инструментов и долгосрочный эффект количественно не измеряли.</span></p></div></div>
 </section></div>
+<nav class="core-nav" aria-label="Разделы кейса" aria-hidden="true" inert>
+<ul class="core-nav__list">
+<li><a class="core-nav__link" href="#problem" data-nav-key="problem">Проблема</a></li>
+<li><a class="core-nav__link" href="#task" data-nav-key="task">Задача</a></li>
+<li><a class="core-nav__link" href="#discovery" data-nav-key="discovery">Discovery</a></li>
+<li class="core-nav__scenarios"><button class="core-nav__toggle" type="button" aria-expanded="false" aria-controls="x5-nav-design-links">Проектирование <span class="core-nav__chevron" aria-hidden="true"></span></button>
+<ul class="core-nav__submenu" id="x5-nav-design-links" aria-label="Проектирование" hidden>
+<li><a class="core-nav__link core-nav__sublink" href="#mvp" data-nav-key="mvp">MVP</a></li>
+<li><a class="core-nav__link core-nav__sublink" href="#initiator" data-nav-key="initiator">Инициатор</a></li>
+<li><a class="core-nav__link core-nav__sublink" href="#manager" data-nav-key="manager">Руководитель</a></li>
+<li><a class="core-nav__link core-nav__sublink" href="#auditor" data-nav-key="auditor">Аудитор</a></li>
+<li><a class="core-nav__link core-nav__sublink" href="#superuser" data-nav-key="superuser">Суперпользователь</a></li>
+</ul></li>
+<li><a class="core-nav__link" href="#result" data-nav-key="result">Результат</a></li>
+</ul>
+</nav>
 <main class="mobile-note"><div class="mobile-note__content"><h1>Проекты лучше смотреть на большом экране</h1><p>Откройте сайт на компьютере — так макеты сохранят все детали.</p></div></main>
+<script>
+(()=>{
+const intro=document.querySelector('.core-intro'),nav=document.querySelector('.core-nav');
+const links=[...nav.querySelectorAll('.core-nav__link')],toggle=nav.querySelector('.core-nav__toggle'),submenu=nav.querySelector('.core-nav__submenu');
+const keys=new Set(['mvp','initiator','manager','auditor','superuser']);
+const anchors=links.map(link=>({link,section:document.getElementById(link.dataset.navKey)})).filter(x=>x.section);
+const menu=open=>{submenu.hidden=!open;toggle.setAttribute('aria-expanded',String(open));};
+const update=()=>{
+ const visible=scrollY>intro.offsetHeight*.65;
+ nav.classList.toggle('is-visible',visible);nav.setAttribute('aria-hidden',String(!visible));
+ if(visible)nav.removeAttribute('inert');else{nav.setAttribute('inert','');menu(false);}
+ let active=anchors[0];for(const a of anchors){if(a.section.getBoundingClientRect().top<=innerHeight*.38)active=a;else break;}
+ for(const a of anchors){if(a===active)a.link.setAttribute('aria-current','location');else a.link.removeAttribute('aria-current');}
+ toggle.classList.toggle('is-current',keys.has(active.link.dataset.navKey));
+};
+toggle.addEventListener('click',()=>menu(submenu.hidden));
+links.forEach(x=>x.addEventListener('click',()=>menu(false)));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!submenu.hidden){menu(false);toggle.focus();}});
+document.addEventListener('click',e=>{if(!e.target.closest('.core-nav__scenarios'))menu(false);});
+window.addEventListener('scroll',update,{passive:true});window.addEventListener('resize',update,{passive:true});
+window.addEventListener('pageshow',()=>{menu(false);update();});menu(false);update();
+})();
+</script>
 </body>
 </html>
