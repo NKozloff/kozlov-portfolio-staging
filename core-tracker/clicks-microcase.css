@@ -104,9 +104,16 @@
   width: auto !important;
 }
 
-/* Validation task tree: single-line hug cards, left-aligned central column. */
+/* Validation task tree: single-line hug cards, left-aligned central column.
+   The scheme itself owns no vertical padding; the gray Image Frame below is
+   the single source of the 54px top/bottom spacing. */
 .clicks-case [data-clicks-diagram="validation"] {
+  --uf-container-padding-block: 0px;
   --uf-container-padding-inline: 0px;
+}
+
+#clicks-validation .case-block--visual .case-media.image-frame {
+  padding-block: 54px;
 }
 
 .clicks-case [data-clicks-diagram="validation"] .uf-flow__stage {
