@@ -1,0 +1,109 @@
+# CaseTabs — компонентная система вкладок кейса
+
+Переиспользуемая горизонтальная навигация по статьям кейса. Все вкладки имеют равную ширину и высоту, поддерживают две строки с многоточием, состояния default / hover / selected, sticky-панель с непрозрачным фоном и переключение статей без перезагрузки.
+
+Текущий этап: компонент подключён только в `core-tracker/index.html` тестовой версии. Мобильная адаптация не реализована — на устройствах до 1023px страница показывает существующую заглушку.
+
+## Файлы
+
+| Файл | Назначение |
+|---|---|
+| `case-tabs/case-tabs.css` | CSS-токены `--ct-*` и стили TabList / Tab / TabPanel |
+| `case-tabs/case-tabs.js` | ARIA-вкладки, клавиатура, переключение статей и скролл к началу статьи |
+| `case-tabs/README.md` | Это руководство |
+
+Подключение на странице кейса:
+
+```html
+<link rel="stylesheet" href="../styles.css" />
+<link rel="stylesheet" href="../case-tabs/case-tabs.css" />
+<script src="../case-tabs/case-tabs.js" defer></script>
+```
+
+JS не требует сборки и зависимостей. Разметка вкладок статическая; компонент оживляет её при загрузке.
+
+## Компоненты
+
+| Компонент | DOM / селектор | Назначение |
+|---|---|---|
+| **CaseTabs** | `.case-tabs[data-case-tabs]` | Корневой контейнер компонента и его токенов |
+| **TabList** | `.case-tabs__nav` + `.case-tabs__list[role="tablist"]` | Sticky-панель и горизонтальная группа вкладок |
+| **Tab** | `.case-tabs__tab[role="tab"]` | Вкладка с подписью `.case-tabs__label` |
+| **TabPanel** | `.case-tabs__panel[role="tabpanel"]` | Статья кейса; одновременно видна только одна панель |
+
+### Разметка
+
+```html
+<div class="case-tabs" data-case-tabs>
+  <div class="case-tabs__nav">
+    <div class="case-tabs__list" role="tablist" aria-label="Разделы кейса" aria-orientation="horizontal">
+      <button class="case-tabs__tab" type="button" role="tab"
+              id="case-tab-intro" aria-controls="case-panel-intro"
+              aria-selected="true" tabindex="0">
+        <span class="case-tabs__label">Вводная</span>
+      </button>
+      <button class="case-tabs__tab" type="button" role="tab"
+              id="case-tab-clicks" aria-controls="case-panel-clicks"
+              aria-selected="false" tabindex="-1">
+        <span class="case-tabs__label">−43% кликов при создании задач</span>
+      </button>
+    </div>
+  </div>
+  <div class="case-tabs__panels">
+    <div class="case-tabs__panel" id="case-panel-intro" role="tabpanel"
+         aria-labelledby="case-tab-intro" tabindex="0">
+      <!-- .case-section кейса -->
+    </div>
+    <div class="case-tabs__panel" id="case-panel-clicks" role="tabpanel"
+         aria-labelledby="case-tab-clicks" tabindex="0" hidden>
+      <!-- .case-section кейса -->
+    </div>
+  </div>
+</div>
+```
+
+## Визуальные правила
+
+- типографика P1: `--p1-font-family`, `--p1-font-size`, `--p1-font-weight`, `--p1-line-height`, `--p1-letter-spacing` (с fallback на шрифт сайта и `--text-size`, как в User Flow);
+- padding вкладки `12px 16px`, radius `8px`, border `1px`, фон `transparent`;
+- подпись — максимум 2 строки с многострочным многоточием, `text-align: left`;
+- группа — одна горизонталь, `display: grid`, `grid-auto-columns: minmax(0, 1fr)`, gap `12px`, все вкладки занимают доступную ширину контейнера и автоматически получают равную высоту;
+- default: текст `var(--muted)`, border `#DADADA`;
+- hover: только цвет текста `#000000`;
+- selected: текст и border `#000000`, фон `transparent`; селектор selected объявлен после hover и имеет приоритет;
+- `.case-tabs__nav` — `position: sticky; top: 0`, `z-index: 100`, непрозрачный фон `--ct-surface` (по умолчанию `#ffffff`, совпадает с фоном `.case-body`).
+
+## Токены
+
+| Токен | Значение по умолчанию | Назначение |
+|---|---|---|
+| `--ct-font-family` | `var(--p1-font-family, "Arial Portfolio", Arial, sans-serif)` | Семейство P1 |
+| `--ct-font-size` | `var(--p1-font-size, var(--text-size, 1rem))` | Размер P1 |
+| `--ct-font-weight` | `var(--p1-font-weight, 400)` | Насыщенность P1 |
+| `--ct-line-height` | `var(--p1-line-height, 1.4)` | Интерлиньяж P1 |
+| `--ct-letter-spacing` | `var(--p1-letter-spacing, 0)` | Трекинг P1 |
+| `--ct-color` | `var(--muted)` | Текст default |
+| `--ct-color-active` | `#000000` | Текст hover / selected |
+| `--ct-border` | `#dadada` | Border default / hover |
+| `--ct-border-active` | `#000000` | Border selected |
+| `--ct-tab-background` | `transparent` | Фон вкладки |
+| `--ct-tab-radius` | `8px` | Скругление вкладки |
+| `--ct-tab-padding-block` | `12px` | Вертикальный padding вкладки |
+| `--ct-tab-padding-inline` | `16px` | Горизонтальный padding вкладки |
+| `--ct-tab-gap` | `12px` | Gap между вкладками |
+| `--ct-tab-max-lines` | `2` | Максимум строк подписи |
+| `--ct-surface` | `#ffffff` | Непрозрачный фон sticky-панели |
+| `--ct-nav-z-index` | `100` | z-index sticky-панели (ниже `.core-close` и загрузчика) |
+| `--ct-nav-padding-block` | `12px` | Вертикальный padding панели |
+| `--ct-nav-inline-start` | `var(--page-space, 24px)` | Левое поле панели |
+| `--ct-nav-inline-end` | `var(--page-space, 24px)` | Правое поле панели; на странице кейса увеличено, чтобы фиксированная кнопка закрытия не перекрывала вкладки |
+| `--ct-panels-gap` | `var(--case-gap-heading, 48px)` | Отступ от панели вкладок до статьи |
+
+## Поведение и доступность
+
+- одновременно видна только одна статья: у неактивных панелей `hidden`, у выбранной вкладки `aria-selected="true"`;
+- клик по вкладке и клавиши `ArrowLeft` / `ArrowRight` / `Home` / `End` переключают статью и плавно прокручивают страницу к началу выбранной статьи под sticky-панелью (при `prefers-reduced-motion: reduce` — без анимации);
+- roving tabindex: выбранная вкладка `tabindex="0"`, остальные `-1`; `Enter` и `Space` работают через нативную кнопку;
+- `role="tablist"`, `role="tab"`, `role="tabpanel"`, `aria-controls`, `aria-labelledby`;
+- при загрузке с хешем на раздел внутри другой статьи открывается соответствующая вкладка и выполняется переход к разделу;
+- ширина sticky-панели не меняется при переключении статей: панель занимает 100% ширины, а смена контента не создаёт горизонтального сдвига.

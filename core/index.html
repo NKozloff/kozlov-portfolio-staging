@@ -13,7 +13,7 @@
     <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png?v=240" />
     <link rel="icon" type="image/png" sizes="192x192" href="../favicon-192.png?v=240" />
     <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png?v=240" />
-<link rel="stylesheet" href="../styles.css?v=434-case-rhythm" />
+<link rel="stylesheet" href="../styles.css?v=435-no-anchor-nav" />
     <style>
       /* CORE layout surface. Shared vertical rhythm and tokens live in styles.css. */
       .core-case-page .case-body .content-group {
@@ -220,7 +220,7 @@
     <div class="case-body">
       <!-- CORE — начало кейса: проблема и задача -->
       <div class="core-opening-sections scenario-group">
-        <section class="case-section" id="problem" data-case-section data-nav-anchor="problem">
+        <section class="case-section" id="problem" data-case-section>
           <div class="case-block case-block--section-start case-block--intro-text">
             <p class="case-section__label">Проблема</p>
             <h2 class="case-heading">Риск раскрытия данных ограничивал рабочие коммуникации заказчика в собственном мессенджере</h2>
@@ -228,7 +228,7 @@
           </div>
         </section>
 
-        <section class="case-section" id="task" data-case-section data-nav-anchor="task">
+        <section class="case-section" id="task" data-case-section>
           <div class="case-block case-block--section-start case-block--intro-text">
             <p class="case-section__label">Задача</p>
             <h2 class="case-heading">Закрыть точки раскрытия пользовательских данных</h2>
@@ -244,7 +244,7 @@
 
       <!-- Ранее опубликованный блок «Проблема» сохранён без изменений для возможного возврата. -->
       <template id="core-previous-problem-backup">
-      <section class="case-section" id="task" data-case-section data-nav-anchor="task">
+      <section class="case-section" id="task" data-case-section>
         <div class="case-block case-block--section-start">
           <p class="case-section__label">Проблема</p>
           <h2 class="case-heading">Частный мессенджер заказчика имел высокий риск утечки пользовательских данных</h2>
@@ -260,7 +260,7 @@
       <!-- Исходная редакция раздела «Задача». Сохранена как резервная копия;
          template не отображается и не влияет на структуру страницы. -->
       <template id="core-original-task-backup">
-      <section class="case-section" id="task" data-case-section data-nav-anchor="task">
+      <section class="case-section" id="task" data-case-section>
         <div class="case-block case-block--section-start">
           <p class="case-section__label">Задача</p>
           <h2 class="case-heading">«Хочу отдельное приложение для общения со своим кругом — и чтобы оно было максимально безопасным»</h2>
@@ -277,7 +277,7 @@
       </section>
       </template>
 
-      <section class="case-section" id="discovery" data-case-section data-nav-anchor="discovery">
+      <section class="case-section" id="discovery" data-case-section>
         <div class="case-block case-block--section-start">
           <p class="case-section__label">Discovery</p>
           <h2 class="case-heading">Выявил 4 точки раскрытия данных</h2>
@@ -1122,7 +1122,7 @@
 
       </section>
 
-      <section class="case-section" id="branding" data-case-section data-nav-anchor="branding">
+      <section class="case-section" id="branding" data-case-section>
         <div class="case-block case-block--section-start">
           <div class="branding-header case-section__header">
             <p class="case-section__label">Брендинг</p>
@@ -1184,33 +1184,7 @@
         </div>
       </section>
 
-
     </div>
-
-    <nav class="core-nav" aria-label="Разделы кейса" aria-hidden="true" inert>
-      <ul class="core-nav__list">
-        <li><a class="core-nav__link" href="#problem" data-nav-key="problem" aria-current="location">Проблема</a></li>
-        <li><a class="core-nav__link" href="#task" data-nav-key="task">Задача</a></li>
-        <li><a class="core-nav__link" href="#discovery" data-nav-key="discovery">Discovery</a></li>
-        <li class="core-nav__scenarios">
-          <button class="core-nav__toggle" type="button" aria-expanded="false" aria-controls="core-nav-scenario-links">
-            Сценарии <span class="core-nav__chevron" aria-hidden="true"></span>
-          </button>
-          <ul class="core-nav__submenu" id="core-nav-scenario-links" aria-label="Сценарии" hidden>
-            <li><a class="core-nav__link core-nav__sublink" href="#proxy" data-nav-key="proxy">Прокси</a></li>
-            <!-- TEMPORARILY HIDDEN: Calls anchor link -->
-            <template id="core-hidden-call-nav-link">
-            <li><a class="core-nav__link core-nav__sublink" href="#agreed-call" data-nav-key="agreed-call">Звонки</a></li>
-            </template>
-            <li><a class="core-nav__link core-nav__sublink" href="#agreed-contact" data-nav-key="agreed-contact">Контакты</a></li>
-            <li><a class="core-nav__link core-nav__sublink" href="#agreed-chats" data-nav-key="agreed-chats">Чаты</a></li>
-            <li><a class="core-nav__link core-nav__sublink" href="#agreed-notifications" data-nav-key="agreed-notifications">Уведомления</a></li>
-            <li><a class="core-nav__link core-nav__sublink" href="#onboarding" data-nav-key="onboarding">Онбординг</a></li>
-          </ul>
-        </li>
-        <li><a class="core-nav__link" href="#branding" data-nav-key="branding">Брендинг</a></li>
-      </ul>
-    </nav>
 
     <main class="mobile-note">
       <div class="mobile-note__content">
@@ -1218,160 +1192,6 @@
         <p>Откройте сайт на компьютере — так макеты сохранят все детали.</p>
       </div>
     </main>
-
-    <script>
-      (() => {
-        const intro = document.querySelector(".core-intro");
-        const nav = document.querySelector(".core-nav");
-        const links = [...nav.querySelectorAll(".core-nav__link")];
-        const scenarioToggle = nav.querySelector(".core-nav__toggle");
-        const scenarioContainer = nav.querySelector(".core-nav__scenarios");
-        const scenarioSubmenu = nav.querySelector(".core-nav__submenu");
-        const scenarioKeys = new Set(["proxy", "agreed-contact", "agreed-chats", "agreed-notifications", "onboarding"]);
-        const setScenarioMenuOpen = (open) => {
-          scenarioSubmenu.hidden = !open;
-          scenarioToggle.setAttribute("aria-expanded", String(open));
-        };
-        setScenarioMenuOpen(false);
-        window.addEventListener("pageshow", () => setScenarioMenuOpen(false));
-        const anchors = links
-          .map((link) => {
-            const href = link.getAttribute("href");
-            const section = href ? document.querySelector(href) : null;
-            const target = section?.querySelector(":scope > .case-block--section-start") || section;
-            return section && target
-              ? { link, section, target, key: link.dataset.navKey }
-              : null;
-          })
-          .filter(Boolean);
-
-        const rootFontSize = () =>
-          parseFloat(getComputedStyle(document.documentElement).fontSize);
-        const anchorOffset = () => rootFontSize() * 6.912;
-
-        let frameId = 0;
-        let pendingNavigation = null;
-
-        const setActive = (key) => {
-          for (const item of anchors) {
-            if (item.key === key) {
-              item.link.setAttribute("aria-current", "location");
-            } else {
-              item.link.removeAttribute("aria-current");
-            }
-          }
-          scenarioToggle.classList.toggle("is-current", scenarioKeys.has(key));
-        };
-
-        const updateNavigation = () => {
-          const isVisible = intro.getBoundingClientRect().bottom <= 0;
-          nav.classList.toggle("is-visible", isVisible);
-          nav.setAttribute("aria-hidden", String(!isVisible));
-          nav.inert = !isVisible;
-
-          if (pendingNavigation) {
-            setActive(pendingNavigation.key);
-
-            if (Math.abs(window.scrollY - pendingNavigation.top) <= 2) {
-              pendingNavigation = null;
-            }
-
-            frameId = 0;
-            return;
-          }
-
-          const activationLine = anchorOffset() + 2;
-          let currentKey = anchors[0]?.key || "task";
-
-          for (const item of anchors) {
-            if (item.target.getBoundingClientRect().top <= activationLine) {
-              currentKey = item.key;
-            }
-          }
-
-          const reachedCaseEnd =
-            window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4;
-
-          if (reachedCaseEnd) {
-            currentKey = anchors[anchors.length - 1]?.key || "task";
-          }
-
-          setActive(currentKey);
-          frameId = 0;
-        };
-
-        const scheduleUpdate = () => {
-          if (frameId) return;
-          frameId = window.requestAnimationFrame(updateNavigation);
-        };
-
-        scenarioToggle.addEventListener("click", () => {
-          setScenarioMenuOpen(scenarioSubmenu.hidden);
-        });
-
-        document.addEventListener("pointerdown", (event) => {
-          if (!scenarioContainer.contains(event.target) && !scenarioSubmenu.hidden) {
-            setScenarioMenuOpen(false);
-          }
-        });
-
-        scenarioContainer.addEventListener("keydown", (event) => {
-          if (event.key === "Escape" && !scenarioSubmenu.hidden) {
-            setScenarioMenuOpen(false);
-            scenarioToggle.focus();
-          }
-        });
-
-        for (const item of anchors) {
-          item.link.addEventListener("click", (event) => {
-            event.preventDefault();
-            setScenarioMenuOpen(false);
-
-            const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-            const desiredTop =
-              item.target.getBoundingClientRect().top + window.scrollY - anchorOffset();
-            const maxScroll = Math.max(
-              0,
-              document.documentElement.scrollHeight - window.innerHeight
-            );
-            const destinationTop = Math.max(0, Math.min(desiredTop, maxScroll));
-
-            pendingNavigation = { key: item.key, top: destinationTop };
-            setActive(item.key);
-
-            window.scrollTo({
-              top: destinationTop,
-              behavior: reduceMotion ? "auto" : "smooth",
-            });
-
-            window.history.replaceState(null, "", `#${item.section.id}`);
-          });
-        }
-
-        const cancelPendingNavigation = () => {
-          pendingNavigation = null;
-          scheduleUpdate();
-        };
-
-        window.addEventListener("wheel", cancelPendingNavigation, { passive: true });
-        window.addEventListener("touchstart", cancelPendingNavigation, { passive: true });
-        window.addEventListener("scroll", scheduleUpdate, { passive: true });
-        window.addEventListener("resize", scheduleUpdate);
-
-        const initialSectionId = window.location.hash.slice(1);
-        const initialAnchor = anchors.find((item) => item.section.id === initialSectionId);
-        if (initialAnchor) {
-          window.requestAnimationFrame(() => {
-            const desiredTop =
-              initialAnchor.target.getBoundingClientRect().top + window.scrollY - anchorOffset();
-            window.scrollTo({ top: Math.max(0, desiredTop), behavior: "auto" });
-            setActive(initialAnchor.key);
-          });
-        }
-
-        updateNavigation();
-      })();
-    </script>
 
     <script>
       (() => {
@@ -2008,7 +1828,6 @@
     demoIndex = 0;
     nextDemoFrame();
   }
-
 
   function clearNewHighlight() {
     if (highlightedRow) highlightedRow.classList.remove('is-highlighted');
