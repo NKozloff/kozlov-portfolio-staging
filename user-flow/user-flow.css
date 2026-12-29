@@ -29,7 +29,7 @@
   --uf-node-padding-inline: 24px;
   --uf-node-radius: 16px;
   --uf-node-icon-size: 20px;
-  --uf-node-icon-gap: 12px;
+  --uf-node-icon-gap: 8px;
 
   /* FlowConnector / FlowPort */
   --uf-connector-primary-color: #2d2d2d;
