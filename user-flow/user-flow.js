@@ -1,0 +1,793 @@
+/* ============================================================
+   User Flow runtime
+   Renders declarative flow specs into HTML nodes and SVG connectors.
+   No dependencies; connectors are recomputed from live DOM geometry.
+   ============================================================ */
+
+(() => {
+  "use strict";
+
+  const SVG_NS = "http://www.w3.org/2000/svg";
+  const FLOW_SELECTOR = "[data-uf-flow]";
+  const instances = new WeakMap();
+  const ROUTES = new Set(["straight", "curved", "branch", "loop"]);
+  const SIDES = new Set(["left", "right", "top", "bottom"]);
+
+  const round = (value) => Math.round(value * 1000) / 1000;
+  const distance = (a, b) => Math.hypot(b.x - a.x, b.y - a.y);
+  const midpoint = (a, b) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });
+
+  function normalizeVector(x, y) {
+    const length = Math.hypot(x, y);
+    if (!Number.isFinite(length) || length < 1e-6) return null;
+    return { x: x / length, y: y / length };
+  }
+
+  function createSvg(tag, attributes = {}) {
+    const element = document.createElementNS(SVG_NS, tag);
+    for (const [name, value] of Object.entries(attributes)) {
+      element.setAttribute(name, String(value));
+    }
+    return element;
+  }
+
+  function toNumber(value, fallback) {
+    const parsed = parseFloat(value);
+    return Number.isFinite(parsed) ? parsed : fallback;
+  }
+
+  function readToken(styles, name, fallback) {
+    return toNumber(styles.getPropertyValue(name), fallback);
+  }
+
+  function relativeRect(element, origin) {
+    const rect = element.getBoundingClientRect();
+    const left = rect.left - origin.left;
+    const top = rect.top - origin.top;
+    return {
+      x: left,
+      y: top,
+      left,
+      top,
+      right: left + rect.width,
+      bottom: top + rect.height,
+      width: rect.width,
+      height: rect.height,
+      cx: left + rect.width / 2,
+      cy: top + rect.height / 2
+    };
+  }
+
+  /* ------------------------------------------------------------
+     Declarative spec normalization
+     ------------------------------------------------------------ */
+  function normalizeSpec(raw) {
+    if (!raw || !Array.isArray(raw.nodes) || raw.nodes.length === 0) {
+      throw new Error("User Flow: spec.nodes must be a non-empty array");
+    }
+
+    const seenNodeIds = new Set();
+    const nodes = raw.nodes.map((node, index) => {
+      if (!node || typeof node.id !== "string" || !node.id) {
+        throw new Error(`User Flow: node at index ${index} must have a string id`);
+      }
+      if (seenNodeIds.has(node.id)) {
+        throw new Error(`User Flow: duplicate node id "${node.id}"`);
+      }
+      seenNodeIds.add(node.id);
+      const row = Number.isInteger(node.row) ? Math.max(0, node.row) : 0;
+      const column = Number.isInteger(node.column) ? Math.max(0, node.column) : index;
+      return {
+        id: node.id,
+        label: String(node.label ?? node.id),
+        icon: typeof node.icon === "string" ? node.icon : "",
+        row,
+        column
+      };
+    });
+
+    const columns = Math.max(...nodes.map((node) => node.column)) + 1;
+    const rows = Math.max(...nodes.map((node) => node.row)) + 1;
+
+    const usedConnectorIds = new Set();
+    const connectors = [];
+    const rawConnectors = Array.isArray(raw.connectors) ? raw.connectors : [];
+    rawConnectors.forEach((rawConnector, index) => {
+      if (!rawConnector || !seenNodeIds.has(rawConnector.from) || !seenNodeIds.has(rawConnector.to)) {
+        console.warn("User Flow: skipped connector with unknown node", rawConnector);
+        return;
+      }
+      let id = rawConnector.id ? String(rawConnector.id) : `${rawConnector.from}-${rawConnector.to}-${index + 1}`;
+      while (usedConnectorIds.has(id)) id += `-${index + 1}`;
+      usedConnectorIds.add(id);
+
+      const route = ROUTES.has(rawConnector.route) ? rawConnector.route : "straight";
+      const markers = rawConnector.markers === "undirected" ? "undirected" : "directed";
+      const variant = rawConnector.variant === "secondary" ? "secondary" : "primary";
+      const labelValue = rawConnector.label && typeof rawConnector.label === "object"
+        ? rawConnector.label.text
+        : rawConnector.label;
+
+      connectors.push({
+        id,
+        from: rawConnector.from,
+        to: rawConnector.to,
+        route,
+        markers,
+        variant,
+        side: rawConnector.side === "top" ? "top" : "bottom",
+        fromSide: SIDES.has(rawConnector.fromSide) ? rawConnector.fromSide : null,
+        toSide: SIDES.has(rawConnector.toSide) ? rawConnector.toSide : null,
+        label: typeof labelValue === "string" ? labelValue : ""
+      });
+    });
+
+    /* Separate labels are optional; connector.label remains the shorthand. */
+    if (Array.isArray(raw.labels)) {
+      raw.labels.forEach((labelDefinition) => {
+        if (!labelDefinition) return;
+        const connectorId = labelDefinition.connector ?? labelDefinition.connectorId ?? labelDefinition.for;
+        const connector = connectors.find((item) => item.id === connectorId);
+        if (connector && typeof labelDefinition.text === "string") {
+          connector.label = labelDefinition.text;
+        }
+      });
+    }
+
+    return {
+      ariaLabel: typeof raw.ariaLabel === "string" ? raw.ariaLabel : "",
+      nodes,
+      connectors,
+      rows,
+      columns
+    };
+  }
+
+  /* ------------------------------------------------------------
+     DOM construction
+     ------------------------------------------------------------ */
+  function buildFlow(flow, instance) {
+    const { spec } = instance;
+    if (instance.observer) {
+      instance.observer.disconnect();
+      instance.observer = null;
+    }
+
+    flow.querySelectorAll(":scope > .uf-flow__stage, :scope > .uf-flow__edges, :scope > .uf-label")
+      .forEach((element) => element.remove());
+
+    if (spec.ariaLabel && !flow.hasAttribute("aria-label")) {
+      flow.setAttribute("aria-label", spec.ariaLabel);
+    }
+
+    const stage = document.createElement("div");
+    stage.className = "uf-flow__stage";
+    stage.style.setProperty("--uf-flow-columns", String(spec.columns));
+    stage.style.setProperty("--uf-flow-rows", String(spec.rows));
+
+    const nodeElements = new Map();
+    for (const node of spec.nodes) {
+      const nodeElement = document.createElement("div");
+      nodeElement.className = "uf-node";
+      nodeElement.dataset.ufNode = node.id;
+      nodeElement.style.setProperty("--uf-node-row", String(node.row + 1));
+      nodeElement.style.setProperty("--uf-node-column", String(node.column + 1));
+
+      if (node.icon) {
+        const iconElement = document.createElement("span");
+        iconElement.className = "uf-node__icon";
+        iconElement.setAttribute("aria-hidden", "true");
+        iconElement.innerHTML = node.icon;
+        nodeElement.appendChild(iconElement);
+      }
+
+      const labelElement = document.createElement("span");
+      labelElement.className = "uf-node__label";
+      labelElement.textContent = node.label;
+      nodeElement.appendChild(labelElement);
+
+      stage.appendChild(nodeElement);
+      nodeElements.set(node.id, nodeElement);
+    }
+
+    const svg = createSvg("svg", {
+      class: "uf-flow__edges",
+      "aria-hidden": "true",
+      focusable: "false"
+    });
+    flow.append(stage, svg);
+
+    const labelElements = new Map();
+    for (const connector of spec.connectors) {
+      if (!connector.label) continue;
+      const labelElement = document.createElement("span");
+      labelElement.className = "uf-label";
+      labelElement.dataset.ufLabel = connector.id;
+      if (connector.variant === "secondary") {
+        labelElement.dataset.variant = "secondary";
+      }
+      labelElement.textContent = connector.label;
+      flow.appendChild(labelElement);
+      labelElements.set(connector.id, labelElement);
+    }
+
+    instance.stage = stage;
+    instance.svg = svg;
+    instance.nodeElements = nodeElements;
+    instance.labelElements = labelElements;
+
+    if ("ResizeObserver" in window) {
+      const observer = new ResizeObserver(() => scheduleRender(flow));
+      observer.observe(flow);
+      observer.observe(stage);
+      nodeElements.forEach((element) => observer.observe(element));
+      instance.observer = observer;
+    }
+
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => scheduleRender(flow));
+    }
+  }
+
+  /* ------------------------------------------------------------
+     Geometry helpers
+     ------------------------------------------------------------ */
+  function portPoint(rect, side) {
+    switch (side) {
+      case "left":
+        return { x: rect.left, y: rect.cy, nx: -1, ny: 0, side };
+      case "top":
+        return { x: rect.cx, y: rect.top, nx: 0, ny: -1, side };
+      case "bottom":
+        return { x: rect.cx, y: rect.bottom, nx: 0, ny: 1, side };
+      case "right":
+      default:
+        return { x: rect.right, y: rect.cy, nx: 1, ny: 0, side: "right" };
+    }
+  }
+
+  function sampleLine(start, end, step = 6) {
+    const length = distance(start, end);
+    const count = Math.max(1, Math.ceil(length / step));
+    const points = [];
+    for (let index = 0; index <= count; index += 1) {
+      const t = index / count;
+      points.push({
+        x: start.x + (end.x - start.x) * t,
+        y: start.y + (end.y - start.y) * t
+      });
+    }
+    return points;
+  }
+
+  function cubicPoint(start, control1, control2, end, t) {
+    const inverse = 1 - t;
+    const a = inverse * inverse * inverse;
+    const b = 3 * inverse * inverse * t;
+    const c = 3 * inverse * t * t;
+    const d = t * t * t;
+    return {
+      x: a * start.x + b * control1.x + c * control2.x + d * end.x,
+      y: a * start.y + b * control1.y + c * control2.y + d * end.y
+    };
+  }
+
+  function dedupePoints(points) {
+    return points.filter((point, index) => index === 0 || distance(point, points[index - 1]) > 0.01);
+  }
+
+  function roundedPolyline(originalPoints, radius) {
+    const points = dedupePoints(originalPoints);
+    if (points.length === 0) return null;
+    if (points.length === 1) {
+      return {
+        d: `M ${round(points[0].x)} ${round(points[0].y)}`,
+        samples: [points[0]],
+        startDir: { x: 1, y: 0 },
+        endDir: { x: 1, y: 0 }
+      };
+    }
+
+    let d = `M ${round(points[0].x)} ${round(points[0].y)}`;
+    const samples = [{ x: points[0].x, y: points[0].y }];
+    let cursor = points[0];
+
+    for (let index = 1; index < points.length - 1; index += 1) {
+      const previous = points[index - 1];
+      const corner = points[index];
+      const next = points[index + 1];
+      const inVector = { x: previous.x - corner.x, y: previous.y - corner.y };
+      const outVector = { x: next.x - corner.x, y: next.y - corner.y };
+      const inLength = Math.hypot(inVector.x, inVector.y);
+      const outLength = Math.hypot(outVector.x, outVector.y);
+
+      if (inLength < 0.01 || outLength < 0.01) continue;
+
+      const cornerRadius = Math.min(radius, inLength / 2, outLength / 2);
+      if (cornerRadius < 0.5) {
+        d += ` L ${round(corner.x)} ${round(corner.y)}`;
+        samples.push(...sampleLine(cursor, corner).slice(1));
+        cursor = corner;
+        continue;
+      }
+
+      const inUnit = { x: inVector.x / inLength, y: inVector.y / inLength };
+      const outUnit = { x: outVector.x / outLength, y: outVector.y / outLength };
+      const cutIn = {
+        x: corner.x + inUnit.x * cornerRadius,
+        y: corner.y + inUnit.y * cornerRadius
+      };
+      const cutOut = {
+        x: corner.x + outUnit.x * cornerRadius,
+        y: corner.y + outUnit.y * cornerRadius
+      };
+
+      d += ` L ${round(cutIn.x)} ${round(cutIn.y)}`;
+      samples.push(...sampleLine(cursor, cutIn).slice(1));
+      d += ` Q ${round(corner.x)} ${round(corner.y)} ${round(cutOut.x)} ${round(cutOut.y)}`;
+      for (let step = 1; step <= 8; step += 1) {
+        const t = step / 8;
+        const inverse = 1 - t;
+        samples.push({
+          x: inverse * inverse * cutIn.x + 2 * inverse * t * corner.x + t * t * cutOut.x,
+          y: inverse * inverse * cutIn.y + 2 * inverse * t * corner.y + t * t * cutOut.y
+        });
+      }
+      cursor = cutOut;
+    }
+
+    const last = points[points.length - 1];
+    d += ` L ${round(last.x)} ${round(last.y)}`;
+    samples.push(...sampleLine(cursor, last).slice(1));
+
+    const startDir = normalizeVector(points[1].x - points[0].x, points[1].y - points[0].y)
+      || { x: 1, y: 0 };
+    const penultimate = points[points.length - 2];
+    const endDir = normalizeVector(last.x - penultimate.x, last.y - penultimate.y)
+      || startDir;
+
+    return { d, samples, startDir, endDir };
+  }
+
+  /* ------------------------------------------------------------
+     Connector routing configurations
+     ------------------------------------------------------------ */
+  function routeStraight(start, end) {
+    const direction = normalizeVector(end.x - start.x, end.y - start.y) || { x: start.nx, y: start.ny };
+    return {
+      d: `M ${round(start.x)} ${round(start.y)} L ${round(end.x)} ${round(end.y)}`,
+      start,
+      end,
+      startDir: direction,
+      endDir: direction,
+      samples: sampleLine(start, end),
+      labelAnchor: midpoint(start, end)
+    };
+  }
+
+  function routeCurved(start, end, metrics) {
+    const span = Math.max(Math.abs(end.x - start.x), Math.abs(end.y - start.y));
+    const controlDistance = Math.max(metrics.curveMin, span * 0.5);
+    const control1 = {
+      x: start.x + start.nx * controlDistance,
+      y: start.y + start.ny * controlDistance
+    };
+    const control2 = {
+      x: end.x + end.nx * controlDistance,
+      y: end.y + end.ny * controlDistance
+    };
+
+    const samples = [];
+    for (let step = 0; step <= 36; step += 1) {
+      samples.push(cubicPoint(start, control1, control2, end, step / 36));
+    }
+
+    const startDir = normalizeVector(control1.x - start.x, control1.y - start.y)
+      || { x: start.nx, y: start.ny };
+    const endDir = normalizeVector(end.x - control2.x, end.y - control2.y)
+      || { x: -end.nx, y: -end.ny };
+
+    return {
+      d: `M ${round(start.x)} ${round(start.y)} C ${round(control1.x)} ${round(control1.y)}, ${round(control2.x)} ${round(control2.y)}, ${round(end.x)} ${round(end.y)}`,
+      start,
+      end,
+      startDir,
+      endDir,
+      samples,
+      labelAnchor: cubicPoint(start, control1, control2, end, 0.5)
+    };
+  }
+
+  function routeBranch(start, end, metrics) {
+    const midX = (start.x + end.x) / 2;
+    let points;
+    if (Math.abs(start.y - end.y) < 0.5) {
+      points = [start, end];
+    } else if (start.x === end.x) {
+      points = [start, end];
+    } else {
+      points = [
+        start,
+        { x: midX, y: start.y },
+        { x: midX, y: end.y },
+        end
+      ];
+    }
+
+    const rounded = roundedPolyline(points, metrics.cornerRadius);
+    const lastSegment = points.length > 2
+      ? midpoint(points[points.length - 2], points[points.length - 1])
+      : midpoint(start, end);
+
+    return {
+      d: rounded.d,
+      start,
+      end,
+      startDir: rounded.startDir,
+      endDir: rounded.endDir,
+      samples: rounded.samples,
+      labelAnchor: lastSegment
+    };
+  }
+
+  function routeLoop(connector, fromRect, toRect, stageBox, metrics) {
+    const side = connector.side === "top" ? "top" : "bottom";
+    const fromSide = connector.fromSide || side;
+    const toSide = connector.toSide || side;
+    const start = portPoint(fromRect, fromSide);
+    const end = portPoint(toRect, toSide);
+    const railY = side === "bottom"
+      ? stageBox.bottom + metrics.loopRail
+      : stageBox.top - metrics.loopRail;
+
+    const points = [
+      start,
+      { x: start.x, y: railY },
+      { x: end.x, y: railY },
+      end
+    ];
+    const rounded = roundedPolyline(points, metrics.cornerRadius);
+
+    return {
+      d: rounded.d,
+      start,
+      end,
+      startDir: rounded.startDir,
+      endDir: rounded.endDir,
+      samples: rounded.samples,
+      labelAnchor: {
+        x: (start.x + end.x) / 2,
+        y: railY
+      }
+    };
+  }
+
+  function computeGeometry(connector, nodeRects, stageBox, metrics) {
+    const fromRect = nodeRects.get(connector.from);
+    const toRect = nodeRects.get(connector.to);
+    if (!fromRect || !toRect) return null;
+
+    if (connector.route === "loop") {
+      return routeLoop(connector, fromRect, toRect, stageBox, metrics);
+    }
+
+    const fromSide = connector.fromSide || "right";
+    const toSide = connector.toSide || "left";
+    const start = portPoint(fromRect, fromSide);
+    const end = portPoint(toRect, toSide);
+
+    switch (connector.route) {
+      case "curved":
+        return routeCurved(start, end, metrics);
+      case "branch":
+        return routeBranch(start, end, metrics);
+      case "straight":
+      default:
+        return routeStraight(start, end);
+    }
+  }
+
+  /* ------------------------------------------------------------
+     SVG rendering
+     ------------------------------------------------------------ */
+  function buildArrowPath(end, direction, metrics) {
+    const unit = normalizeVector(direction.x, direction.y) || { x: 1, y: 0 };
+    const base = {
+      x: end.x - unit.x * metrics.arrowLength,
+      y: end.y - unit.y * metrics.arrowLength
+    };
+    const perpendicular = { x: -unit.y, y: unit.x };
+    const halfWidth = metrics.arrowWidth / 2;
+    const pointA = {
+      x: base.x + perpendicular.x * halfWidth,
+      y: base.y + perpendicular.y * halfWidth
+    };
+    const pointB = {
+      x: base.x - perpendicular.x * halfWidth,
+      y: base.y - perpendicular.y * halfWidth
+    };
+
+    return createSvg("path", {
+      class: "uf-connector__arrow",
+      d: `M ${round(end.x)} ${round(end.y)} L ${round(pointA.x)} ${round(pointA.y)} L ${round(pointB.x)} ${round(pointB.y)} Z`
+    });
+  }
+
+  function renderConnector(svg, connector, geometry, metrics) {
+    const group = createSvg("g", {
+      class: "uf-connector",
+      "data-uf-connector": connector.id,
+      "data-route": connector.route,
+      "data-markers": connector.markers,
+      "data-variant": connector.variant
+    });
+
+    group.appendChild(createSvg("path", {
+      class: "uf-connector__line",
+      d: geometry.d
+    }));
+
+    group.appendChild(createSvg("circle", {
+      class: "uf-port",
+      "data-uf-port": "start",
+      cx: round(geometry.start.x),
+      cy: round(geometry.start.y),
+      r: round(metrics.portRadius)
+    }));
+
+    if (connector.markers === "undirected") {
+      group.appendChild(createSvg("circle", {
+        class: "uf-port",
+        "data-uf-port": "end",
+        cx: round(geometry.end.x),
+        cy: round(geometry.end.y),
+        r: round(metrics.portRadius)
+      }));
+    } else {
+      group.appendChild(buildArrowPath(geometry.end, geometry.endDir, metrics));
+    }
+
+    svg.appendChild(group);
+  }
+
+  /* ------------------------------------------------------------
+     FlowLabel placement — avoids nodes, connector lines and labels
+     ------------------------------------------------------------ */
+  function rectsOverlap(a, b, padding = 0) {
+    return (
+      a.x < b.x + b.width + padding
+      && a.x + a.width + padding > b.x
+      && a.y < b.y + b.height + padding
+      && a.y + a.height + padding > b.y
+    );
+  }
+
+  function pointInRect(point, rect) {
+    return (
+      point.x >= rect.x
+      && point.x <= rect.x + rect.width
+      && point.y >= rect.y
+      && point.y <= rect.y + rect.height
+    );
+  }
+
+  function placeLabel(labelElement, anchor, nodeRects, placedLabels, connectorSamples, metrics, stageBox, flowWidth, flowHeight) {
+    const width = labelElement.offsetWidth;
+    const height = labelElement.offsetHeight;
+    const gap = metrics.labelGap;
+    const nodes = [...nodeRects.values()];
+    const centerX = anchor.x - width / 2;
+    const verticalCandidates = [
+      anchor.y - gap - height,
+      anchor.y + gap,
+      stageBox.top - gap - height,
+      stageBox.bottom + gap
+    ];
+    const horizontalCandidates = [
+      centerX,
+      centerX - width / 2,
+      centerX + width / 2
+    ];
+
+    const fits = (rect) => (
+      !nodes.some((node) => rectsOverlap(rect, node, 3))
+      && !placedLabels.some((placed) => rectsOverlap(rect, placed, 4))
+      && !connectorSamples.some((point) => pointInRect(point, {
+        x: rect.x - 3,
+        y: rect.y - 3,
+        width: rect.width + 6,
+        height: rect.height + 6
+      }))
+    );
+
+    let choice = null;
+    for (const yValue of verticalCandidates) {
+      for (const xValue of horizontalCandidates) {
+        const candidate = {
+          x: Math.max(4, Math.min(flowWidth - width - 4, xValue)),
+          y: Math.max(4, Math.min(flowHeight - height - 4, yValue)),
+          width,
+          height
+        };
+        if (fits(candidate)) {
+          choice = candidate;
+          break;
+        }
+      }
+      if (choice) break;
+    }
+
+    if (!choice) {
+      choice = {
+        x: Math.max(4, Math.min(flowWidth - width - 4, centerX)),
+        y: Math.max(4, Math.min(flowHeight - height - 4, verticalCandidates[0])),
+        width,
+        height
+      };
+    }
+
+    labelElement.style.transform = `translate3d(${round(choice.x)}px, ${round(choice.y)}px, 0)`;
+    return choice;
+  }
+
+  /* ------------------------------------------------------------
+     Render loop
+     ------------------------------------------------------------ */
+  function render(flow) {
+    const instance = instances.get(flow);
+    if (!instance || !instance.stage || !instance.svg) return;
+
+    const flowRect = flow.getBoundingClientRect();
+    if (flowRect.width < 1 || flowRect.height < 1) return;
+
+    const styles = getComputedStyle(flow);
+    const metrics = {
+      portRadius: readToken(styles, "--uf-connector-port-radius", 4),
+      arrowLength: readToken(styles, "--uf-connector-arrow-length", 10),
+      arrowWidth: readToken(styles, "--uf-connector-arrow-width", 8),
+      cornerRadius: readToken(styles, "--uf-connector-corner-radius", 12),
+      curveMin: readToken(styles, "--uf-connector-curve-min", 48),
+      loopRail: readToken(styles, "--uf-loop-rail-offset", 16),
+      labelGap: readToken(styles, "--uf-label-gap", 8)
+    };
+
+    const flowWidth = flowRect.width;
+    const flowHeight = flowRect.height;
+    const stageBox = relativeRect(instance.stage, flowRect);
+    const nodeRects = new Map();
+    instance.nodeElements.forEach((element, id) => {
+      nodeRects.set(id, relativeRect(element, flowRect));
+    });
+
+    instance.svg.setAttribute("viewBox", `0 0 ${round(flowWidth)} ${round(flowHeight)}`);
+    instance.svg.setAttribute("width", String(round(flowWidth)));
+    instance.svg.setAttribute("height", String(round(flowHeight)));
+    while (instance.svg.firstChild) {
+      instance.svg.removeChild(instance.svg.firstChild);
+    }
+
+    const routes = [];
+    const connectorSamples = [];
+    for (const connector of instance.spec.connectors) {
+      const geometry = computeGeometry(connector, nodeRects, stageBox, metrics);
+      if (!geometry) continue;
+      renderConnector(instance.svg, connector, geometry, metrics);
+      routes.push({ connector, geometry });
+      connectorSamples.push(...geometry.samples);
+    }
+
+    const renderedConnectorIds = new Set(routes.map((route) => route.connector.id));
+    instance.labelElements.forEach((labelElement, connectorId) => {
+      if (!renderedConnectorIds.has(connectorId)) {
+        labelElement.style.display = "none";
+      } else {
+        labelElement.style.display = "";
+      }
+    });
+
+    const placedLabels = [];
+    for (const { connector, geometry } of routes) {
+      const labelElement = instance.labelElements.get(connector.id);
+      if (!labelElement) continue;
+      const placed = placeLabel(
+        labelElement,
+        geometry.labelAnchor,
+        nodeRects,
+        placedLabels,
+        connectorSamples,
+        metrics,
+        stageBox,
+        flowWidth,
+        flowHeight
+      );
+      placedLabels.push(placed);
+    }
+  }
+
+  function scheduleRender(flow) {
+    const instance = instances.get(flow);
+    if (!instance || instance.frame) return;
+    instance.frame = window.requestAnimationFrame(() => {
+      instance.frame = 0;
+      render(flow);
+    });
+  }
+
+  /* ------------------------------------------------------------
+     Public API + auto initialization
+     ------------------------------------------------------------ */
+  function initFlow(flow) {
+    if (!flow || instances.has(flow)) return instances.get(flow) || null;
+    const script = flow.querySelector(":scope > script[data-uf-spec]");
+    if (!script) return null;
+
+    let rawSpec;
+    try {
+      rawSpec = JSON.parse(script.textContent.trim());
+    } catch (error) {
+      console.error("User Flow: invalid JSON spec", flow, error);
+      return null;
+    }
+
+    let spec;
+    try {
+      spec = normalizeSpec(rawSpec);
+    } catch (error) {
+      console.error("User Flow:", error);
+      return null;
+    }
+
+    const instance = { spec, frame: 0, observer: null };
+    instances.set(flow, instance);
+    buildFlow(flow, instance);
+    render(flow);
+    return instance;
+  }
+
+  function mount(flow, rawSpec) {
+    if (!flow) return null;
+    const previous = instances.get(flow);
+    if (previous && previous.observer) previous.observer.disconnect();
+    const spec = normalizeSpec(rawSpec);
+    const instance = { spec, frame: 0, observer: null };
+    instances.set(flow, instance);
+    buildFlow(flow, instance);
+    render(flow);
+    return instance;
+  }
+
+  function initAll() {
+    document.querySelectorAll(FLOW_SELECTOR).forEach((flow) => initFlow(flow));
+  }
+
+  function refresh(root = document) {
+    const targets = [];
+    if (root && root.nodeType === 1 && root.matches(FLOW_SELECTOR)) targets.push(root);
+    if (root && typeof root.querySelectorAll === "function") {
+      targets.push(...root.querySelectorAll(FLOW_SELECTOR));
+    }
+    targets.forEach((flow) => {
+      if (instances.has(flow)) scheduleRender(flow);
+      else initFlow(flow);
+    });
+  }
+
+  let resizeFrame = 0;
+  window.addEventListener("resize", () => {
+    if (resizeFrame) cancelAnimationFrame(resizeFrame);
+    resizeFrame = requestAnimationFrame(() => {
+      resizeFrame = 0;
+      document.querySelectorAll(FLOW_SELECTOR).forEach((flow) => {
+        if (instances.has(flow)) scheduleRender(flow);
+      });
+    });
+  }, { passive: true });
+
+  window.UserFlow = { init: initAll, mount, refresh };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initAll, { once: true });
+  } else {
+    initAll();
+  }
+})();
