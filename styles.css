@@ -57,6 +57,8 @@
   --page-space: 1.333333rem;
   /* Secondary text inside visual materials: schemes, charts and diagrams. */
   --visual-secondary-text-color: #717171;
+  /* Shared background for table header cells (column descriptors). */
+  --table-header-bg: #f3f3f3;
   --image-frame-bg: #f4f4f4;
   --image-frame-padding: clamp(24px, 3.2rem, 60px);
   --image-frame-row-gap: var(--case-space-48);
@@ -929,9 +931,13 @@ a:focus-visible {
 }
 
 .case-table th {
-  background: #e4e4e4;
   color: var(--ink);
   font-weight: 400;
+}
+
+.case-table thead th,
+.case-outline-table thead th {
+  background: var(--table-header-bg);
 }
 
 .case-table td {
@@ -1545,7 +1551,6 @@ body:not(.case-page) .core-intro__media img {
 }
 
 .core-page #discovery .case-outline-table th {
-  background: #e6e6e6;
   color: #111111;
   font-weight: 400;
 }
@@ -1982,11 +1987,6 @@ body:not(.case-page) .core-intro__media {
 }
 
 
-/* Table descriptor/header background now uses the former case-body gray */
-.core-page #discovery .case-outline-table th {
-  background: #f4f4f4;
-}
-
 /* v119: section descriptors replace the horizontal section dividers */
 
 /* No horizontal divider lines between the hero/body sections anymore */
@@ -2024,10 +2024,9 @@ body:not(.case-page) .core-intro {
 
 /* v120: quieter table headers + light-gray full-width visual fields */
 
-/* All table descriptor/header cells: white background, 60% black text */
+/* All table descriptor/header cells: 60% black text */
 .core-page .case-table thead th,
 .core-page #discovery .case-outline-table thead th {
-  background: #ffffff;
   color: rgba(17, 17, 17, 0.6);
   font-weight: 400;
   border-bottom: 1px solid #d8d8d8;
@@ -2104,12 +2103,10 @@ body:not(.case-page) .core-intro {
   padding-right: 16px;
 }
 
-/* v124: all tables use a white background */
+/* v124: table surfaces and body cells use a white background */
 .core-page .case-table,
-.core-page .case-table th,
 .core-page .case-table td,
 .core-page #discovery .case-outline-table,
-.core-page #discovery .case-outline-table th,
 .core-page #discovery .case-outline-table td {
   background: #ffffff !important;
 }
@@ -2179,6 +2176,9 @@ body:not(.case-page) .core-intro {
   border: 0;
   border-right: 1px solid #d8d8d8;
   border-bottom: 1px solid #d8d8d8;
+}
+
+.core-page #branding .case-table td {
   background: #ffffff !important;
 }
 
@@ -2335,9 +2335,12 @@ body:not(.case-page) .core-intro__media {
   border: 0;
   border-right: 1px solid #d8d8d8;
   border-bottom: 1px solid #d8d8d8;
-  background: #ffffff !important;
   text-align: left !important;
   vertical-align: top !important;
+}
+
+.core-page .case-body .case-outline-table td {
+  background: #ffffff !important;
 }
 
 .core-page .case-body .case-outline-table thead th {
