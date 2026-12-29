@@ -62,8 +62,6 @@ JS не требует сборки и зависимостей. Разметк�
 </div>
 ```
 
-Если поверх правого края меню расположена фиксированная кнопка закрытия, добавьте корню атрибут `data-ct-close-clear` — компонент зарезервирует место под неё.
-
 ## Состояния высоты
 
 ### Expanded
@@ -87,7 +85,7 @@ JS не требует сборки и зависимостей. Разметк�
 - типографика P1: `--p1-font-family`, `--p1-font-size`, `--p1-font-weight`, `--p1-line-height`, `--p1-letter-spacing` (с fallback на шрифт сайта и `--text-size`, как в User Flow);
 - padding вкладки `12px 16px`, radius `8px`, border `1px`, фон `transparent`;
 - Expanded: полный текст с переносом; Collapsed: одна строка с многоточием; `text-align: left`;
-- группа — одна горизонталь, `display: grid`, `grid-auto-columns: minmax(0, 1fr)`, gap `12px`, все вкладки занимают доступную ширину контейнера и получают равную высоту;
+- группа — одна горизонталь, `display: grid`, `grid-auto-columns: minmax(0, 1fr)`, gap `12px`, все вкладки занимают доступную ширину контейнера (симметричные боковые поля `var(--page-space, 24px)`) и получают равную высоту;
 - default: текст `var(--muted)`, border `#DADADA`;
 - hover: только цвет текста `#000000`;
 - selected: текст и border `#000000`, фон `transparent`; селектор selected объявлен после hover и имеет приоритет;
@@ -116,8 +114,6 @@ JS не требует сборки и зависимостей. Разметк�
 | `--ct-surface` | `#ffffff` | Непрозрачный фон sticky-панели |
 | `--ct-nav-z-index` | `100` | z-index sticky-панели (ниже `.core-close` и загрузчика) |
 | `--ct-nav-padding-block` | `12px` | Вертикальный padding панели |
-| `--ct-nav-inline-start` | `var(--page-space, 24px)` | Левое поле панели |
-| `--ct-nav-inline-end` | `var(--page-space, 24px)` | Правое поле панели; с `data-ct-close-clear` резервируется место под кнопку закрытия |
 | `--ct-panels-gap` | `var(--case-gap-heading, 48px)` | Отступ от панели вкладок до статьи |
 
 ## Поведение и доступность
