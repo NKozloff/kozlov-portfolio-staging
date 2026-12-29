@@ -30,16 +30,26 @@
   /* Sticky navigation bar and panels */
   --ct-surface: #ffffff;
   --ct-nav-z-index: 100;
-  --ct-nav-padding-block: 12px;
-  --ct-panels-gap: var(--case-gap-heading, 48px);
+  --ct-nav-padding-top: 12px;
+  --ct-nav-padding-bottom: 0px;
+  --ct-nav-padding-inline: 12px;
 
-  display: block;
+  display: flex;
+  flex-direction: column;
+  gap: var(--case-gap-section, 120px);
   width: 100%;
   font-family: var(--ct-font-family);
   font-size: var(--ct-font-size);
   font-weight: var(--ct-font-weight);
   line-height: var(--ct-line-height);
   letter-spacing: var(--ct-letter-spacing);
+}
+
+/* The host case body's own top padding is replaced by the bar's 12px inset;
+   the same shared section gap then separates tabs from the first section. */
+.core-page .case-body.case-body--case-tabs,
+.case-page .case-body.case-body--case-tabs {
+  padding-top: 0;
 }
 
 /* The whole horizontal bar sticks to the top viewport edge.
@@ -52,7 +62,7 @@
   width: 100%;
   box-sizing: border-box;
   margin-bottom: 0;
-  padding: var(--ct-nav-padding-block) var(--page-space, 24px);
+  padding: var(--ct-nav-padding-top) var(--ct-nav-padding-inline) var(--ct-nav-padding-bottom);
   background: var(--ct-surface);
   transition:
     height var(--ct-state-duration) var(--ct-state-easing),
@@ -135,7 +145,7 @@
 
 /* JS supplies exact pixel heights after measuring the content. */
 .case-tabs[data-ct-ready][data-ct-state="expanded"] .case-tabs__nav {
-  height: calc(var(--ct-tab-height-expanded) + var(--ct-nav-padding-block) * 2);
+  height: calc(var(--ct-tab-height-expanded) + var(--ct-nav-padding-top) + var(--ct-nav-padding-bottom));
 }
 
 .case-tabs[data-ct-ready][data-ct-state="expanded"] .case-tabs__tab {
@@ -143,7 +153,7 @@
 }
 
 .case-tabs[data-ct-ready][data-ct-state="collapsed"] .case-tabs__nav {
-  height: calc(var(--ct-tab-height-collapsed) + var(--ct-nav-padding-block) * 2);
+  height: calc(var(--ct-tab-height-collapsed) + var(--ct-nav-padding-top) + var(--ct-nav-padding-bottom));
   margin-bottom: calc(var(--ct-tab-height-expanded) - var(--ct-tab-height-collapsed));
 }
 
@@ -185,7 +195,7 @@
 .case-tabs__panels {
   display: block;
   width: 100%;
-  padding-top: var(--ct-panels-gap);
+  padding-top: 0;
 }
 
 .case-tabs__panel {
