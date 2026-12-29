@@ -13,7 +13,7 @@
     <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png?v=240" />
     <link rel="icon" type="image/png" sizes="192x192" href="../favicon-192.png?v=240" />
     <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png?v=240" />
-<link rel="stylesheet" href="../styles.css?v=435-no-anchor-nav" />
+<link rel="stylesheet" href="../styles.css?v=467-case-anchor-bottom" />
     <style>
       /* CORE layout surface. Shared vertical rhythm and tokens live in styles.css. */
       .core-case-page .case-body .content-group {
@@ -160,22 +160,22 @@
       }
 </style>
   </head>
-  <body class="core-page core-page--condensed typography-only core-case-page">
-    <main class="core-intro" id="cover">
-      <section class="core-intro__copy" aria-labelledby="core-title">
-        <h1 class="core-intro__title" id="core-title">Закрыл 4 потенциальные точки раскрытия данных пользователя в мессенджере</h1>
-
-        <div class="core-intro__details">
-          <section class="core-intro__group">
-            <p class="core-intro__label">Мой вклад</p>
-            <ul class="core-intro__value core-tracker-intro__value-list">
-              <li>Выявил 4 точки потенциального раскрытия данных.</li>
-              <li>Спроектировал механики предотвращения раскрытия данных.</li>
-            </ul>
-          </section>
+  <body class="case-page core-page core-page--condensed typography-only core-case-page">
+    <main class="hero-card core-intro" id="cover">
+      <section class="hero-card__content core-intro__copy" aria-labelledby="core-title">
+        <div class="case-card__header">
+          <p class="case-card__client">Иностранная компания (NDA)</p>
         </div>
-
-        <p class="core-intro__year">2026</p>
+        <div class="case-card__result-group">
+          <h1 class="core-intro__title" id="core-title">Закрыл 4 потенциальные точки раскрытия данных пользователя в частном мессенджере</h1>
+          <ul class="achievement-list" aria-label="Результаты">
+            <li class="achievement-tag">Новый визуальный код</li>
+            <li class="achievement-tag">Интерфейс на 2 языках: eng, arab</li>
+          </ul>
+        </div>
+        <div class="case-card__footer">
+          <p class="case-card__year">2025</p>
+        </div>
 
         <div class="core-intro__video-presentation" aria-label="Презентация кейса">
           <div class="core-intro__video-avatar" aria-hidden="true"></div>
@@ -185,16 +185,14 @@
         </div>
       </section>
 
-      <div class="core-intro__media">
+      <div class="hero-card__media hero-card__media--mobile core-intro__media">
         <div class="core-intro__phone">
           <img
             class="core-intro__phone-image"
-            src="../assets/optimized-v201/core-onboarding-step-1-v66-hero-526w.png"
-                srcset="../assets/optimized-v201/core-onboarding-step-1-v66-hero-263w.png 263w, ../assets/optimized-v201/core-onboarding-step-1-v66-hero-526w.png 526w"
-                sizes="263px"
+            src="../assets/core-mob.webp"
             alt="Первый экран онбординга CORE"
-            width="1234"
-            height="1376"
+            width="1386"
+            height="3000"
             fetchpriority="high"
             decoding="async"
           />
@@ -220,7 +218,7 @@
     <div class="case-body">
       <!-- CORE — начало кейса: проблема и задача -->
       <div class="core-opening-sections scenario-group">
-        <section class="case-section" id="problem" data-case-section>
+        <section class="case-section" id="problem" data-case-section data-nav-anchor="problem">
           <div class="case-block case-block--section-start case-block--intro-text">
             <p class="case-section__label">Проблема</p>
             <h2 class="case-heading">Риск раскрытия данных ограничивал рабочие коммуникации заказчика в собственном мессенджере</h2>
@@ -228,7 +226,7 @@
           </div>
         </section>
 
-        <section class="case-section" id="task" data-case-section>
+        <section class="case-section" id="task" data-case-section data-nav-anchor="task">
           <div class="case-block case-block--section-start case-block--intro-text">
             <p class="case-section__label">Задача</p>
             <h2 class="case-heading">Закрыть точки раскрытия пользовательских данных</h2>
@@ -244,7 +242,7 @@
 
       <!-- Ранее опубликованный блок «Проблема» сохранён без изменений для возможного возврата. -->
       <template id="core-previous-problem-backup">
-      <section class="case-section" id="task" data-case-section>
+      <section class="case-section" id="task" data-case-section data-nav-anchor="task">
         <div class="case-block case-block--section-start">
           <p class="case-section__label">Проблема</p>
           <h2 class="case-heading">Частный мессенджер заказчика имел высокий риск утечки пользовательских данных</h2>
@@ -260,7 +258,7 @@
       <!-- Исходная редакция раздела «Задача». Сохранена как резервная копия;
          template не отображается и не влияет на структуру страницы. -->
       <template id="core-original-task-backup">
-      <section class="case-section" id="task" data-case-section>
+      <section class="case-section" id="task" data-case-section data-nav-anchor="task">
         <div class="case-block case-block--section-start">
           <p class="case-section__label">Задача</p>
           <h2 class="case-heading">«Хочу отдельное приложение для общения со своим кругом — и чтобы оно было максимально безопасным»</h2>
@@ -277,7 +275,7 @@
       </section>
       </template>
 
-      <section class="case-section" id="discovery" data-case-section>
+      <section class="case-section" id="discovery" data-case-section data-nav-anchor="discovery">
         <div class="case-block case-block--section-start">
           <p class="case-section__label">Discovery</p>
           <h2 class="case-heading">Выявил 4 точки раскрытия данных</h2>
@@ -335,7 +333,7 @@
           </div>
 
           <div class="proxy-flow">
-            <div class="proxy-visual proxy-visual--flow" data-asset-slot="proxy-fallback-flow">
+            <div class="case-media proxy-visual proxy-visual--flow" data-asset-slot="proxy-fallback-flow">
             <img
               class="proxy-visual__flow-image"
               src="../assets/core-proxy-fallback-flow-v1.png"
@@ -371,7 +369,7 @@
           </div>
 
           <div class="case-block case-block--proxy-new case-block--prototype-showcase">
-          <div class="proxy-visual proxy-visual--prototype proxy-prototype-stage proxy-prototype-stage--single-scenario" data-asset-slot="proxy-interactive-prototype" aria-label="Демонстрация успешного подключения Proxy">
+          <div class="case-media proxy-visual proxy-visual--prototype proxy-prototype-stage proxy-prototype-stage--single-scenario" data-asset-slot="proxy-interactive-prototype" aria-label="Демонстрация успешного подключения Proxy">
             <div class="proxy-scenario-list" role="group" aria-label="Сценарии подключения">
               <button class="proxy-scenario is-active" type="button" data-proxy-scenario="success" aria-pressed="true" title="Остановить демонстрацию">
                 <svg class="proxy-scenario__play" aria-hidden="true" width="12" height="14" viewBox="0 0 12 14"><path d="M1 1.25L11 7L1 12.75V1.25Z" fill="currentColor"/></svg>
@@ -475,7 +473,7 @@
           </div>
 
           <div class="case-block case-block--agreed case-block--prototype-showcase">
-          <div class="proxy-visual proxy-visual--prototype proxy-prototype-stage contact-prototype-stage" data-asset-slot="contact-prototype" aria-label="Интерактивный прототип добавления контакта через QR">
+          <div class="case-media proxy-visual proxy-visual--prototype proxy-prototype-stage contact-prototype-stage" data-asset-slot="contact-prototype" aria-label="Интерактивный прототип добавления контакта через QR">
   <div class="proxy-app case-ui-device contact-app" role="group" aria-label="Contacts — QR contact addition">
     <section class="contact-app__contacts" data-contact-state="contacts" aria-label="Contacts">
       <div class="proxy-app__top-blur" aria-hidden="true"></div>
@@ -674,7 +672,7 @@
             </div>
           </div>
 
-          <div class="case-agreed-visual case-agreed-visual--chats-gallery" data-asset-slot="chats-mocks" aria-label="Индикаторы скриншотов и пересылки в чатах">
+          <div class="case-media case-agreed-visual case-agreed-visual--chats-gallery" data-asset-slot="chats-mocks" aria-label="Индикаторы скриншотов и пересылки в чатах">
             <figure class="chats-gallery__item">
               <figcaption class="chats-gallery__caption">Индикаторы в чатах</figcaption>
               <img
@@ -779,7 +777,7 @@
           </div>
 
           <div class="case-block case-block--agreed case-block--prototype-showcase">
-          <div class="proxy-visual proxy-visual--prototype proxy-prototype-stage notification-prototype-stage" data-asset-slot="notifications-live-preview" aria-label="Анимированный интерактивный прототип настроек уведомлений CORE">
+          <div class="case-media proxy-visual proxy-visual--prototype proxy-prototype-stage notification-prototype-stage" data-asset-slot="notifications-live-preview" aria-label="Анимированный интерактивный прототип настроек уведомлений CORE">
   <div class="proxy-app case-ui-device notification-app" role="group" aria-label="Notifications, interactive preview">
     <div class="proxy-app__top-blur" aria-hidden="true"></div>
     <div class="proxy-app__ios-status" aria-hidden="true">
@@ -874,7 +872,7 @@
           </div>
 
           <div class="case-block case-block--onboarding case-block--prototype-showcase">
-          <div class="case-scenario-gallery" aria-label="Онбординг приложения CORE">
+          <div class="case-media case-scenario-gallery" aria-label="Онбординг приложения CORE">
               <div class="case-scenario-gallery__item case-scenario-gallery__item--animated case-scenario-gallery__item--onboarding">
                 <img
                   class="case-scenario-gallery__image"
@@ -1122,7 +1120,7 @@
 
       </section>
 
-      <section class="case-section" id="branding" data-case-section>
+      <section class="case-section" id="branding" data-case-section data-nav-anchor="branding">
         <div class="case-block case-block--section-start">
           <div class="branding-header case-section__header">
             <p class="case-section__label">Брендинг</p>
@@ -1184,7 +1182,33 @@
         </div>
       </section>
 
+
     </div>
+
+    <nav class="core-nav" aria-label="Разделы кейса" aria-hidden="true" inert>
+      <ul class="core-nav__list">
+        <li><a class="core-nav__link" href="#problem" data-nav-key="problem" aria-current="location">Проблема</a></li>
+        <li><a class="core-nav__link" href="#task" data-nav-key="task">Задача</a></li>
+        <li><a class="core-nav__link" href="#discovery" data-nav-key="discovery">Discovery</a></li>
+        <li class="core-nav__scenarios">
+          <button class="core-nav__toggle" type="button" aria-expanded="false" aria-controls="core-nav-scenario-links">
+            Сценарии <span class="core-nav__chevron" aria-hidden="true"></span>
+          </button>
+          <ul class="core-nav__submenu" id="core-nav-scenario-links" aria-label="Сценарии" hidden>
+            <li><a class="core-nav__link core-nav__sublink" href="#proxy" data-nav-key="proxy">Прокси</a></li>
+            <!-- TEMPORARILY HIDDEN: Calls anchor link -->
+            <template id="core-hidden-call-nav-link">
+            <li><a class="core-nav__link core-nav__sublink" href="#agreed-call" data-nav-key="agreed-call">Звонки</a></li>
+            </template>
+            <li><a class="core-nav__link core-nav__sublink" href="#agreed-contact" data-nav-key="agreed-contact">Контакты</a></li>
+            <li><a class="core-nav__link core-nav__sublink" href="#agreed-chats" data-nav-key="agreed-chats">Чаты</a></li>
+            <li><a class="core-nav__link core-nav__sublink" href="#agreed-notifications" data-nav-key="agreed-notifications">Уведомления</a></li>
+            <li><a class="core-nav__link core-nav__sublink" href="#onboarding" data-nav-key="onboarding">Онбординг</a></li>
+          </ul>
+        </li>
+        <li><a class="core-nav__link" href="#branding" data-nav-key="branding">Брендинг</a></li>
+      </ul>
+    </nav>
 
     <main class="mobile-note">
       <div class="mobile-note__content">
@@ -1192,6 +1216,160 @@
         <p>Откройте сайт на компьютере — так макеты сохранят все детали.</p>
       </div>
     </main>
+
+    <script>
+      (() => {
+        const intro = document.querySelector(".core-intro");
+        const nav = document.querySelector(".core-nav");
+        const links = [...nav.querySelectorAll(".core-nav__link")];
+        const scenarioToggle = nav.querySelector(".core-nav__toggle");
+        const scenarioContainer = nav.querySelector(".core-nav__scenarios");
+        const scenarioSubmenu = nav.querySelector(".core-nav__submenu");
+        const scenarioKeys = new Set(["proxy", "agreed-contact", "agreed-chats", "agreed-notifications", "onboarding"]);
+        const setScenarioMenuOpen = (open) => {
+          scenarioSubmenu.hidden = !open;
+          scenarioToggle.setAttribute("aria-expanded", String(open));
+        };
+        setScenarioMenuOpen(false);
+        window.addEventListener("pageshow", () => setScenarioMenuOpen(false));
+        const anchors = links
+          .map((link) => {
+            const href = link.getAttribute("href");
+            const section = href ? document.querySelector(href) : null;
+            const target = section?.querySelector(":scope > .case-block--section-start") || section;
+            return section && target
+              ? { link, section, target, key: link.dataset.navKey }
+              : null;
+          })
+          .filter(Boolean);
+
+        const rootFontSize = () =>
+          parseFloat(getComputedStyle(document.documentElement).fontSize);
+        const anchorOffset = () => rootFontSize() * 6.912;
+
+        let frameId = 0;
+        let pendingNavigation = null;
+
+        const setActive = (key) => {
+          for (const item of anchors) {
+            if (item.key === key) {
+              item.link.setAttribute("aria-current", "location");
+            } else {
+              item.link.removeAttribute("aria-current");
+            }
+          }
+          scenarioToggle.classList.toggle("is-current", scenarioKeys.has(key));
+        };
+
+        const updateNavigation = () => {
+          const isVisible = intro.getBoundingClientRect().bottom <= 0;
+          nav.classList.toggle("is-visible", isVisible);
+          nav.setAttribute("aria-hidden", String(!isVisible));
+          nav.inert = !isVisible;
+
+          if (pendingNavigation) {
+            setActive(pendingNavigation.key);
+
+            if (Math.abs(window.scrollY - pendingNavigation.top) <= 2) {
+              pendingNavigation = null;
+            }
+
+            frameId = 0;
+            return;
+          }
+
+          const activationLine = anchorOffset() + 2;
+          let currentKey = anchors[0]?.key || "task";
+
+          for (const item of anchors) {
+            if (item.target.getBoundingClientRect().top <= activationLine) {
+              currentKey = item.key;
+            }
+          }
+
+          const reachedCaseEnd =
+            window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4;
+
+          if (reachedCaseEnd) {
+            currentKey = anchors[anchors.length - 1]?.key || "task";
+          }
+
+          setActive(currentKey);
+          frameId = 0;
+        };
+
+        const scheduleUpdate = () => {
+          if (frameId) return;
+          frameId = window.requestAnimationFrame(updateNavigation);
+        };
+
+        scenarioToggle.addEventListener("click", () => {
+          setScenarioMenuOpen(scenarioSubmenu.hidden);
+        });
+
+        document.addEventListener("pointerdown", (event) => {
+          if (!scenarioContainer.contains(event.target) && !scenarioSubmenu.hidden) {
+            setScenarioMenuOpen(false);
+          }
+        });
+
+        scenarioContainer.addEventListener("keydown", (event) => {
+          if (event.key === "Escape" && !scenarioSubmenu.hidden) {
+            setScenarioMenuOpen(false);
+            scenarioToggle.focus();
+          }
+        });
+
+        for (const item of anchors) {
+          item.link.addEventListener("click", (event) => {
+            event.preventDefault();
+            setScenarioMenuOpen(false);
+
+            const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            const desiredTop =
+              item.target.getBoundingClientRect().top + window.scrollY - anchorOffset();
+            const maxScroll = Math.max(
+              0,
+              document.documentElement.scrollHeight - window.innerHeight
+            );
+            const destinationTop = Math.max(0, Math.min(desiredTop, maxScroll));
+
+            pendingNavigation = { key: item.key, top: destinationTop };
+            setActive(item.key);
+
+            window.scrollTo({
+              top: destinationTop,
+              behavior: reduceMotion ? "auto" : "smooth",
+            });
+
+            window.history.replaceState(null, "", `#${item.section.id}`);
+          });
+        }
+
+        const cancelPendingNavigation = () => {
+          pendingNavigation = null;
+          scheduleUpdate();
+        };
+
+        window.addEventListener("wheel", cancelPendingNavigation, { passive: true });
+        window.addEventListener("touchstart", cancelPendingNavigation, { passive: true });
+        window.addEventListener("scroll", scheduleUpdate, { passive: true });
+        window.addEventListener("resize", scheduleUpdate);
+
+        const initialSectionId = window.location.hash.slice(1);
+        const initialAnchor = anchors.find((item) => item.section.id === initialSectionId);
+        if (initialAnchor) {
+          window.requestAnimationFrame(() => {
+            const desiredTop =
+              initialAnchor.target.getBoundingClientRect().top + window.scrollY - anchorOffset();
+            window.scrollTo({ top: Math.max(0, desiredTop), behavior: "auto" });
+            setActive(initialAnchor.key);
+          });
+        }
+
+        updateNavigation();
+      })();
+    </script>
 
     <script>
       (() => {
@@ -1828,6 +2006,7 @@
     demoIndex = 0;
     nextDemoFrame();
   }
+
 
   function clearNewHighlight() {
     if (highlightedRow) highlightedRow.classList.remove('is-highlighted');

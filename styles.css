@@ -22,13 +22,38 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: "Vasek";
+  src: url("./assets/VasekItalic_0.ttf") format("truetype");
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+
 :root {
   color-scheme: light;
   --ink: #101010;
-  --paper: #ffffff;
+  --paper: #f3f3f3;
   --muted: #77756f;
   --title-size: 2.786667rem;
   --text-size: 1rem;
+
+  /* Shared page and card rules */
+  --card-radius: 12px;
+  --page-padding: 12px;
+
+  /* Homepage case card typography */
+  --case-card-title-font-family: "Singel Portfolio", sans-serif;
+  --case-card-title-font-size: 35px;
+  --case-card-title-font-weight: 700;
+  --case-card-title-line-height: 100%;
+  --case-card-title-letter-spacing: -0.025em;
+  --p1-font-family: "Arial Portfolio", Arial, sans-serif;
+  --p1-font-size: var(--text-size);
+  --p1-font-weight: 400;
+  --p1-line-height: 1.4;
+  --p1-letter-spacing: 0;
+
   --page-space: 1.333333rem;
   --image-frame-bg: #f4f4f4;
   --image-frame-padding: clamp(24px, 3.2rem, 60px);
@@ -55,6 +80,22 @@
   --case-gap-heading: var(--case-space-48);
   --case-gap-section: var(--case-space-120);
   --case-padding-body: var(--case-space-120);
+
+  /* Homepage case catalog component geometry */
+  --projects-list-gap: 12px;
+  --case-card-bg: #ffffff;
+  --case-card-padding: 12px;
+  --case-card-gap: 40px;
+  --case-card-cover-height: 390px;
+  --case-card-cover-radius: 10px;
+  --case-card-cover-bg: #d1d1d1;
+  --case-card-content-padding: 12px;
+  --case-card-result-gap: var(--case-space-24);
+  --achievement-tag-bg: #f3f3f3;
+  --achievement-tag-padding-block: 4px;
+  --achievement-tag-padding-inline: 12px;
+  --achievement-tag-radius: 6px;
+  --achievement-list-gap: 8px;
 }
 
 * {
@@ -97,6 +138,10 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+.home-page {
+  padding: var(--page-padding);
+}
+
 html.is-loading,
 html.is-loading body {
   overflow: hidden;
@@ -108,7 +153,7 @@ html.is-loading body {
   z-index: 1000;
   display: none;
   place-items: center;
-  background: var(--paper);
+  background: #ffffff;
   opacity: 1;
   visibility: visible;
   transition: opacity 180ms ease, visibility 180ms ease;
@@ -131,20 +176,94 @@ html.is-ready .site-loader {
   line-height: 1.4;
 }
 
-.hero {
+/* Shared Hero Card: homepage hero and active case heroes. */
+.hero-card {
+  position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  height: 100svh;
-  min-height: 720px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: minmax(0, 1fr);
+  gap: var(--case-card-gap);
+  box-sizing: border-box;
+  width: 100%;
+  min-height: calc(100svh - 24px);
+  min-height: calc(100dvh - 24px);
+  padding: var(--page-padding);
+  border-radius: var(--card-radius);
+  background: var(--case-card-bg);
   overflow: hidden;
 }
 
-.hero__info {
+.hero-card__content {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
   min-width: 0;
-  padding: var(--page-space);
+  height: 100%;
+  padding: var(--page-padding) 0 var(--page-padding) var(--page-padding);
+  box-sizing: border-box;
+}
+
+/* Active case Hero text column: Card Header / Result Group / Card Footer. */
+.case-page .hero-card__content {
+  display: grid;
+  grid-template-rows: 1fr auto 1fr;
+}
+
+.hero-card__media {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border-radius: var(--card-radius);
+  overflow: hidden;
+  box-sizing: border-box;
+  background: var(--case-card-cover-bg);
+}
+
+/* Cover media keeps its aspect ratio inside the shared rounded media frame. */
+.hero-card__image {
+  display: block;
+  flex: 0 1 auto;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  min-width: 0;
+  min-height: 0;
+  border-radius: var(--card-radius);
+  object-fit: contain;
+  object-position: center;
+  image-rendering: auto;
+}
+
+/* Desktop UI media stays flush to its top/left insets and clips at the right edge. */
+.hero-card__media--desktop {
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-card__media--desktop > .hero-card__image {
+  position: absolute;
+  top: 100px;
+  right: auto;
+  bottom: auto;
+  left: 48px;
+  width: auto;
+  height: calc(100% - 200px);
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  border-radius: 0;
+  object-fit: contain;
+}
+
+.hero__info {
+  justify-content: space-between;
 }
 
 .hero__top {
@@ -222,15 +341,12 @@ a:focus-visible {
 }
 
 .hero__portrait {
-  position: relative;
-  min-width: 0;
-  height: 100%;
-  margin: 0;
-  overflow: hidden;
   background: #77716d;
 }
 
 .hero__portrait img {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
   height: 100%;
@@ -238,31 +354,91 @@ a:focus-visible {
   object-position: 50% 48%;
 }
 
-.portfolio {
-  background: #ffffff;
-  border-top: 1px solid #d9d9d9;
+.job-search-status {
+  position: absolute;
+  top: 67%;
+  left: 47%;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  color: #ce2727;
+  font-family: "Vasek", cursive;
+  font-size: clamp(96px, 13.90625vw, 178px);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 107px;
+  letter-spacing: 0;
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translate(-50%, -50%) rotate(-8deg);
+  transform-origin: center;
 }
 
-.portfolio__grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  background: #ffffff;
+.job-search-status__line {
+  display: block;
+}
+
+.job-search-status__line + .job-search-status__line {
+  margin-top: -0.22em;
+  margin-left: 1.067416em;
+}
+
+/* ============================================================
+   Homepage case catalog
+   Case Card + Achievement List/Tag
+   ============================================================ */
+.portfolio {
+  margin-top: var(--projects-list-gap);
+  background: transparent;
+}
+
+.projects-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--projects-list-gap);
+  width: 100%;
+  background: transparent;
 }
 
 .case-card {
-  min-width: 0;
-  background: #ffffff;
-  border-right: 1px solid #d9d9d9;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--case-card-gap);
+  box-sizing: border-box;
+  width: 100%;
+  height: auto;
+  padding: var(--case-card-padding);
+  border-radius: var(--card-radius);
+  background: var(--case-card-bg);
+  color: var(--ink);
 }
 
-.case-card:last-child {
-  border-right: none;
+/* Homepage Case Card scroll reveal */
+.case-card-reveal-ready .case-card {
+  transform: translateY(48px);
+  transition: transform 650ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--case-card-reveal-delay, 0ms);
+}
+
+.case-card-reveal-ready .case-card.is-revealed {
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .case-card-reveal-ready .case-card,
+  .case-card-reveal-ready .case-card.is-revealed {
+    transform: none;
+    transition: none;
+  }
 }
 
 .case-card__link {
-  display: flex;
-  min-height: 100%;
-  flex-direction: column;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
   color: inherit;
   text-decoration: none;
 }
@@ -272,59 +448,233 @@ a:focus-visible {
   outline-offset: -2px;
 }
 
-.case-card__preview {
+.case-card__cover {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 100%;
-  aspect-ratio: 40 / 43;
+  height: var(--case-card-cover-height);
+  border-radius: var(--case-card-cover-radius);
+  background: var(--case-card-cover-bg);
   overflow: hidden;
-  background: #ffffff;
 }
 
-.case-card--pending .case-card__preview {
-  background: #ffffff;
+.case-card__cover img,
+.case-card__cover video {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  object-fit: contain;
 }
 
-.case-card__preview img,
-.case-card__preview video {
+.case-card__cover--core-tracker {
+  --case-card-media-width: 577px;
+}
+
+.case-card__cover--echo {
+  --case-card-media-height: 320px;
+}
+
+.case-card__cover--core-tracker img {
+  width: min(var(--case-card-media-width), 100%);
+  height: auto;
+}
+
+.case-card__cover--echo img {
+  width: auto;
+  height: var(--case-card-media-height);
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.case-card__cover--core {
+  container-type: inline-size;
+}
+
+.case-card__core-interfaces {
+  --case-card-core-interface-height: 338px;
+  --case-card-core-interface-height: min(338px, calc((100cqw - 28px) * 1.083205));
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 28px;
+  width: fit-content;
+  height: fit-content;
+  max-width: 100%;
+}
+
+.case-card__cover--core .case-card__core-phone {
+  position: relative;
+  width: auto;
+  height: var(--case-card-core-interface-height);
+  aspect-ratio: 945 / 2048;
+  flex: 0 0 auto;
+}
+
+.case-card__cover--core .case-card__core-phone > img {
   display: block;
   width: 100%;
   height: 100%;
+  max-width: none;
+  object-fit: contain;
+}
+
+.case-card__cover--core .case-card__core-arabic {
+  display: block;
+  width: auto;
+  height: var(--case-card-core-interface-height);
+  max-width: none;
+  flex: 0 0 auto;
+  object-fit: contain;
+}
+
+.case-card__cover--core .case-card__core-video {
+  position: absolute;
+  left: 5.813953%;
+  top: 41.796875%;
+  z-index: 1;
+  display: block;
+  width: 88.372093%;
+  height: auto;
+  aspect-ratio: 1 / 1;
   object-fit: cover;
+  filter:
+    brightness(0.94)
+    contrast(1.10);
+  pointer-events: none;
+  transform: translateY(11.2%);
 }
 
-.case-card__meta {
-  min-height: 9rem;
-  padding: 24px;
-  background: #ffffff;
+/* X5 cover image fills the shared Cover. */
+.case-card__cover--x5 {
+  padding: 0;
 }
 
-.case-card__title,
-.case-card__description,
+.case-card__cover--x5 img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center;
+}
+
+.case-card__content {
+  display: grid;
+  grid-template-rows: 1fr auto 1fr;
+  min-width: 0;
+  padding: var(--case-card-content-padding) var(--case-card-content-padding) var(--case-card-content-padding) 0;
+}
+
+.case-card__client,
 .case-card__year {
   margin: 0;
-  font-size: 0.933333rem;
-  font-weight: 400;
-  line-height: 1.4;
+  color: var(--muted);
+}
+
+.case-card__header {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  align-self: start;
+  width: 100%;
+  min-width: 0;
+}
+
+.case-card__header .case-card__client {
+  align-self: center;
+}
+
+.ai-project-label {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 4px;
+  width: fit-content;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: var(--p1-font-size);
+}
+
+.ai-project-label__icon {
+  display: block;
+  flex: 0 0 auto;
+  width: auto;
+  height: 1em;
+}
+
+.ai-project-label__text {
+  color: transparent;
+  font-family: var(--p1-font-family);
+  font-size: var(--p1-font-size);
+  font-weight: var(--p1-font-weight);
+  line-height: var(--p1-line-height);
+  letter-spacing: var(--p1-letter-spacing);
+  background: linear-gradient(90deg, #e02893 0%, #000000 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.case-card__footer {
+  align-self: end;
+  min-width: 0;
+}
+
+.case-card__result-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--case-card-result-gap);
+  min-width: 0;
+  align-self: center;
 }
 
 .case-card__title {
-  text-decoration-line: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.12em;
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--case-card-title-font-family);
+  font-size: var(--case-card-title-font-size);
+  font-weight: var(--case-card-title-font-weight);
+  line-height: var(--case-card-title-line-height);
+  letter-spacing: var(--case-card-title-letter-spacing);
 }
 
-.case-card__description {
-  margin-top: 0.333333rem;
-  color: var(--muted);
+.case-card__client,
+.case-card__year,
+.achievement-tag {
+  font-family: var(--p1-font-family);
+  font-size: var(--p1-font-size);
+  font-weight: var(--p1-font-weight);
+  line-height: var(--p1-line-height);
+  letter-spacing: var(--p1-letter-spacing);
 }
 
-.case-card__year {
-  margin-top: 2.066667rem;
-  color: var(--muted);
+.achievement-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  align-items: flex-start;
+  column-gap: var(--achievement-list-gap);
+  row-gap: var(--achievement-list-gap);
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.case-card--pending .case-card__title {
-  color: var(--muted);
-  text-decoration: none;
+.achievement-tag {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  max-width: 100%;
+  height: auto;
+  padding: var(--achievement-tag-padding-block) var(--achievement-tag-padding-inline);
+  border-radius: var(--achievement-tag-radius);
+  background: var(--achievement-tag-bg);
+  color: var(--ink);
+  overflow-wrap: break-word;
 }
 
 .core-page {
@@ -372,6 +722,60 @@ a:focus-visible {
   outline-offset: 3px;
 }
 
+.core-nav {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 900;
+  height: 2.533333rem;
+  background: #111111;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(110%);
+  pointer-events: none;
+  transition:
+    transform 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 220ms ease,
+    visibility 0s linear 360ms;
+  will-change: transform;
+}
+
+.core-nav.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+  transition-delay: 0s;
+}
+
+.core-nav__list {
+  display: flex;
+  height: 100%;
+  align-items: center;
+  gap: 1.466667rem;
+  margin: 0;
+  padding: 0 var(--page-space);
+  list-style: none;
+}
+
+.core-nav__link {
+  color: rgba(255, 255, 255, 0.76);
+  font-size: 0.933333rem;
+  line-height: 1.4;
+  text-decoration: none;
+  white-space: normal;
+  text-align: center;
+  max-width: calc(100% - 8px);
+}
+
+.core-nav__link:hover,
+.core-nav__link:focus-visible,
+.core-nav__link[aria-current="location"] {
+  color: #ffffff;
+  text-decoration: none;
+}
+
 .case-body {
   background: #f4f4f4;
   padding-top: 8rem;
@@ -382,6 +786,7 @@ a:focus-visible {
   width: 100%;
   margin: 0 auto;
   padding: 8rem var(--page-space) 0;
+  scroll-margin-top: 2.533333rem;
 }
 
 .case-section#intro {
@@ -626,6 +1031,7 @@ a:focus-visible {
 
 .case-end {
   height: 6rem;
+  scroll-margin-top: 2.533333rem;
 }
 
 .mobile-note {
@@ -633,10 +1039,15 @@ a:focus-visible {
 }
 
 @media (max-device-width: 1023px) {
+  .home-page {
+    padding: 0;
+  }
+
   .hero,
   .portfolio,
   .core-intro,
   .case-body,
+  .core-nav,
   .core-close {
     display: none;
   }
@@ -671,10 +1082,6 @@ a:focus-visible {
 }
 
 @media (min-width: 1024px) and (max-height: 760px) {
-  .hero {
-    min-height: 640px;
-  }
-
   .hero__top {
     gap: 1.866667rem;
   }
@@ -685,10 +1092,12 @@ a:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .site-loader {
+  .site-loader,
+  .core-nav {
     transition: none;
   }
 }
+
 
 .core-intro__project-link {
   text-decoration: underline;
@@ -708,20 +1117,24 @@ a:focus-visible {
   background: #e6e6e6;
 }
 
+
 .case-scenario-gallery {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 229px));
   justify-content: center;
   align-items: start;
   gap: 75px;
-  width: auto;
   margin-top: 32px;
-  margin-left: calc(0px - var(--page-space));
-  margin-right: calc(0px - var(--page-space));
   padding: 144px clamp(48px, 10vw, 192px);
   background: #ffffff;
   overflow: hidden;
   box-sizing: border-box;
+}
+
+.case-scenario-gallery:not(.case-media) {
+  width: auto;
+  margin-left: calc(0px - var(--page-space));
+  margin-right: calc(0px - var(--page-space));
 }
 
 .case-scenario-gallery__image {
@@ -793,14 +1206,6 @@ a:focus-visible {
   text-align: center;
 }
 
-/* Continuous editorial cover */
-.core-intro {
-  width: 100%;
-  padding: 24px 24px 96px;
-  background: #ffffff;
-  box-sizing: border-box;
-}
-
 .core-intro__year {
   margin: 0;
   font-size: var(--text-size);
@@ -808,27 +1213,15 @@ a:focus-visible {
   line-height: 1.4;
 }
 
-.core-intro__copy {
-  width: 100%;
-  margin-top: 144px;
-}
-
 .core-intro__title {
-  max-width: 960px;
+  max-width: none;
   margin: 0;
   text-align: left;
   font-family: "Singel Portfolio", sans-serif;
-  font-size: 3.75rem;
+  font-size: 3rem;
   font-weight: 700;
   letter-spacing: -0.025em;
   line-height: 0.95;
-}
-
-.core-intro__store {
-  margin: 24px 0 0;
-  font-size: var(--text-size);
-  font-weight: 400;
-  line-height: 1.4;
 }
 
 .core-cover-placeholder {
@@ -846,15 +1239,17 @@ a:focus-visible {
   margin-top: calc(8rem + 1.306667rem);
 }
 
-/* v77: cover meta and larger case headings */
-.core-intro__meta {
-  display: flex;
-  align-items: baseline;
-  gap: 32px;
+/* Legacy hero rules apply only to archived case pages. */
+body:not(.case-page) .core-intro {
+  width: 100%;
+  padding: 24px 24px 96px;
+  background: #ffffff;
+  box-sizing: border-box;
 }
 
-.core-intro__store {
-  margin: 0;
+body:not(.case-page) .core-intro__copy {
+  width: 100%;
+  margin-top: 144px;
 }
 
 .case-body .case-heading {
@@ -908,6 +1303,7 @@ a:focus-visible {
   line-height: 1.5;
 }
 
+
 /* v83: compact rhythm inside sections, separators only between sections */
 .core-page .case-section:is(#discovery, #mvp, #scenarios, #branding) > .case-block + .case-block {
   margin-top: 4.8rem;
@@ -925,6 +1321,29 @@ a:focus-visible {
   margin-top: 4.8rem;
   margin-left: calc(24px - var(--page-space));
   background: #dedede;
+}
+
+
+/* v86: compact floating anchor navigation */
+.core-nav {
+  right: auto;
+  bottom: 24px;
+  left: 50%;
+  width: min(calc(100% - 48px), 720px);
+  height: 2.533333rem;
+  border-radius: 4px;
+  overflow: hidden;
+  transform: translate(-50%, 110%);
+}
+
+.core-nav.is-visible {
+  transform: translate(-50%, 0);
+}
+
+.core-nav__list {
+  justify-content: center;
+  gap: 1.466667rem;
+  padding: 0 20px;
 }
 
 /* v86: rounded outline table */
@@ -951,8 +1370,44 @@ a:focus-visible {
   border-bottom: 0;
 }
 
-/* v89: restore the original split hero */
-.core-intro {
+/* v88: pill tabs inside the floating anchor navigation */
+.core-nav__list {
+  gap: 0;
+  padding: 4px;
+  align-items: stretch;
+}
+
+.core-nav__list li {
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+  height: auto;
+}
+
+.core-nav__link {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  padding: 0 8px;
+  border-radius: 4px;
+  color: rgba(255, 255, 255, 0.5);
+  text-align: center;
+}
+
+.core-nav__link:hover,
+.core-nav__link:focus-visible {
+  color: #ffffff;
+}
+
+.core-nav__link[aria-current="location"] {
+  background: #343434;
+  color: #ffffff;
+}
+
+/* v89: archived split hero */
+body:not(.case-page) .core-intro {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   height: 48rem;
@@ -962,22 +1417,11 @@ a:focus-visible {
   box-sizing: border-box;
 }
 
-.core-intro__copy {
+body:not(.case-page) .core-intro__copy {
   min-width: 0;
   width: auto;
   margin-top: 0;
   padding: var(--page-space);
-}
-
-.core-intro__title {
-  max-width: none;
-  margin: 0;
-  text-align: left;
-  font-family: "Singel Portfolio", sans-serif;
-  font-size: 3rem;
-  font-weight: 700;
-  letter-spacing: -0.025em;
-  line-height: 0.95;
 }
 
 .core-intro__details {
@@ -992,7 +1436,7 @@ a:focus-visible {
   gap: 0.444444rem;
 }
 
-.core-intro__media {
+body:not(.case-page) .core-intro__media {
   position: relative;
   min-width: 0;
   display: flex;
@@ -1002,7 +1446,7 @@ a:focus-visible {
   overflow: hidden;
 }
 
-.core-intro__media img {
+body:not(.case-page) .core-intro__media img {
   display: block;
   width: 229px;
   height: auto;
@@ -1344,18 +1788,43 @@ a:focus-visible {
   content: none;
 }
 
-/* v105: enlarge hero phone and overlay looping animation inside the first screen */
-.core-intro__phone {
+
+/* v105: archived hero phone */
+body:not(.case-page) .core-intro__phone {
   position: relative;
   width: 263px;
   max-width: calc(100% - 48px);
   flex: 0 0 auto;
 }
 
-.core-intro__phone .core-intro__phone-image {
+body:not(.case-page) .core-intro__phone .core-intro__phone-image {
   display: block;
   width: 100%;
   height: auto;
+  object-fit: contain;
+}
+
+/* Mobile UI: the whole phone frame scales proportionally inside the media area. */
+.hero-card__media--mobile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  contain: size;
+}
+
+.hero-card__media--mobile > .core-intro__phone {
+  position: relative;
+  flex: 0 0 auto;
+  width: auto;
+  height: calc(100% - 160px);
+  aspect-ratio: 946 / 2048;
+}
+
+.hero-card__media--mobile > .core-intro__phone .core-intro__phone-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
   object-fit: contain;
 }
 
@@ -1445,16 +1914,18 @@ a:focus-visible {
   margin-top: 26.4px;
 }
 
-/* v117: hero background matches the gray table descriptors + restore animation */
-.core-intro__media {
+/* v115: anchor menu closer to the viewport bottom */
+.core-nav {
+  bottom: 16px;
+}
+
+/* v117: archived hero background + animation */
+body:not(.case-page) .core-intro__media {
   background: #e6e6e6;
 }
 
 .core-intro__phone-video {
   position: absolute;
-  left: 5.813953%;
-  top: 41.796875%;
-  width: 88.372093%;
   aspect-ratio: 1 / 1;
   display: block;
   object-fit: cover;
@@ -1462,27 +1933,46 @@ a:focus-visible {
     brightness(0.94)
     contrast(1.10);
   pointer-events: none;
+}
+
+/* Legacy archive geometry. */
+body:not(.case-page) .core-intro__phone-video {
+  left: 5.813953%;
+  top: 41.796875%;
+  width: 88.372093%;
   transform: translateY(26px);
+}
+
+/* Active CORE Hero video: square size proportional to the phone width, centered
+   in the free area between the text block bottom (34.1%) and Home Indicator top
+   (98.333%). Percentages keep the image and video scaling synchronously. */
+.hero-card__media--mobile .core-intro__phone-video {
+  left: 50%;
+  top: 66.216667%;
+  width: 88.372093%;
+  height: auto;
+  transform: translate(-50%, -50%);
 }
 
 /* v118: white page, structural dividers, softer table descriptors */
 
-/* Entire CORE case on white */
+/* Page surfaces follow the global paper background. */
 .core-page,
 .case-body {
-  background: #ffffff;
+  background: var(--paper);
 }
 
 /* First screen: white media half with a full-height center divider */
-.core-intro {
+body:not(.case-page) .core-intro {
   border-bottom: 1px solid #dedede;
 }
 
-.core-intro__media {
+body:not(.case-page) .core-intro__media {
   background: #ffffff;
   border-left: 1px solid #dedede;
   box-sizing: border-box;
 }
+
 
 /* Table descriptor/header background now uses the former case-body gray */
 .core-page #discovery .case-outline-table th {
@@ -1492,7 +1982,7 @@ a:focus-visible {
 /* v119: section descriptors replace the horizontal section dividers */
 
 /* No horizontal divider lines between the hero/body sections anymore */
-.core-intro {
+body:not(.case-page) .core-intro {
   border-bottom: 0;
 }
 
@@ -1573,14 +2063,37 @@ a:focus-visible {
   line-height: 1.4;
 }
 
+/* Anchor menu: content-width tabs with 8px side padding, distributed across the bar */
+.core-nav__list {
+  justify-content: space-between;
+  gap: 0;
+  padding: 4px;
+}
+
+.core-nav__list li {
+  flex: 0 0 auto;
+  min-width: 0;
+}
+
+.core-nav__link {
+  width: auto;
+  padding-left: 8px;
+  padding-right: 8px;
+}
+
 /* v122: restore the full-width bottom divider on the first screen */
-.core-intro {
+body:not(.case-page) .core-intro {
   border-bottom: 1px solid #dedede;
 }
 
 /* v123: all section descriptors gray + wider anchor-link padding */
 .core-page .case-section[data-case-section] > .case-section__label {
   color: #8a8a8a !important;
+}
+
+.core-nav__link {
+  padding-left: 16px;
+  padding-right: 16px;
 }
 
 /* v124: all tables use a white background */
@@ -1628,8 +2141,8 @@ a:focus-visible {
   display: none !important;
 }
 
-/* v126: first case screen never exceeds the visible viewport */
-.core-intro {
+/* v126: archived first case screen never exceeds the visible viewport */
+body:not(.case-page) .core-intro {
   height: min(48rem, 100svh);
 }
 
@@ -1637,6 +2150,7 @@ a:focus-visible {
 .core-page #scenarios .case-scenario-gallery{
   margin-top: 39.6px;
 }
+
 
 /* v136: bring the first Branding block onto the same editorial grid as the newer sections */
 .core-page .case-section#branding > .case-block.case-block--section-start {
@@ -1682,90 +2196,9 @@ a:focus-visible {
   box-decoration-break: clone;
 }
 
-/* v138: homepage case covers updated */
-.case-card__preview {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #f4f4f4;
-}
 
-.case-card--pending .case-card__preview {
-  background: #f4f4f4;
-}
-
-.case-card__preview img,
-.case-card__preview video {
-  max-width: none;
-}
-
-.case-card__preview--core img {
-  width: auto;
-  height: 80%;
-  object-fit: contain;
-}
-
-.case-card__preview--echo,
-.case-card__preview--core-tracker {
-  justify-content: flex-end;
-}
-
-.case-card__preview--echo img,
-.case-card__preview--core-tracker img {
-  width: auto;
-  height: 80%;
-  object-fit: contain;
-  object-position: right center;
-}
-
-/* Preserve the ECHO cover height, but show Core Tracker's left edge.
-   The oversized screenshot intentionally clips at the right frame edge. */
-.case-card__preview--core-tracker {
-  justify-content: flex-start;
-  padding-left: 11%;
-}
-
-.case-card__preview--core-tracker img {
-  flex-shrink: 0;
-}
-
-/* X5: center the folder; place the Arial caption just beneath it. */
-.case-card__preview--x5 {
-  position: relative;
-  container-type: inline-size;
-}
-
-.case-card__preview--x5 img {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  display: block;
-  width: 36.7cqw;
-  height: auto;
-  object-fit: contain;
-  transform: translate(-50%, -50%);
-}
-
-.case-card__x5-label {
-  position: absolute;
-  top: calc(50% + 16cqw);
-  left: 50%;
-  transform: translateX(-50%);
-  margin: 0;
-  color: #171717;
-  font-family: "Arial Portfolio", Arial, sans-serif;
-  font-size: 3.9cqw;
-  font-weight: 400;
-  line-height: 1.2;
-  white-space: nowrap;
-}
-
-/* v140: cleaner homepage titles + matching CORE hero media background */
-.case-card__title {
-  text-decoration: none;
-}
-
-.core-intro__media {
+/* v140: matching archived CORE hero media background */
+body:not(.case-page) .core-intro__media {
   background: #f4f4f4;
 }
 
@@ -1787,6 +2220,21 @@ a:focus-visible {
 .core-page table td {
   text-align: left !important;
   vertical-align: top !important;
+}
+
+/* v152: equal-width anchor navigation items with no gaps */
+.core-nav__list {
+  gap: 0;
+}
+
+.core-nav__list li {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.core-nav__link {
+  width: 100%;
+  justify-content: center;
 }
 
 /* v156: task intro with client context in one continuous text layer */
@@ -1826,6 +2274,7 @@ a:focus-visible {
   font-weight: 400;
   line-height: 1.4;
 }
+
 
 .core-page #discovery .case-scenario-gallery {
   margin-top: 39.6px;
@@ -1935,47 +2384,46 @@ a:focus-visible {
   max-width: none;
 }
 
+
+
 /* v200: one consistent text-to-visual gap across the case */
 .core-page .case-body :is(.case-lead, .case-copy, .case-highlight, .case-article-copy, .case-task-copy) + :is(.case-scenario-gallery, .media-placeholder--feature){
   margin-top: 22px !important;
 }
+
 
 /* v205: one generous paragraph-to-visual gap, based on the proxy subblock rhythm */
 .core-page .case-body :is(.case-lead, .case-copy, .case-highlight, .case-article-copy, .case-task-copy) + :is(.case-scenario-gallery, .media-placeholder--feature){
   margin-top: 48px !important;
 }
 
-/* v218: reuse the CORE hero animation on the homepage cover */
-.case-card__preview--core .case-card__core-phone {
-  position: relative;
-  height: 80%;
-  aspect-ratio: 945 / 2048;
+
+/* v207: compact three-item anchor navigation */
+.core-nav {
+  width: fit-content;
+  max-width: calc(100% - 48px);
+}
+
+.core-nav__list {
+  width: fit-content;
+  justify-content: center;
+  gap: 0;
+  padding: 4px;
+}
+
+.core-nav__list li {
   flex: 0 0 auto;
+  width: auto;
+  min-width: 0;
 }
 
-.case-card__preview--core .case-card__core-phone > img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
+.core-nav__link {
+  width: auto;
+  padding-left: 16px;
+  padding-right: 16px;
+  white-space: nowrap;
 }
 
-.case-card__preview--core .case-card__core-video {
-  position: absolute;
-  left: 5.813953%;
-  top: 41.796875%;
-  width: 88.372093%;
-  height: auto;
-  aspect-ratio: 1 / 1;
-  display: block;
-  object-fit: cover;
-  filter:
-    brightness(0.94)
-    contrast(1.10);
-  pointer-events: none;
-  transform: translateY(11.2%);
-  z-index: 1;
-}
 
 /* v222: animated symbolic illustration overlays in onboarding */
 .core-page #scenarios .case-animated-screen {
@@ -2018,8 +2466,16 @@ a:focus-visible {
   transform: translateY(22px);
 }
 
-/* v232: Loom video-presentation teaser at the bottom of the CORE hero copy */
-.core-intro__copy {
+
+/* v226: leave the standard block gap after the final Branding block
+   so the fixed anchor navigation does not cover the ending content. */
+.core-page #branding > .case-block:last-child {
+  margin-bottom: 6.912rem;
+}
+
+
+/* v232: archived hero copy layout */
+body:not(.case-page) .core-intro__copy {
   display: flex;
   flex-direction: column;
   height: 100%;
@@ -2061,15 +2517,61 @@ a:focus-visible {
   margin-bottom: 0;
 }
 
+
+/* v242: four explicit anchor targets + symmetric compact anchor menu */
+.core-nav {
+  width: max-content;
+  max-width: calc(100% - 48px);
+}
+
+.core-nav__list {
+  display: inline-flex;
+  width: max-content;
+  max-width: 100%;
+  justify-content: flex-start;
+  gap: 0;
+  padding: 4px;
+  box-sizing: border-box;
+}
+
+.core-nav__list li {
+  flex: 0 0 auto;
+  width: auto;
+  min-width: 0;
+}
+
+.core-nav__link {
+  width: auto;
+  padding-left: 16px;
+  padding-right: 16px;
+  white-space: nowrap;
+}
+
+
+/* v243: remove the inherited 8px trailing gap inside anchor tabs. */
+.core-nav__link {
+  max-width: none !important;
+}
+
 /* Restore the standard inter-block rhythm before Branding. */
 .core-page #scenarios + #branding {
   margin-top: 6.912rem;
 }
 
+
+/* v244: keep the standard block gap above scroll targets.
+   This preserves the visual rhythm and prevents anchored headings
+   from sticking to the browser's top edge. */
+.core-page .case-block {
+  scroll-margin-top: 6.912rem;
+}
+
+
 /* v245: second onboarding screen gets the planet animation with the same scale and vertical offset as the first symbolic overlay. */
 .core-page #scenarios .case-scenario-gallery__item--onboarding-planet .case-animated-screen__video {
   transform: translateY(22px);
 }
+
 
 /* v247: keep the enlarged onboarding planet centered and move it 15px back up. */
 .core-page #scenarios .case-scenario-gallery__item--onboarding-planet .case-animated-screen__video {
@@ -2078,14 +2580,21 @@ a:focus-visible {
   transform: translate(-50%, 22px);
 }
 
-/* v250: ECHO case first screen — same cover treatment as the homepage preview, using the full-resolution source. */
-.echo-page .echo-intro__media {
+
+/* v249: anchor-menu clicks use explicit coordinates in JS; this remains as a fallback for direct hash navigation. */
+.core-page [data-nav-anchor] {
+  scroll-margin-top: 6.912rem;
+}
+
+
+/* v250: archived ECHO first screen treatment. */
+body.echo-page:not(.case-page) .echo-intro__media {
   justify-content: flex-end;
   align-items: center;
   background: #f4f4f4;
 }
 
-.echo-page .echo-intro__media .echo-intro__cover-image {
+body.echo-page:not(.case-page) .echo-intro__media .echo-intro__cover-image {
   display: block;
   width: auto;
   height: 80%;
@@ -2095,26 +2604,6 @@ a:focus-visible {
   flex: 0 0 auto;
 }
 
-/* v252: keep case years aligned to the bottom of homepage card metadata. */
-.case-card__meta {
-  display: flex;
-  flex-direction: column;
-}
-
-.case-card__year {
-  margin-top: auto;
-}
-
-/* v254: double the vertical breathing room before the year on homepage case cards.
-   The metadata panel grows by the previous standard gap, so CORE and ECHO years stay aligned. */
-.case-card__meta {
-  min-height: 9rem;
-}
-
-/* v255: homepage self-presentation uses the same visual pattern as case video teasers. */
-.hero__video-presentation {
-  margin-top: auto;
-}
 
 /* v259: compact contact row with blinking availability dot and socials tooltip. */
 .bio__contacts--inline {
@@ -2217,6 +2706,7 @@ a:focus-visible {
   }
 }
 
+
 /* v260: static centered status dot; contact row has no underlined items. */
 .bio__contacts--inline {
   align-items: center;
@@ -2234,12 +2724,14 @@ a:focus-visible {
   text-decoration: none !important;
 }
 
+
 /* v261: remove inherited underline from all spans inside the inline contacts row. */
 .bio__contacts--inline span,
 .bio__contacts--inline a,
 .bio__socials-trigger {
   text-decoration: none !important;
 }
+
 
 /* v271: ECHO success block — compact side column, equal Context/Value columns. */
 .core-page .case-body .echo-success-table {
@@ -2271,6 +2763,7 @@ a:focus-visible {
 .core-page .case-block--value-path .echo-value-path__conclusion {
   margin-top: 32px !important;
 }
+
 
 /* v277: ECHO — two full-resolution desktop screens in one wide visual field. */
 .core-page .case-block--echo-registration .echo-desktop-gallery {
@@ -2314,6 +2807,7 @@ a:focus-visible {
   }
 }
 
+
 /* v279: ECHO platform sides — same table language as the rest of Discovery. */
 .core-page .case-body .echo-platform-sides-table {
   table-layout: auto !important;
@@ -2338,6 +2832,7 @@ a:focus-visible {
   margin-top: 16px;
 }
 
+
 /* v284: ECHO campaign step labels, matching CORE chat-control captions. */
 .core-page .case-block--echo-campaign .echo-desktop-gallery__item {
   flex-direction: column;
@@ -2352,6 +2847,7 @@ a:focus-visible {
   line-height: 1.35;
   text-align: center;
 }
+
 
 /* v285: ECHO active campaign — one desktop centered in the same media frame. */
 .core-page .case-block--echo-campaign-live .echo-desktop-gallery {
@@ -2381,6 +2877,7 @@ a:focus-visible {
   }
 }
 
+
 /* v290: enlarge the active-campaign and company-page desktop screenshots by 10%. */
 .core-page .case-block--echo-campaign-live .echo-desktop-gallery__image {
   width: 56.6960625% !important;
@@ -2392,6 +2889,7 @@ a:focus-visible {
     width: 100% !important;
   }
 }
+
 
 /* v293: ECHO — visual placeholder for the closed MVP cycle. */
 .core-page .case-block--mvp-cycle .echo-mvp-cycle-visual {
@@ -2427,6 +2925,7 @@ a:focus-visible {
   }
 }
 
+
 /* v294: ECHO architecture block with a full-width placeholder for the future structure diagram. */
 .core-page .case-block--echo-architecture .echo-architecture-frame {
   grid-template-columns: 1fr;
@@ -2435,6 +2934,17 @@ a:focus-visible {
 .core-page .case-block--echo-architecture .echo-architecture-frame__placeholder {
   width: 100%;
   min-height: clamp(360px, 36vw, 620px);
+}
+
+
+/* v299: keep one standard block interval after the final ECHO block
+   so the floating anchor navigation does not cover the ending content. */
+.echo-page #discovery {
+  padding-bottom: 0;
+}
+
+.echo-page #results > .case-block:last-child {
+  margin-bottom: 6.912rem;
 }
 
 /* v301: ECHO Results is a true case section so its descriptor sits left like Task/Discovery. */
@@ -2457,6 +2967,8 @@ a:focus-visible {
   line-height: 1.5;
 }
 
+
+
 /* v302: make the ECHO architecture diagram and its gray frame ~25% shorter. */
 .core-page .case-block--echo-architecture .echo-architecture-frame {
   padding: clamp(48px, 6vw, 96px) clamp(32px, 4vw, 64px);
@@ -2465,6 +2977,7 @@ a:focus-visible {
 .core-page .case-block--echo-architecture .echo-desktop-gallery__image {
   width: 70.284375%;
 }
+
 
 /* v304: ECHO — hidden draft block for the collaboration-limit interface. */
 .core-page .case-block--collaboration-limit .echo-collaboration-limit-visual {
@@ -2495,6 +3008,7 @@ a:focus-visible {
     padding: 48px var(--page-space);
   }
 }
+
 
 /* v309: ECHO UI as a standalone anchored section. */
 .echo-page #ui {
@@ -2539,124 +3053,19 @@ a:focus-visible {
   line-height: 1.5;
 }
 
-/* v312: homepage self-presentation opens in a medium-size modal video player. */
-.hero__video-presentation {
-  appearance: none;
-  display: block;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: inherit;
-  text-align: left;
-  cursor: pointer;
-}
-
-.hero__video-presentation .core-intro__video-copy,
-.hero__video-presentation .core-intro__video-title {
-  display: block;
-}
-
-.presentation-open {
-  overflow: hidden;
-}
-
-.presentation-modal {
-  width: min(820px, calc(100vw - 96px));
-  max-width: none;
-  padding: 0;
-  border: 0;
-  border-radius: 12px;
-  background: #111111;
-  overflow: visible;
-  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.28);
-}
-
-.presentation-modal::backdrop {
-  background: rgba(0, 0, 0, 0.62);
-}
-
-.presentation-modal__frame {
-  position: relative;
-  width: 100%;
-  overflow: hidden;
-  border-radius: inherit;
-  background: #111111;
-}
-
-.presentation-modal__video {
-  display: block;
-  width: 100%;
-  height: auto;
-  max-height: calc(100vh - 96px);
-  aspect-ratio: 3 / 2;
-  object-fit: contain;
-  background: #111111;
-}
-
-.presentation-modal__close {
-  position: absolute;
-  z-index: 2;
-  top: 12px;
-  right: 12px;
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  padding: 0 0 2px;
-  border: 0;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.92);
-  color: #111111;
-  font-family: Arial, sans-serif;
-  font-size: 24px;
-  font-weight: 400;
-  line-height: 1;
-  cursor: pointer;
-}
-
-@media (max-width: 900px) {
-  .presentation-modal {
-    width: calc(100vw - 32px);
-  }
-
-  .presentation-modal__video {
-    max-height: calc(100vh - 48px);
-  }
-}
-
-/* v314: play icon in the self-presentation teaser and larger close button in the modal. */
-.hero__video-presentation .core-intro__video-title {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.core-intro__video-play {
-  display: inline-block;
-  flex: 0 0 auto;
-  color: #111111;
-}
-
-.presentation-modal__close {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 45px;
-  height: 45px;
-  padding: 0;
-  font-size: 30px;
-}
 
 /* v316: case video presentations are temporarily hidden but kept in markup. */
 .core-page .core-intro__video-presentation {
   display: none;
 }
 
+
 /* v317: real project links on the ECHO cover keep the existing visual style. */
 a.core-intro__project-link {
   color: inherit;
   cursor: pointer;
 }
+
 
 /* v318: inline reference link inside the first ECHO Discovery heading. */
 .case-heading__link {
@@ -2666,12 +3075,14 @@ a.core-intro__project-link {
   text-underline-offset: 0.12em;
 }
 
+
 /* v319: ECHO project links stay on one line; comma is not underlined. */
 .echo-page .core-intro__project-separator {
   display: inline-block;
   margin-right: 4px;
   text-decoration: none;
 }
+
 
 /* v322: interactive socials popover stays open while moving onto its links. */
 .bio__socials-tooltip {
@@ -2698,6 +3109,7 @@ a.core-intro__project-link {
   text-underline-offset: 0.12em;
 }
 
+
 /* v324: socials popover uses the same underline treatment as Activities / Article. */
 .bio__socials-tooltip > a,
 .bio__socials-tooltip > span {
@@ -2714,6 +3126,7 @@ a.core-intro__project-link {
 .bio__socials-tooltip > span:hover {
   text-decoration-color: currentColor !important;
 }
+
 
 /* v333: Core AI callout follows the same 720px editorial grid. */
 .core-page #discovery .case-ai-callout {
@@ -2757,6 +3170,7 @@ a.core-intro__project-link {
   }
 }
 
+
 /* v336: reuse the AI review pattern in the protected-connection scenario. */
 .core-page #scenarios .case-ai-callout--proxy {
   position: relative;
@@ -2799,47 +3213,6 @@ a.core-intro__project-link {
   }
 }
 
-/* Homepage closing motto: centered, secondary text, balanced vertical spacing. */
-.ai-site-credit {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  padding: 32px 24px;
-  border-top: 1px solid #d9d9d9;
-  background: #ffffff;
-  box-sizing: border-box;
-}
-
-.ai-site-credit p {
-  margin: 0;
-  color: var(--muted);
-  font-size: var(--text-size);
-  font-weight: 400;
-  line-height: 1.4;
-}
-
-.ai-site-credit__motto {
-  text-align: center;
-}
-
-@media (max-device-width: 1023px) {
-  .ai-site-credit {
-    display: none;
-  }
-}
-
-/* v350: compact two-line metadata on homepage cards (title + year).
-   Remove the reserved third-row height and keep years along the bottom edge. */
-.portfolio .case-card__meta {
-  min-height: 0;
-  flex: 1 0 auto;
-}
-
-.portfolio .case-card__description {
-  margin-top: auto;
-  padding-top: 0.666666rem;
-}
 
 /* v352: HH resume is a separate underlined link in the contact row. */
 .bio__contacts--inline a.bio__hh-link {
@@ -2853,8 +3226,8 @@ a.core-intro__project-link {
   text-decoration-color: currentColor !important;
 }
 
-/* v354: CORE cover — bare year at bottom of text column; no status/meta grid. */
-.core-page .core-intro__copy > .core-intro__year {
+/* Legacy archive CORE cover — bare year at bottom of text column. */
+body:not(.case-page).core-page .core-intro__copy > .core-intro__year {
   margin-top: auto;
   padding-top: 24px;
   flex-shrink: 0;
@@ -2886,6 +3259,7 @@ a.core-intro__project-link {
 .core-page #discovery > .case-block--section-start:not(.case-block--discovery-audience) > .case-section__label {
   display: none;
 }
+
 
 /* v358: CORE / Proxy narrative before Contact; preserves established 720px tables
    and full-bleed, neutral gray visual frames; desktop only. */
@@ -2948,11 +3322,16 @@ a.core-intro__project-link {
 }
 
 .core-page #scenarios .case-block--proxy-new .proxy-visual {
-  width: auto;
   min-height: clamp(340px, 42vw, 640px);
-  margin: 39.6px calc(0px - var(--page-space)) 0;
+  margin-top: 39.6px;
   background: #e6e6e6;
   box-sizing: border-box;
+}
+
+.core-page #scenarios .case-block--proxy-new .proxy-visual:not(.case-media) {
+  width: auto;
+  margin-left: calc(0px - var(--page-space));
+  margin-right: calc(0px - var(--page-space));
 }
 
 .core-page #scenarios .case-block--proxy-new .proxy-visual--flow {
@@ -2966,6 +3345,7 @@ a.core-intro__project-link {
   width: 100%;
   height: auto;
 }
+
 
 /* v360 — CORE Discovery: risk zones and prioritization in the existing
    editorial layout. Only the two new tables are affected. Desktop-first. */
@@ -3042,6 +3422,7 @@ a.core-intro__project-link {
   color: #d72727;
   font-weight: 400;
 }
+
 
 /* v361: CORE opening: three separate editorial descriptors and aligned text.
    Keep the existing visual system, but make Client/Problem/Task rhythm consistent. */
@@ -3160,11 +3541,18 @@ a.core-intro__project-link {
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
-  margin: 39.6px calc(0px - var(--page-space)) 0;
+  margin-top: 39.6px;
+  margin-bottom: 0;
   padding: 40px var(--page-space);
   background: #e6e6e6;
   color: #818181;
   text-align: center;
+}
+
+.core-page #scenarios .case-block--agreed .case-agreed-visual:not(.case-media) {
+  width: auto;
+  margin-left: calc(0px - var(--page-space));
+  margin-right: calc(0px - var(--page-space));
 }
 .core-page #scenarios .case-block--agreed .case-agreed-visual__content {
   display: flex;
@@ -3192,9 +3580,9 @@ a.core-intro__project-link {
   white-space: nowrap;
 }
 
-/* v364 — CORE: fit the opening screen to the complete desktop viewport.
-   Scope this correction to /core/ so the archived /core2/ remains unchanged. */
-.core-page--condensed > .core-intro {
+
+/* v364 — archived condensed pages fit the opening screen to the viewport. */
+body.core-page--condensed:not(.case-page) > .core-intro {
   height: 100vh;
   height: 100svh;
 }
@@ -3272,12 +3660,13 @@ a.core-intro__project-link {
 
 /* v366 — Shared viewport-fit dimensions for interactive mobile case screens.
    Figma reference: 375 × 812. The phone is capped by the available viewport
-   space between its top padding and the bottom of the viewport.
+   space between its top padding and the fixed bottom case navigation.
    A single width scales all internal cqw typography, spacing and controls.
    Apply .case-ui-device to the next interactive phone; change only its
    aspect-ratio for different reference dimensions. */
 .core-page--condensed {
   --case-ui-top-space: clamp(24px, 3.2rem, 60px);
+  --case-ui-nav-space: calc(2.533333rem + 24px + 24px);
   --case-ui-max-width: 25rem;
 }
 .core-page--condensed #scenarios .case-block--proxy-new .proxy-prototype-stage {
@@ -3288,7 +3677,7 @@ a.core-intro__project-link {
   width: min(
     100%,
     var(--case-ui-max-width),
-    calc((100svh - var(--case-ui-top-space)) * 0.46182266)
+    calc((100svh - var(--case-ui-top-space) - var(--case-ui-nav-space)) * 0.46182266)
   );
 }
 @supports (height: 100dvh) {
@@ -3296,7 +3685,7 @@ a.core-intro__project-link {
     width: min(
       100%,
       var(--case-ui-max-width),
-      calc((100dvh - var(--case-ui-top-space)) * 0.46182266)
+      calc((100dvh - var(--case-ui-top-space) - var(--case-ui-nav-space)) * 0.46182266)
     );
   }
 }
@@ -3397,6 +3786,7 @@ a.core-intro__project-link {
   .core-page .proxy-scenario__play {transition:none;}
 }
 
+
 /* CORE Proxy walkthrough: local speech bubbles pinned to relevant interface rows. */
 .core-page .proxy-prototype-stage .proxy-demo-bubble {
   position: absolute;
@@ -3463,15 +3853,18 @@ a.core-intro__project-link {
   display: none !important;
 }
 
+
 /* v393 — CORE Notifications Live Preview fills the viewport width, outside
    the scenario section's horizontal padding; the phone remains centered.
    Other prototype and editorial blocks keep their existing gutters. */
 .core-page #scenarios .notification-prototype-stage {
   display:flex; align-items:center; justify-content:center; background:#e6e6e6;
+  padding:var(--case-ui-top-space,clamp(24px,3.2rem,60px)) 20px; min-height:0;
+}
+.core-page #scenarios .notification-prototype-stage:not(.case-media) {
   width:auto;
   margin-left:calc(0px - var(--page-space));
   margin-right:calc(0px - var(--page-space));
-  padding:var(--case-ui-top-space,clamp(24px,3.2rem,60px)) 20px; min-height:0;
 }
 .core-page .notification-app { background:#494d32; }
 .core-page .notification-app .proxy-app__nav { border-bottom:1px solid rgba(255,255,255,.07); }
@@ -3500,6 +3893,7 @@ a.core-intro__project-link {
 .core-page .notification-app__disable {position:absolute;bottom:5.172%;left:5.6%;width:87.2%;height:4.926%;border:0;border-radius:2.133cqw;background:#52563c;color:#f5f5f5;font:inherit;font-size:4cqw;display:flex;align-items:center;justify-content:center;cursor:default;}
 .core-page .notification-app__message strong,.core-page .notification-app__message > span {transition:opacity .2s ease;}
 @media(prefers-reduced-motion:reduce) {.core-page .notification-app__toast,.core-page .notification-app__switch,.core-page .notification-app__knob {transition:none;}}
+
 
 /* v392 — Text-crisp Quick-inspired spring. Retain the 450ms / -10px / +3px
    motion curve; animate only vertical position, never scale text or the SVG.
@@ -3562,9 +3956,13 @@ a.core-intro__project-link {
 
 /* v394 — Contact QR flow: fixed 375×812 Figma scale, instant transitions. */
 .core-page #scenarios .contact-prototype-stage {
-  width:auto; margin-left:calc(0px - var(--page-space));margin-right:calc(0px - var(--page-space));
   padding:var(--case-ui-top-space,clamp(24px,3.2rem,60px)) 20px;min-height:0;background:#e6e6e6;
   display:flex;align-items:center;justify-content:center;
+}
+.core-page #scenarios .contact-prototype-stage:not(.case-media) {
+  width:auto;
+  margin-left:calc(0px - var(--page-space));
+  margin-right:calc(0px - var(--page-space));
 }
 .core-page .contact-app{background:#494d32;color:#f5f5f5;}
 .core-page .contact-app [hidden]{display:none!important;}
@@ -3667,6 +4065,7 @@ a.core-intro__project-link {
 .core-page .contact-app__local {
   padding-right:3.733333cqw;
 }
+
 
 /* v406 — Self-running Contacts → QR → Scan walkthrough.
    Reuse the proxy macOS cursor and preserve the existing camera animation. */
@@ -3950,6 +4349,93 @@ a.core-intro__project-link {
   text-align: center;
 }
 
+/* CORE: expandable second level above the existing floating anchor bar. */
+.core-page .core-nav { overflow: visible; }
+.core-page .core-nav__scenarios { position: relative; }
+.core-page .core-nav__toggle {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: auto;
+  height: 100%;
+  min-height: 100%;
+  margin: 0;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.76);
+  font: 400 0.933333rem/1.4 "Arial Portfolio", Arial, sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.core-page .core-nav__toggle:hover,
+.core-page .core-nav__toggle:focus-visible { color: #fff; }
+.core-page .core-nav__toggle.is-current {
+  background: #343434;
+  color: #fff;
+}
+.core-page .core-nav__toggle:focus-visible,
+.core-page .core-nav__sublink:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -2px;
+}
+.core-page .core-nav__chevron {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-top: -3px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 150ms ease, margin-top 150ms ease;
+}
+.core-page .core-nav__toggle[aria-expanded="true"] .core-nav__chevron {
+  margin-top: 3px;
+  transform: rotate(225deg);
+}
+.core-page .core-nav__submenu {
+  position: absolute;
+  left: 0;
+  right: auto;
+  bottom: calc(100% + 12px);
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  width: max-content;
+  margin: 0;
+  padding: 4px;
+  box-sizing: border-box;
+  border-radius: 6px;
+  background: #111;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+  list-style: none;
+}
+.core-page .core-nav__submenu[hidden] { display: none; }
+.core-page .core-nav__submenu li {
+  display: block;
+  flex: none;
+  width: 100%;
+  height: auto;
+}
+.core-page .core-nav__submenu .core-nav__sublink {
+  box-sizing: border-box;
+  display: flex;
+  width: 100%;
+  min-height: 36px;
+  justify-content: flex-start;
+  padding: 8px 12px;
+  font-size: 0.933333rem;
+  text-align: left;
+}
+@media (prefers-reduced-motion: reduce) {
+  .core-page .core-nav__chevron { transition: none; }
+}
+
+
 /* v426 — CORE chats: align screenshot gallery with viewport-fit phone prototypes. */
 .core-page--condensed #scenarios .case-block--agreed .case-agreed-visual--chats-gallery {
   display: grid;
@@ -3982,7 +4468,7 @@ a.core-intro__project-link {
 }
 .core-page--condensed #scenarios .case-agreed-visual--chats-gallery .chats-gallery__image {
   display: block;
-  width: min(100%, var(--case-ui-max-width), calc((100svh - var(--case-ui-top-space) - 44px) * 0.46182266));
+  width: min(100%, var(--case-ui-max-width), calc((100svh - var(--case-ui-top-space) - var(--case-ui-nav-space) - 44px) * 0.46182266));
   height: auto;
   max-width: 100%;
   max-height: none;
@@ -3991,7 +4477,7 @@ a.core-intro__project-link {
 }
 @supports (height: 100dvh) {
   .core-page--condensed #scenarios .case-agreed-visual--chats-gallery .chats-gallery__image {
-    width: min(100%, var(--case-ui-max-width), calc((100dvh - var(--case-ui-top-space) - 44px) * 0.46182266));
+    width: min(100%, var(--case-ui-max-width), calc((100dvh - var(--case-ui-top-space) - var(--case-ui-nav-space) - 44px) * 0.46182266));
   }
 }
 @media (max-width: 920px) {
@@ -4003,6 +4489,12 @@ a.core-intro__project-link {
     max-width: 400px;
     margin-inline: auto;
   }
+}
+
+/* CORE Branding: preserve one standard 6.912rem rhythm unit after the final
+   content block, keeping it clear of the fixed floating anchor navigation. */
+.core-page .case-body > #branding {
+  padding-bottom: 6.912rem;
 }
 
 /* ============================================================
@@ -4134,6 +4626,74 @@ a.core-intro__project-link {
   margin-block: 0 !important;
 }
 
+/* v427 — unified light anchor navigation, promoted from the CORE Tracker case.
+   One shared look for every case: full-width white bar, light dropdown. */
+.core-page .core-nav {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  padding: 12px;
+  box-sizing: border-box;
+  background: #ffffff;
+  border-top: 1px solid #dedede;
+  transform: translateY(110%);
+}
+.core-page .core-nav.is-visible { transform: translateY(0); }
+.core-page .core-nav__list {
+  height: auto;
+  padding: 0;
+}
+.core-page .core-nav__link {
+  color: var(--muted);
+  padding: 6px 12px;
+  border-radius: 8px;
+}
+.core-page .core-nav__toggle {
+  padding: 6px 12px;
+  border-radius: 8px;
+  color: var(--muted);
+}
+.core-page .core-nav__link:hover,
+.core-page .core-nav__link:focus-visible,
+.core-page .core-nav__link[aria-current="location"] { color: #000000; }
+.core-page .core-nav__link[aria-current="location"],
+.core-page .core-nav__sublink[aria-current="location"],
+.core-page .core-nav__toggle.is-current { background: #f4f4f4; color: #000000; }
+.core-page .core-nav__toggle:hover,
+.core-page .core-nav__toggle:focus-visible { color: #000000; }
+.core-page .core-nav__submenu {
+  left: auto;
+  right: 0;
+  background: #ffffff;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+.core-page .core-nav__sublink { color: var(--muted); }
+.core-page .core-nav__sublink:hover,
+.core-page .core-nav__sublink:focus-visible,
+.core-page .core-nav__sublink[aria-current="location"] { color: #000000; }
+.core-page .core-nav__link:focus-visible,
+.core-page .core-nav__toggle:focus-visible,
+.core-page .core-nav__sublink:focus-visible { outline-color: #000000; }
+
+/* Active case pages: the fixed anchor navigation docks flush to the viewport
+   bottom and aligns horizontally with the Case Body card edges. Left/right use
+   the page padding; no extra vertical offset, margin, or transform is applied
+   beyond the shared show/hide transform. */
+.core-page.case-page .core-nav {
+  left: var(--page-padding);
+  right: var(--page-padding);
+  bottom: 0;
+  width: auto;
+  max-width: none;
+  margin: 0;
+  border-radius: 0 0 var(--card-radius) var(--card-radius);
+  background: #ffffff;
+  box-shadow: none;
+}
+
 /* v428 — shared "Мой вклад" bullet list (from the CORE Tracker case). */
 .core-tracker-intro__value-list {
   display: flex;
@@ -4158,21 +4718,17 @@ a.core-intro__project-link {
   background: currentColor;
 }
 
-/* Image Frame — the shared container for images in case bodies.
+/* Image Frame — the shared inner layout for images in case bodies.
    The frame owns its background, equal inner padding, centering and
-   adaptive multi-image grid. The outer 48px gap is the page rhythm. */
+   adaptive multi-image grid; Case Media owns its outer card geometry. */
 .core-page .case-body .image-frame {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-items: center;
   justify-items: center;
   gap: var(--image-frame-row-gap) var(--image-frame-column-gap);
-  width: auto;
-  margin: 0 calc(0px - var(--page-space)) 0;
   padding: var(--image-frame-padding);
   background: var(--image-frame-bg);
-  box-sizing: border-box;
-  overflow: hidden;
 }
 .core-page .case-body .image-frame--pair {
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -4205,4 +4761,152 @@ a.core-intro__project-link {
   font-weight: 400;
   line-height: 1.35;
   text-align: center;
+}
+
+/* Case Media — shared rounded container for images and media visuals inside the
+   white Case Body card of active case pages. Add .case-media to a media container;
+   inner grids, padding and backgrounds stay with the media-specific classes.
+   The width and negative gutter margins compensate for the .case-section side
+   padding so the rendered width is Case Body width - 24px, with 12px insets from
+   the white card edges. Legacy full-bleed geometry remains on non-.case-media
+   containers (archives and text-only placeholders). */
+.case-page .case-body .case-media {
+  width: calc(
+    100% + var(--page-space) + var(--page-space) - var(--page-padding) - var(--page-padding)
+  );
+  margin-left: calc(var(--page-padding) - var(--page-space));
+  margin-right: calc(var(--page-padding) - var(--page-space));
+  height: auto;
+  border-radius: var(--case-card-cover-radius);
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+/* v457 — compact 40px case-card cursor with arrow slide. */
+@property --case-card-cursor-scale {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+.home-page .case-card-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 2147483647;
+  display: block;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #1b1b1b;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  transform-origin: 0 0;
+  transform: translate3d(var(--case-card-cursor-x, -200px), var(--case-card-cursor-y, -200px), 0)
+    scale(var(--case-card-cursor-scale)) translate(-50%, -50%);
+  --case-card-cursor-scale: 0;
+  transition: --case-card-cursor-scale 180ms ease-out;
+  will-change: transform;
+}
+
+.home-page .case-card-cursor.is-visible {
+  --case-card-cursor-scale: 1;
+}
+
+.home-page .case-card-cursor__arrow {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: block;
+  width: 20px;
+  height: 20px;
+  margin: auto;
+  pointer-events: none;
+  user-select: none;
+  will-change: transform;
+}
+
+.home-page .case-card-cursor__arrow--out {
+  transform: translateX(0px);
+}
+
+.home-page .case-card-cursor__arrow--in {
+  transform: translateX(-40px);
+}
+
+.home-page .case-card-cursor.is-arrow-running .case-card-cursor__arrow--out {
+  animation: case-card-cursor-arrow-out 300ms cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+.home-page .case-card-cursor.is-arrow-running .case-card-cursor__arrow--in {
+  animation: case-card-cursor-arrow-in 300ms cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+@keyframes case-card-cursor-arrow-out {
+  from {
+    transform: translateX(0px);
+  }
+  to {
+    transform: translateX(40px);
+  }
+}
+
+@keyframes case-card-cursor-arrow-in {
+  from {
+    transform: translateX(-40px);
+  }
+  to {
+    transform: translateX(0px);
+  }
+}
+
+.is-card-cursor-active .home-page .projects-list > .case-card,
+.is-card-cursor-active .home-page .projects-list > .case-card * {
+  cursor: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-page .case-card-cursor {
+    transition: none;
+  }
+
+  .home-page .case-card-cursor .case-card-cursor__arrow {
+    animation: none !important;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .home-page .case-card-cursor {
+    display: none;
+  }
+}
+
+/* v456 — shared card architecture for active case pages. */
+body.core-page.case-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--projects-list-gap);
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 100vh;
+  padding: var(--page-padding);
+  background: var(--paper);
+}
+
+body.core-page.case-page > .case-body {
+  width: 100%;
+  height: auto;
+  box-sizing: border-box;
+  border-radius: var(--card-radius);
+  background: var(--case-card-bg);
+}
+
+@media (max-device-width: 1023px) {
+  body.core-page.case-page {
+    display: block;
+    padding: 0;
+  }
 }

@@ -14,23 +14,21 @@
     <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png?v=240" />
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=240" />
     <link rel="preload" as="image" href="assets/optimized-v219/nikita-kozlov-1728w.jpg?v=219" />
-    <link rel="preload" as="image" href="assets/optimized-v219/case-core-v138-945w.png?v=219" />
-    <link rel="preload" as="image" href="assets/core-tracker-notes-cover-1024w.webp?v=notes3k"
-      imagesrcset="assets/core-tracker-notes-cover-1024w.webp?v=notes3k 1024w, assets/core-tracker-notes-cover-2048w.webp?v=notes3k 2048w"
-      imagesizes="(max-width: 960px) 100vw, 38vw" />
-    <link rel="preload" as="image" href="assets/optimized-v219/case-echo-v138-1334w.png?v=219" />
+    <link rel="preload" as="image" href="assets/case-core-v138.png" />
+    <link rel="preload" as="image" href="assets/core-tracker2-notes-cover-3022w.webp" />
+    <link rel="preload" as="image" href="assets/echo-company-page-v288.png" />
     <script>
       document.documentElement.classList.add("is-loading");
     </script>
-    <link rel="stylesheet" href="styles.css?v=427-unified-nav" />
+    <link rel="stylesheet" href="styles.css?v=465-hero-text-composition" />
   </head>
-  <body>
+  <body class="home-page">
     <div class="site-loader" role="status" aria-live="polite">
       <span class="site-loader__text">Загрузка</span>
     </div>
 
-    <main class="hero" aria-label="Кратко о Никите Козлове">
-      <section class="hero__info">
+    <main class="hero-card hero" aria-label="Кратко о Никите Козлове">
+      <section class="hero-card__content hero__info">
         <div class="hero__top">
           <h1 class="hero__name">Козлов Никита</h1>
 
@@ -66,21 +64,15 @@
           </div>
         </div>
 
-        <button
-          class="core-intro__video-presentation hero__video-presentation"
-          type="button"
-          aria-label="Открыть самопрезентацию"
-          aria-haspopup="dialog"
-          data-presentation-open
-        >
-          <img class="core-intro__video-avatar" src="assets/self-presentation-avatar-v313.jpg" alt="" width="96" height="96" loading="lazy" decoding="async" aria-hidden="true" />
-          <span class="core-intro__video-copy">
-            <span class="core-intro__video-title"><svg class="core-intro__video-play" aria-hidden="true" width="12" height="14" viewBox="0 0 12 14" style="display:inline-block;flex:0 0 auto;margin-right:0;vertical-align:-2px;color:#111111"><path d="M1 1.25L11 7L1 12.75V1.25Z" fill="currentColor"/></svg>Самопрезентация на 1:30 мин.</span>
-          </span>
-        </button>
+        <div class="bio">
+          <section class="bio__section">
+            <p class="bio__label">Девиз</p>
+            <p class="bio__lead">Не обещаю знать всё, но обещаю разобраться</p>
+          </section>
+        </div>
       </section>
 
-      <figure class="hero__portrait">
+      <figure class="hero-card__media hero__portrait">
         <img
           src="assets/optimized-v219/nikita-kozlov-864w.jpg?v=219"
           srcset="assets/optimized-v219/nikita-kozlov-864w.jpg?v=219 864w, assets/optimized-v219/nikita-kozlov-1728w.jpg?v=219 1728w"
@@ -93,73 +85,84 @@
           decoding="async"
         />
       </figure>
+      <div class="job-search-status" aria-hidden="true">
+        <span class="job-search-status__line">в активном</span>
+        <span class="job-search-status__line">поиске</span>
+      </div>
     </main>
 
-    <dialog class="presentation-modal" aria-label="Самопрезентация Никиты Козлова" data-presentation-modal>
-      <div class="presentation-modal__frame">
-        <button class="presentation-modal__close" type="button" aria-label="Закрыть видео" data-presentation-close style="width:45px;height:45px;font-size:30px;display:flex;align-items:center;justify-content:center;padding:0;">×</button>
-        <video
-          class="presentation-modal__video"
-          controls
-          playsinline
-          preload="none"
-          data-presentation-video
-        >
-          <source src="assets/self-presentation-v312.mp4" type="video/mp4" />
-        </video>
-      </div>
-    </dialog>
-
     <section class="portfolio" id="projects" aria-label="Проекты">
-      <div class="portfolio__grid">
+      <div class="projects-list">
         <article class="case-card">
-          <a class="case-card__link" href="core-tracker/" aria-label="Открыть кейс Избавил заказчика от необходимости хранить данные в 2 внешних сервисах. Привёл UI в соответствие с его ожиданиями">
-            <div class="case-card__preview case-card__preview--core-tracker">
-              <img
-                src="assets/core-tracker-notes-cover-1024w.webp?v=notes3k"
-                srcset="assets/core-tracker-notes-cover-1024w.webp?v=notes3k 1024w, assets/core-tracker-notes-cover-2048w.webp?v=notes3k 2048w"
-                sizes="(max-width: 960px) 100vw, 38vw"
-                alt="Интерфейс заметок консьерж-сервиса CORE"
-                width="2048"
-                height="1113"
-                data-critical-image
-                decoding="async"
-              />
+          <div class="case-card__cover case-card__cover--core-tracker">
+            <img
+              src="assets/core-tracker2-notes-cover-3022w.webp"
+              alt="Интерфейс заметок консьерж-сервиса CORE"
+              width="3022"
+              height="1644"
+              data-critical-image
+              decoding="async"
+            />
+          </div>
+          <div class="case-card__content">
+            <div class="case-card__header">
+              <p class="case-card__client">Иностранная компания (NDA)</p>
+              <span class="ai-project-label">
+                <img class="ai-project-label__icon" src="assets/star.svg" alt="" width="17" height="17" aria-hidden="true" />
+                <span class="ai-project-label__text">AI-шный проект</span>
+              </span>
             </div>
-            <div class="case-card__meta">
-              <p class="case-card__title">Избавил заказчика от необходимости хранить данные в 2 внешних сервисах. Привёл UI в соответствие с его ожиданиями</p>
-              <p class="case-card__description">2026</p>
+            <div class="case-card__result-group">
+              <h2 class="case-card__title">От нейрослопа к системному развитию продукта</h2>
+              <ul class="achievement-list" aria-label="Результаты">
+                <li class="achievement-tag">Отказ от 2 внешних сервисов</li>
+                <li class="achievement-tag">−43% кликов в ключевом сценарии</li>
+                <li class="achievement-tag">Единая визуальная система</li>
+              </ul>
             </div>
-          </a>
+            <div class="case-card__footer">
+              <p class="case-card__year">2026</p>
+            </div>
+          </div>
+          <a class="case-card__link" href="core-tracker/" aria-label="Открыть кейс: От нейрослопа к системному развитию продукта"></a>
         </article>
 
         <article class="case-card">
-          <a class="case-card__link" href="echo/" aria-label="Открыть кейс Развил идею заказчика в продуктовую концепцию для привлечения инвестиций">
-            <div class="case-card__preview case-card__preview--echo">
-              <img
-                src="assets/echo-cover-v298.png"
-                alt="Обложка кейса ECHO"
-                width="1473"
-                height="1425"
-                data-critical-image
-                decoding="async"
-              />
+          <div class="case-card__cover case-card__cover--echo">
+            <img
+              src="assets/echo-company-page-v288.png"
+              alt="Обложка кейса ECHO"
+              width="2048"
+              height="1351"
+              data-critical-image
+              decoding="async"
+            />
+          </div>
+          <div class="case-card__content">
+            <div class="case-card__header">
+              <p class="case-card__client">Иностранная компания (NDA)</p>
             </div>
-            <div class="case-card__meta">
-              <p class="case-card__title">Развил идею заказчика в продуктовую концепцию для привлечения инвестиций</p>
-              <p class="case-card__description">2026</p>
+            <div class="case-card__result-group">
+              <h2 class="case-card__title">Развил идею заказчика в продуктовую концепцию для привлечения инвестиций</h2>
+              <ul class="achievement-list" aria-label="Результаты">
+                <li class="achievement-tag">Обоснованные границы MVP</li>
+                <li class="achievement-tag">Визуальная концепция продукта</li>
+                <li class="achievement-tag">Сквозной процесс взаимодействия 2 аудиторий</li>
+              </ul>
             </div>
-          </a>
+            <div class="case-card__footer">
+              <p class="case-card__year">2026</p>
+            </div>
+          </div>
+          <a class="case-card__link" href="echo/" aria-label="Открыть кейс: Развил идею заказчика в продуктовую концепцию для привлечения инвестиций"></a>
         </article>
 
         <article class="case-card">
-          <a class="case-card__link" href="core/" aria-label="Открыть кейс Закрыл 4 потенциальные точки раскрытия данных пользователя в мессенджере">
-            <div class="case-card__preview case-card__preview--core">
+          <div class="case-card__cover case-card__cover--core">
+            <div class="case-card__core-interfaces">
               <div class="case-card__core-phone">
                 <img
-                  src="assets/optimized-v219/case-core-v138-473w.png?v=219"
-                  srcset="assets/optimized-v219/case-core-v138-473w.png?v=219 473w, assets/optimized-v219/case-core-v138-945w.png?v=219 945w"
-                  sizes="(max-width: 960px) 100vw, 31vw"
+                  src="assets/case-core-v138.png"
                   alt="Обложка кейса CORE"
                   width="945"
                   height="2048"
@@ -178,42 +181,66 @@
                   <source src="assets/head-v208.mp4?v=221" type="video/mp4" />
                 </video>
               </div>
-            </div>
-            <div class="case-card__meta">
-              <p class="case-card__title">Закрыл 4 потенциальные точки раскрытия данных пользователя в мессенджере</p>
-              <p class="case-card__description">2026</p>
-            </div>
-          </a>
-        </article>
-
-        <article class="case-card">
-          <a class="case-card__link" href="x5/" aria-label="Открыть кейс аудит X5">
-            <div class="case-card__preview case-card__preview--core-tracker case-card__preview--x5-desktop">
               <img
-                src="assets/x5-cover-v2-2048w.webp"
-                srcset="assets/x5-cover-v2-1024w.webp 1024w, assets/x5-cover-v2-2048w.webp 2048w"
-                sizes="(max-width: 960px) 100vw, 38vw"
-                alt="Интерфейс детальной страницы заявки в платформе аудита X5"
-                width="2048"
-                height="1048"
+                class="case-card__core-arabic"
+                src="assets/core-arabic.webp"
+                alt="Интерфейс управления вызовами на арабском языке"
+                width="960"
+                height="2079"
                 data-critical-image
                 decoding="async"
               />
             </div>
-            <div class="case-card__meta">
-              <p class="case-card__title">Исключил риски утечки данных, сократил трудозатраты сотрудников и устранил разрозненность коммуникаций для ритейл-гиганта Х5</p>
-              <p class="case-card__description">2026</p>
+          </div>
+          <div class="case-card__content">
+            <div class="case-card__header">
+              <p class="case-card__client">Иностранная компания (NDA)</p>
             </div>
-          </a>
+            <div class="case-card__result-group">
+              <h2 class="case-card__title">Закрыл 4 потенциальные точки раскрытия данных пользователя в частном мессенджере</h2>
+              <ul class="achievement-list" aria-label="Результаты">
+                <li class="achievement-tag">Новый визуальный код</li>
+                <li class="achievement-tag">Интерфейс на 2 языках: eng, arab</li>
+              </ul>
+            </div>
+            <div class="case-card__footer">
+              <p class="case-card__year">2025</p>
+            </div>
+          </div>
+          <a class="case-card__link" href="core/" aria-label="Открыть кейс: Закрыл 4 потенциальные точки раскрытия данных пользователя в частном мессенджере"></a>
         </article>
 
-
+        <article class="case-card">
+          <div class="case-card__cover case-card__cover--x5">
+            <img
+              src="assets/x5-cover-home.webp"
+              alt="Обложка кейса X5"
+              width="1380"
+              height="780"
+              data-critical-image
+              decoding="async"
+            />
+          </div>
+          <div class="case-card__content">
+            <div class="case-card__header">
+              <p class="case-card__client">Ритейл-гигант X5</p>
+            </div>
+            <div class="case-card__result-group">
+              <h2 class="case-card__title">От разрозненных процессов к единой веб-платформе управления аудитом для 5 ролей</h2>
+              <ul class="achievement-list" aria-label="Результаты">
+                <li class="achievement-tag">Продуктовая и визуальная концепции</li>
+                <li class="achievement-tag">Снижение риска утечки данных</li>
+                <li class="achievement-tag">Снижение дискоммуникации пользователей</li>
+              </ul>
+            </div>
+            <div class="case-card__footer">
+              <p class="case-card__year">2026</p>
+            </div>
+          </div>
+          <a class="case-card__link" href="x5/" aria-label="Открыть кейс: От разрозненных процессов к единой веб-платформе управления аудитом для 5 ролей"></a>
+        </article>
       </div>
     </section>
-
-    <div class="ai-site-credit">
-      <p class="ai-site-credit__motto">Не обещаю знать всё, но обещаю разобраться</p>
-    </div>
 
     <main class="mobile-note">
       <div class="mobile-note__content">
@@ -260,38 +287,12 @@
       })();
     </script>
 
-    <script>
-      (() => {
-        const openButton = document.querySelector("[data-presentation-open]");
-        const modal = document.querySelector("[data-presentation-modal]");
-        const closeButton = document.querySelector("[data-presentation-close]");
-        const video = document.querySelector("[data-presentation-video]");
+    <div class="case-card-cursor" aria-hidden="true">
+      <img class="case-card-cursor__arrow case-card-cursor__arrow--out" src="assets/card-cursor-arrow.svg" alt="" width="20" height="20" />
+      <img class="case-card-cursor__arrow case-card-cursor__arrow--in" src="assets/card-cursor-arrow.svg" alt="" width="20" height="20" />
+    </div>
 
-        if (!openButton || !modal || !closeButton || !video) return;
-
-        const openModal = () => {
-          modal.showModal();
-          document.documentElement.classList.add("presentation-open");
-          video.play().catch(() => {});
-        };
-
-        const closeModal = () => {
-          if (modal.open) modal.close();
-        };
-
-        openButton.addEventListener("click", openModal);
-        closeButton.addEventListener("click", closeModal);
-
-        modal.addEventListener("click", (event) => {
-          if (event.target === modal) closeModal();
-        });
-
-        modal.addEventListener("close", () => {
-          document.documentElement.classList.remove("presentation-open");
-          video.pause();
-          video.currentTime = 0;
-        });
-      })();
-    </script>
+    <script src="case-card-reveal.js?v=451-card-reveal"></script>
+    <script src="case-card-cursor.js?v=457-card-cursor-arrow"></script>
   </body>
 </html>
