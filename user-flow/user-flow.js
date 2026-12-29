@@ -183,7 +183,15 @@
 
       const labelElement = document.createElement("span");
       labelElement.className = "uf-node__label";
-      labelElement.textContent = node.label;
+      const labelLines = node.label.split("\n");
+      labelElement.textContent = labelLines.shift() ?? "";
+      if (labelLines.length) {
+        labelElement.appendChild(document.createTextNode("\n"));
+        const secondaryElement = document.createElement("span");
+        secondaryElement.className = "uf-node__label-secondary";
+        secondaryElement.textContent = labelLines.join("\n");
+        labelElement.appendChild(secondaryElement);
+      }
       nodeElement.appendChild(labelElement);
 
       stage.appendChild(nodeElement);

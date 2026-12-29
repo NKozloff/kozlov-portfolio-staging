@@ -55,6 +55,8 @@
   --p1-letter-spacing: 0;
 
   --page-space: 1.333333rem;
+  /* Secondary text inside visual materials: schemes, charts and diagrams. */
+  --visual-secondary-text-color: #717171;
   --image-frame-bg: #f4f4f4;
   --image-frame-padding: clamp(24px, 3.2rem, 60px);
   --image-frame-row-gap: var(--case-space-48);
@@ -2913,7 +2915,7 @@ body.echo-page:not(.case-page) .echo-intro__media .echo-intro__cover-image {
 }
 
 .core-page .case-block--mvp-cycle .echo-mvp-cycle-visual__placeholder {
-  color: #9a9a9a;
+  color: var(--visual-secondary-text-color, #717171);
   font-size: 14px;
   font-weight: 400;
   line-height: 1.35;
@@ -3001,7 +3003,7 @@ body.echo-page:not(.case-page) .echo-intro__media .echo-intro__cover-image {
 }
 
 .core-page .case-block--collaboration-limit .echo-collaboration-limit-visual__placeholder {
-  color: #9a9a9a;
+  color: var(--visual-secondary-text-color, #717171);
   font-size: 14px;
   font-weight: 400;
   line-height: 1.35;
@@ -3551,7 +3553,7 @@ body:not(.case-page).core-page .core-intro__copy > .core-intro__year {
   margin-bottom: 0;
   padding: 40px var(--page-space);
   background: #e6e6e6;
-  color: #818181;
+  color: var(--visual-secondary-text-color, #717171);
   text-align: center;
 }
 
@@ -3571,7 +3573,6 @@ body:not(.case-page).core-page .core-intro__copy > .core-intro__year {
 }
 .core-page #scenarios .case-block--agreed .case-agreed-visual__meta {
   font: 400 13px/1.4 "Arial Portfolio", Arial, sans-serif;
-  opacity: 0.7;
 }
 /* Newly introduced scenario label uses the current descriptor styling at the left. */
 .core-page #scenarios .case-block--agreed.case-block--section-start {

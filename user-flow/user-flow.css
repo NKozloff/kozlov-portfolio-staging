@@ -144,6 +144,10 @@
   display: block;
 }
 
+.uf-node__label-secondary {
+  color: var(--visual-secondary-text-color, #717171);
+}
+
 /* ------------------------------------------------------------
    FlowConnector + FlowPort
    Secondary is a variant of the same component, driven by the
@@ -178,8 +182,9 @@
 
 /* ------------------------------------------------------------
    FlowLabel
-   Color follows the connector variant; geometry is placed by JS
-   outside nodes, connector lines and other labels.
+   Text uses the shared secondary-text token for visual materials;
+   connector lines, ports and arrows keep their own variant colors.
+   Geometry is placed by JS outside nodes, connector lines and labels.
    ------------------------------------------------------------ */
 .uf-label {
   position: absolute;
@@ -189,7 +194,7 @@
   display: block;
   margin: 0;
   padding: 0;
-  color: var(--uf-connector-primary-color);
+  color: var(--visual-secondary-text-color, #717171);
   font-family: var(--uf-font-family);
   font-size: var(--uf-font-size);
   font-weight: var(--uf-font-weight);
@@ -197,10 +202,6 @@
   letter-spacing: var(--uf-letter-spacing);
   white-space: nowrap;
   pointer-events: none;
-}
-
-.uf-label[data-variant="secondary"] {
-  color: var(--uf-connector-secondary-color);
 }
 
 @media (prefers-reduced-motion: reduce) {
