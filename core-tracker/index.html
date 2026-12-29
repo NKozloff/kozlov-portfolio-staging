@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="../styles.css?v=468-hide-case-close" />
   <link rel="stylesheet" href="../case-tabs/case-tabs.css?v=5" />
   <link rel="stylesheet" href="../user-flow/user-flow.css?v=1" />
-  <link rel="stylesheet" href="./clicks-microcase.css?v=1" />
+  <link rel="stylesheet" href="./clicks-microcase.css?v=2" />
 <style>
 .x5-page .case-body :is(.case-heading,.case-lead,.case-highlight,.x5-copy,.x5-table-wrap){width:min(100%,720px);max-width:720px;margin-left:auto;margin-right:auto;box-sizing:border-box}
 .x5-page .x5-copy{font:400 var(--text-size)/1.4 "Arial Portfolio",Arial,sans-serif}
@@ -333,22 +333,24 @@ body.core-page.core-tracker2-page .case-body .core-tracker-task-gallery .echo-de
                     <script type="application/json" data-uf-spec>
                       {
                         "nodes": [
-                          { "id": "client", "label": "Клиент\nСвои задачи", "row": 0, "column": 0 },
-                          { "id": "assistant", "label": "Бизнес-ассистент\nКлючевой пользователь\nСвои задачи и задачи клиента", "row": 1, "column": 0 },
-                          { "id": "scenario-group", "label": "Создание связки из задач\nTask Tracker", "row": 1, "column": 1 }
+                          { "id": "client", "label": "Клиент", "row": 1, "column": 0, "icon": "<svg viewBox='0 0 20 20' fill='none' stroke='currentColor' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><circle cx='10' cy='6.2' r='3.2'/><path d='M4.2 16c.7-3.2 2.8-4.8 5.8-4.8s5.1 1.6 5.8 4.8'/></svg>" },
+                          { "id": "assistant", "label": "Бизнес-ассистент", "row": 1, "column": 1, "icon": "<svg viewBox='0 0 20 20' fill='none' stroke='currentColor' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><circle cx='10' cy='6.2' r='3.2'/><path d='M4.2 16c.7-3.2 2.8-4.8 5.8-4.8s5.1 1.6 5.8 4.8'/></svg>" },
+                          { "id": "task", "label": "Задача", "row": 1, "column": 2 },
+                          { "id": "related-top", "label": "Связанная задача", "row": 0, "column": 3 },
+                          { "id": "related-middle", "label": "Связанная задача", "row": 1, "column": 3 },
+                          { "id": "related-bottom", "label": "Связанная задача", "row": 2, "column": 3 }
                         ],
                         "connectors": [
-                          { "id": "client-assistant", "from": "client", "to": "assistant", "route": "straight", "fromSide": "bottom", "toSide": "top" },
-                          { "id": "assistant-scenario", "from": "assistant", "to": "scenario-group", "route": "straight" },
-                          { "id": "client-scenario", "from": "client", "to": "scenario-group", "route": "curved", "fromSide": "right", "toSide": "top", "variant": "secondary" }
+                          { "id": "client-assistant", "from": "client", "to": "assistant", "route": "straight" },
+                          { "id": "assistant-task", "from": "assistant", "to": "task", "route": "straight" },
+                          { "id": "task-related-top", "from": "task", "to": "related-top", "route": "curved" },
+                          { "id": "task-related-middle", "from": "task", "to": "related-middle", "route": "straight" },
+                          { "id": "task-related-bottom", "from": "task", "to": "related-bottom", "route": "curved" },
+                          { "id": "client-task-secondary", "from": "client", "to": "task", "route": "loop", "side": "bottom", "variant": "secondary", "label": "Вторичный сценарий" }
                         ]
                       }
                     </script>
                   </figure>
-                  <div class="clicks-legend" aria-label="Легенда">
-                    <span class="clicks-legend__item"><span class="clicks-legend__sample" aria-hidden="true"></span>Сплошная линия — Основной сценарий.</span>
-                    <span class="clicks-legend__item"><span class="clicks-legend__sample clicks-legend__sample--secondary" aria-hidden="true"></span>Пунктирная линия — Вторичный сценарий.</span>
-                  </div>
                 </div>
               </div>
             </div>
@@ -818,7 +820,7 @@ body.core-page.core-tracker2-page .case-body .core-tracker-task-gallery .echo-de
   </div>
 <main class="mobile-note"><div class="mobile-note__content"><h1>Проекты лучше смотреть на большом экране</h1><p>Откройте сайт на компьютере — так макеты сохранят все детали.</p></div></main>
   <script src="../user-flow/user-flow.js?v=1" defer></script>
-  <script src="./clicks-microcase.js?v=1" defer></script>
+  <script src="./clicks-microcase.js?v=2" defer></script>
   <script src="../case-tabs/case-tabs.js?v=3" defer></script>
 </body>
 </html>
