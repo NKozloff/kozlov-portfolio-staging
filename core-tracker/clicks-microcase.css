@@ -190,8 +190,3 @@
   width: calc(4 / 7 * 100%);
   background: var(--uf-connector-primary-color, #2d2d2d);
 }
-
-/* Reserved space for the future interactive prototype. */
-.clicks-prototype-slot {
-  min-height: clamp(240px, 28vw, 420px);
-}
