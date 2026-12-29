@@ -104,6 +104,20 @@
   width: auto !important;
 }
 
+/* Validation task tree: single-line hug cards, left-aligned central column. */
+.clicks-case [data-clicks-diagram="validation"] {
+  --uf-container-padding-inline: 0px;
+}
+
+.clicks-case [data-clicks-diagram="validation"] .uf-flow__stage {
+  justify-items: start;
+}
+
+.clicks-case [data-clicks-diagram="validation"] .uf-node {
+  max-width: none;
+  white-space: nowrap;
+}
+
 /* Horizontal comparison chart (As-Is 7 clicks, To-Be 4 clicks). */
 .clicks-bar-chart {
   display: grid;
