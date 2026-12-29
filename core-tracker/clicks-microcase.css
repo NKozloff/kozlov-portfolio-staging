@@ -1,0 +1,245 @@
+/* ============================================================
+   Core Tracker microcase "−43% кликов при создании задач"
+   Scoped additions for diagrams, chart and prototype slot.
+   Reuses P1, Case Body, Image Frame, Case Media, User Flow,
+   case tables and existing highlight/risk colors.
+   ============================================================ */
+
+/* User Flow instances live inside the shared Image Frame plashka. */
+.clicks-case .clicks-flow {
+  --uf-container-bg: transparent;
+  --uf-container-radius: 0;
+  --uf-container-padding-block: 100px;
+  --uf-connector-port-fill: var(--image-frame-bg, #f4f4f4);
+  --uf-node-height: auto;
+  --uf-flow-column-gap: 56px;
+  --uf-flow-row-gap: 40px;
+  max-width: 100%;
+}
+
+.clicks-case .clicks-flow .uf-node {
+  box-sizing: border-box;
+  max-width: 260px;
+  height: auto;
+  padding: 16px 24px;
+  white-space: pre-line;
+  text-align: center;
+}
+
+.clicks-case .clicks-flow .uf-label {
+  white-space: pre-line;
+  text-align: center;
+}
+
+/* Problem nodes and problem cards reuse the existing case risk color. */
+.clicks-case .clicks-flow .uf-node[data-uf-node^="problem-"],
+.clicks-case .clicks-flow .uf-node[data-uf-node^="card-"] {
+  color: #d72727;
+  box-shadow: inset 0 0 0 1px #d72727;
+}
+
+/* Dashed secondary scenario and repetition connectors. */
+.clicks-case .clicks-flow .uf-connector[data-variant="secondary"] .uf-connector__line {
+  stroke-dasharray: 6 5;
+}
+
+/* Scheme 03 has four columns plus problem cards in the same grid;
+   keep its columns compact so the whole flow fits at 1024px. */
+.clicks-case [data-uf-flow][aria-label^="Схема 03"] {
+  --uf-flow-column-gap: 32px;
+}
+
+.clicks-case [data-uf-flow][aria-label^="Схема 03"] .uf-node[data-uf-node^="card-"] {
+  max-width: 190px;
+}
+
+/* Group node with the task tree inside (Scheme 01). */
+.clicks-case .clicks-flow .uf-node.clicks-flow__group-node {
+  max-width: 360px;
+  padding: 24px;
+  white-space: normal;
+  text-align: left;
+}
+
+.clicks-group-node__title {
+  display: block;
+  font-weight: 700;
+}
+
+.clicks-group-node__subtitle {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+}
+
+.clicks-tree,
+.clicks-tree__children {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.clicks-tree {
+  margin-top: 16px;
+}
+
+.clicks-tree__children {
+  margin-top: 8px;
+  margin-left: 12px;
+  padding-left: 18px;
+  border-left: 1px solid var(--uf-connector-secondary-color, #b4b4b4);
+}
+
+.clicks-tree__item {
+  position: relative;
+}
+
+.clicks-tree__children > .clicks-tree__item::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -18px;
+  width: 14px;
+  border-top: 1px solid var(--uf-connector-secondary-color, #b4b4b4);
+}
+
+.clicks-tree__label {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: var(--uf-node-radius, 8px);
+  background: var(--uf-node-bg, #ffffff);
+  color: var(--uf-node-color, #000000);
+  box-shadow: inset 0 0 0 1px #dadada;
+  line-height: var(--uf-line-height, 1.4);
+}
+
+/* Legend for Scheme 01. */
+.clicks-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 24px;
+  margin-top: 8px;
+  font-family: var(--p1-font-family, "Arial Portfolio", Arial, sans-serif);
+  font-size: var(--p1-font-size, var(--text-size, 1rem));
+  font-weight: var(--p1-font-weight, 400);
+  line-height: var(--p1-line-height, 1.4);
+  letter-spacing: var(--p1-letter-spacing, 0);
+  color: var(--ink);
+}
+
+.clicks-legend__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.clicks-legend__sample {
+  flex: none;
+  width: 34px;
+  height: 0;
+  border-top: 2px solid var(--uf-connector-primary-color, #2d2d2d);
+}
+
+.clicks-legend__sample--secondary {
+  border-top-style: dashed;
+  border-top-color: var(--uf-connector-secondary-color, #b4b4b4);
+}
+
+/* Scheme 08: task tree on the left, statement on the right. */
+.clicks-case .clicks-scheme08 {
+  display: grid;
+  grid-template-columns: minmax(0, auto) minmax(0, 320px);
+  align-items: center;
+  justify-content: center;
+  gap: clamp(32px, 5vw, 80px);
+  width: 100%;
+}
+
+.clicks-scheme08__note {
+  margin: 0;
+  font-family: var(--p1-font-family, "Arial Portfolio", Arial, sans-serif);
+  font-size: var(--p1-font-size, var(--text-size, 1rem));
+  font-weight: var(--p1-font-weight, 400);
+  line-height: var(--p1-line-height, 1.4);
+  letter-spacing: var(--p1-letter-spacing, 0);
+  color: var(--ink);
+}
+
+.clicks-scheme08__note p {
+  margin: 0;
+}
+
+.clicks-scheme08__note p + p {
+  margin-top: 4px;
+}
+
+.clicks-diagram__footnote {
+  margin: 0 !important;
+}
+
+/* Horizontal comparison chart (As-Is 7 clicks, To-Be 4 clicks). */
+.clicks-bar-chart {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr) max-content;
+  align-items: center;
+  column-gap: 16px;
+  row-gap: 24px;
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  font-family: var(--p1-font-family, "Arial Portfolio", Arial, sans-serif);
+  font-size: var(--p1-font-size, var(--text-size, 1rem));
+  font-weight: var(--p1-font-weight, 400);
+  line-height: var(--p1-line-height, 1.4);
+  letter-spacing: var(--p1-letter-spacing, 0);
+  color: var(--ink);
+}
+
+.clicks-bar-chart__label,
+.clicks-bar-chart__value {
+  white-space: nowrap;
+}
+
+.clicks-bar-chart__track {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 24px;
+}
+
+.clicks-bar-chart__bar {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--uf-connector-secondary-color, #b4b4b4);
+}
+
+.clicks-bar-chart__bar--as-is {
+  width: 100%;
+}
+
+.clicks-bar-chart__bar--to-be {
+  width: calc(4 / 7 * 100%);
+  background: var(--uf-connector-primary-color, #2d2d2d);
+}
+
+/* Reserved space for the future interactive prototype. */
+.clicks-prototype-slot {
+  min-height: clamp(240px, 28vw, 420px);
+}
+
+@media (max-width: 900px) {
+  .clicks-case .clicks-scheme08 {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: 24px;
+  }
+
+  .clicks-scheme08__note {
+    text-align: center;
+  }
+}
