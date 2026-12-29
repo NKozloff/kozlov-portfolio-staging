@@ -43,16 +43,6 @@
   stroke-dasharray: 6 5;
 }
 
-/* Scheme 03 has four columns plus problem cards in the same grid;
-   keep its columns compact so the whole flow fits at 1024px. */
-.clicks-case [data-uf-flow][aria-label^="Схема 03"] {
-  --uf-flow-column-gap: 32px;
-}
-
-.clicks-case [data-uf-flow][aria-label^="Схема 03"] .uf-node[data-uf-node^="card-"] {
-  max-width: 190px;
-}
-
 /* Scheme 01: horizontal participant flow with a secondary bottom loop. */
 .clicks-case [data-clicks-diagram="scheme01"] {
   --uf-node-icon-size: 19px;
@@ -70,6 +60,28 @@
 
 .clicks-case [data-clicks-diagram="scheme01"] .uf-connector[data-variant="secondary"] .uf-connector__line {
   stroke-dasharray: none;
+}
+
+/* Scheme 02: unified seven-step As-Is horizontal flow with two secondary top loops. */
+.clicks-case [data-clicks-diagram="scheme02"] {
+  --uf-container-padding-inline: 0px;
+  --uf-flow-column-gap: clamp(24px, 3vw, 64px);
+  --uf-loop-rail-offset: 48px;
+}
+
+.clicks-case [data-clicks-diagram="scheme02"] .uf-node {
+  max-width: none;
+  white-space: nowrap;
+}
+
+@media (max-width: 1220px) {
+  .clicks-case [data-clicks-diagram="scheme02"] {
+    --uf-flow-column-gap: clamp(16px, 2vw, 24px);
+  }
+
+  .clicks-case [data-clicks-diagram="scheme02"] .uf-node {
+    padding-inline: 16px;
+  }
 }
 
 /* Scheme 08: task tree on the left, statement on the right. */

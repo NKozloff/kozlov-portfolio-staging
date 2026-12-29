@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="../styles.css?v=468-hide-case-close" />
   <link rel="stylesheet" href="../case-tabs/case-tabs.css?v=5" />
   <link rel="stylesheet" href="../user-flow/user-flow.css?v=4" />
-  <link rel="stylesheet" href="./clicks-microcase.css?v=4" />
+  <link rel="stylesheet" href="./clicks-microcase.css?v=5" />
 <style>
 .x5-page .case-body :is(.case-heading,.case-lead,.case-highlight,.x5-copy,.x5-table-wrap){width:min(100%,720px);max-width:720px;margin-left:auto;margin-right:auto;box-sizing:border-box}
 .x5-page .x5-copy{font:400 var(--text-size)/1.4 "Arial Portfolio",Arial,sans-serif}
@@ -357,59 +357,30 @@ body.core-page.core-tracker2-page .case-body .core-tracker-task-gallery .echo-de
             <div class="case-block">
               <p class="case-lead x5-copy">Процесс создания связки из задач состоял из 2 этапов с повторяющимися действиями.</p>
             </div>
-            <div class="case-block">
-              <h3 class="case-subheading">1 этап. Создание задач</h3>
-            </div>
             <div class="case-block case-block--visual">
               <div class="case-media image-frame">
                 <div class="image-frame__item clicks-diagram__item">
-                  <figure class="uf-flow clicks-flow" data-uf-flow aria-label="Схема 02. As-Is — создание задач">
+                  <figure class="uf-flow clicks-flow" data-uf-flow data-clicks-diagram="scheme02" aria-label="Схема 02. As-Is — создание и установление связей">
                     <script type="application/json" data-uf-spec>
                       {
                         "nodes": [
-                          { "id": "start", "label": "Нажать Create\nОткрытие формы", "row": 0, "column": 0 },
-                          { "id": "problem-form", "label": "Заполнить форму\nМалый попап", "row": 0, "column": 1 },
-                          { "id": "create", "label": "Создать задачу\nЗакрытие формы", "row": 0, "column": 2 },
-                          { "id": "card-form", "label": "Неполная форма создания\nЧасть данных приходится удерживать в памяти", "row": 1, "column": 1 }
+                          { "id": "open-form", "label": "Открыть форму", "row": 0, "column": 0 },
+                          { "id": "fill", "label": "Заполнить", "row": 0, "column": 1 },
+                          { "id": "create", "label": "Создать", "row": 0, "column": 2 },
+                          { "id": "find", "label": "Найти задачу", "row": 0, "column": 3 },
+                          { "id": "open", "label": "Открыть", "row": 0, "column": 4 },
+                          { "id": "link", "label": "Связать", "row": 0, "column": 5 },
+                          { "id": "close", "label": "Закрыть", "row": 0, "column": 6 }
                         ],
                         "connectors": [
-                          { "id": "start-form", "from": "start", "to": "problem-form", "route": "straight" },
-                          { "id": "form-create", "from": "problem-form", "to": "create", "route": "straight" },
-                          { "id": "create-start-repeat", "from": "create", "to": "start", "route": "loop", "side": "bottom", "variant": "secondary", "label": "Избыточное повторение действий\nДля каждой задачи" },
-                          { "id": "form-card", "from": "problem-form", "to": "card-form", "route": "straight", "fromSide": "bottom", "toSide": "top" }
-                        ]
-                      }
-                    </script>
-                  </figure>
-                </div>
-              </div>
-            </div>
-            <div class="case-block">
-              <h3 class="case-subheading">2 этап. Установление связей</h3>
-            </div>
-            <div class="case-block case-block--visual">
-              <div class="case-media image-frame">
-                <div class="image-frame__item clicks-diagram__item">
-                  <figure class="uf-flow clicks-flow" data-uf-flow aria-label="Схема 03. As-Is — установление связей">
-                    <script type="application/json" data-uf-spec>
-                      {
-                        "nodes": [
-                          { "id": "problem-find", "label": "Найти задачу", "row": 0, "column": 0 },
-                          { "id": "open", "label": "Открыть задачу", "row": 0, "column": 1 },
-                          { "id": "problem-link", "label": "Установить связь", "row": 0, "column": 2 },
-                          { "id": "close", "label": "Закрыть задачу", "row": 0, "column": 3 },
-                          { "id": "card-search", "label": "Поиск задач\nНеобходимо найти ранее созданные задачи в списке", "row": 1, "column": 0 },
-                          { "id": "card-link", "label": "Изолированное управление связями\nУправление связью между 2 задачами, а не всей структурой", "row": 1, "column": 2 },
-                          { "id": "card-context", "label": "Потеря контекста\nНе видна общая структура связей. Её приходится удерживать в памяти.", "row": 2, "column": 2 }
-                        ],
-                        "connectors": [
-                          { "id": "find-open", "from": "problem-find", "to": "open", "route": "straight" },
-                          { "id": "open-link", "from": "open", "to": "problem-link", "route": "straight" },
-                          { "id": "link-close", "from": "problem-link", "to": "close", "route": "straight" },
-                          { "id": "close-find-repeat", "from": "close", "to": "problem-find", "route": "loop", "side": "top", "variant": "secondary", "label": "Избыточное повторение действий\nДля каждой новой связи" },
-                          { "id": "find-card", "from": "problem-find", "to": "card-search", "route": "straight", "fromSide": "bottom", "toSide": "top" },
-                          { "id": "link-card", "from": "problem-link", "to": "card-link", "route": "straight", "fromSide": "bottom", "toSide": "top" },
-                          { "id": "card-card", "from": "card-link", "to": "card-context", "route": "straight", "fromSide": "bottom", "toSide": "top", "markers": "undirected" }
+                          { "id": "open-form-fill", "from": "open-form", "to": "fill", "route": "straight" },
+                          { "id": "fill-create", "from": "fill", "to": "create", "route": "straight" },
+                          { "id": "create-find", "from": "create", "to": "find", "route": "straight" },
+                          { "id": "find-open", "from": "find", "to": "open", "route": "straight" },
+                          { "id": "open-link", "from": "open", "to": "link", "route": "straight" },
+                          { "id": "link-close", "from": "link", "to": "close", "route": "straight" },
+                          { "id": "create-open-form-loop", "from": "create", "to": "open-form", "route": "loop", "side": "top", "variant": "secondary", "label": "Цикл" },
+                          { "id": "close-find-loop", "from": "close", "to": "find", "route": "loop", "side": "top", "variant": "secondary", "label": "Цикл" }
                         ]
                       }
                     </script>
