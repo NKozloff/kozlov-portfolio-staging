@@ -579,7 +579,7 @@
     );
   }
 
-  function placeLabel(labelElement, anchor, nodeRects, placedLabels, connectorSamples, metrics, stageBox, flowWidth, flowHeight) {
+  function placeLabel(labelElement, anchor, nodeRects, placedLabels, connectorSamples, metrics, stageBox, flowWidth, stageOffsetX) {
     const width = labelElement.offsetWidth;
     const height = labelElement.offsetHeight;
     const gap = metrics.labelGap;
@@ -596,6 +596,8 @@
       centerX - width / 2,
       centerX + width / 2
     ];
+    const minX = 4 - stageOffsetX;
+    const maxX = flowWidth - width - 4 - stageOffsetX;
 
     const fits = (rect) => (
       !nodes.some((node) => rectsOverlap(rect, node, 3))
@@ -612,8 +614,8 @@
     for (const yValue of verticalCandidates) {
       for (const xValue of horizontalCandidates) {
         const candidate = {
-          x: Math.max(4, Math.min(flowWidth - width - 4, xValue)),
-          y: Math.max(4, Math.min(flowHeight - height - 4, yValue)),
+          x: Math.max(minX, Math.min(maxX, xValue)),
+          y: yValue,
           width,
           height
         };
@@ -627,15 +629,50 @@
 
     if (!choice) {
       choice = {
-        x: Math.max(4, Math.min(flowWidth - width - 4, centerX)),
-        y: Math.max(4, Math.min(flowHeight - height - 4, verticalCandidates[0])),
+        x: Math.max(minX, Math.min(maxX, centerX)),
+        y: verticalCandidates[0],
         width,
         height
       };
     }
 
-    labelElement.style.transform = `translate3d(${round(choice.x)}px, ${round(choice.y)}px, 0)`;
     return choice;
+  }
+
+  function connectorBounds(geometry, connector, metrics) {
+    const halfStroke = metrics.strokeWidth / 2;
+    let minY = Infinity;
+    let maxY = -Infinity;
+    const includeY = (value) => {
+      minY = Math.min(minY, value);
+      maxY = Math.max(maxY, value);
+    };
+
+    geometry.samples.forEach((point) => {
+      includeY(point.y - halfStroke);
+      includeY(point.y + halfStroke);
+    });
+
+    const portOuter = metrics.portRadius + halfStroke;
+    includeY(geometry.start.y - portOuter);
+    includeY(geometry.start.y + portOuter);
+
+    if (connector.markers === "undirected") {
+      includeY(geometry.end.y - portOuter);
+      includeY(geometry.end.y + portOuter);
+    } else {
+      const end = geometry.end;
+      const unit = normalizeVector(geometry.endDir.x, geometry.endDir.y) || { x: 1, y: 0 };
+      const baseX = end.x - unit.x * metrics.arrowLength;
+      const baseY = end.y - unit.y * metrics.arrowLength;
+      const perpendicular = { x: -unit.y, y: unit.x };
+      const halfWidth = metrics.arrowWidth / 2;
+      includeY(end.y);
+      includeY(baseY + perpendicular.y * halfWidth);
+      includeY(baseY - perpendicular.y * halfWidth);
+    }
+
+    return { minY, maxY };
   }
 
   /* ------------------------------------------------------------
@@ -645,11 +682,13 @@
     const instance = instances.get(flow);
     if (!instance || !instance.stage || !instance.svg) return;
 
-    const flowRect = flow.getBoundingClientRect();
-    if (flowRect.width < 1 || flowRect.height < 1) return;
+    const stage = instance.stage;
+    const stageRect = stage.getBoundingClientRect();
+    if (stageRect.width < 1 || stageRect.height < 1) return;
 
     const styles = getComputedStyle(flow);
     const metrics = {
+      strokeWidth: readToken(styles, "--uf-connector-stroke-width", 2),
       portRadius: readToken(styles, "--uf-connector-port-radius", 4),
       arrowLength: readToken(styles, "--uf-connector-arrow-length", 10),
       arrowWidth: readToken(styles, "--uf-connector-arrow-width", 8),
@@ -659,13 +698,86 @@
       labelGap: readToken(styles, "--uf-label-gap", 8)
     };
 
+    const stageOffsetX = parseFloat(styles.paddingLeft) || 0;
+    const flowRectBefore = flow.getBoundingClientRect();
+    const horizontalFlowWidth = flowRectBefore.width || (stageRect.width + stageOffsetX + (parseFloat(styles.paddingRight) || 0));
+
+    /* Stage-relative coordinates are independent of the container padding.
+       Build the full composition (nodes, connectors, loops and labels) here,
+       then expand the flow content box so every element lives inside it. */
+    const stageBox = {
+      x: 0,
+      y: 0,
+      left: 0,
+      top: 0,
+      right: stageRect.width,
+      bottom: stageRect.height,
+      width: stageRect.width,
+      height: stageRect.height,
+      cx: stageRect.width / 2,
+      cy: stageRect.height / 2
+    };
+    const stageNodeRects = new Map();
+    instance.nodeElements.forEach((element, id) => {
+      stageNodeRects.set(id, relativeRect(element, stageRect));
+    });
+
+    const stageRoutes = [];
+    const connectorSamples = [];
+    for (const connector of instance.spec.connectors) {
+      const geometry = computeGeometry(connector, stageNodeRects, stageBox, metrics);
+      if (!geometry) continue;
+      stageRoutes.push({ connector, geometry });
+      connectorSamples.push(...geometry.samples);
+    }
+
+    const renderedConnectorIds = new Set(stageRoutes.map((route) => route.connector.id));
+    instance.labelElements.forEach((labelElement, connectorId) => {
+      labelElement.style.display = renderedConnectorIds.has(connectorId) ? "" : "none";
+    });
+
+    const placedLabels = [];
+    const placedEntries = [];
+    for (const { connector, geometry } of stageRoutes) {
+      const labelElement = instance.labelElements.get(connector.id);
+      if (!labelElement) continue;
+      const placed = placeLabel(
+        labelElement,
+        geometry.labelAnchor,
+        stageNodeRects,
+        placedLabels,
+        connectorSamples,
+        metrics,
+        stageBox,
+        horizontalFlowWidth,
+        stageOffsetX
+      );
+      placedLabels.push(placed);
+      const renderedHeight = labelElement.getBoundingClientRect().height || placed.height;
+      placedEntries.push({ labelElement, placed, renderedHeight });
+    }
+
+    let minY = 0;
+    let maxY = stageRect.height;
+    stageRoutes.forEach(({ connector, geometry }) => {
+      const bounds = connectorBounds(geometry, connector, metrics);
+      minY = Math.min(minY, bounds.minY);
+      maxY = Math.max(maxY, bounds.maxY);
+    });
+    placedEntries.forEach(({ placed, renderedHeight }) => {
+      minY = Math.min(minY, placed.y);
+      maxY = Math.max(maxY, placed.y + renderedHeight);
+    });
+
+    const extendTop = Math.max(0, -minY);
+    const extendBottom = Math.max(0, maxY - stageRect.height);
+    flow.style.setProperty("--uf-flow-extend-top", `${round(extendTop)}px`);
+    flow.style.setProperty("--uf-flow-extend-bottom", `${round(extendBottom)}px`);
+
+    const flowRect = flow.getBoundingClientRect();
     const flowWidth = flowRect.width;
     const flowHeight = flowRect.height;
-    const stageBox = relativeRect(instance.stage, flowRect);
-    const nodeRects = new Map();
-    instance.nodeElements.forEach((element, id) => {
-      nodeRects.set(id, relativeRect(element, flowRect));
-    });
+    const stageBoxFinal = relativeRect(stage, flowRect);
 
     instance.svg.setAttribute("viewBox", `0 0 ${round(flowWidth)} ${round(flowHeight)}`);
     instance.svg.setAttribute("width", String(round(flowWidth)));
@@ -674,42 +786,19 @@
       instance.svg.removeChild(instance.svg.firstChild);
     }
 
-    const routes = [];
-    const connectorSamples = [];
-    for (const connector of instance.spec.connectors) {
-      const geometry = computeGeometry(connector, nodeRects, stageBox, metrics);
-      if (!geometry) continue;
-      renderConnector(instance.svg, connector, geometry, metrics);
-      routes.push({ connector, geometry });
-      connectorSamples.push(...geometry.samples);
-    }
-
-    const renderedConnectorIds = new Set(routes.map((route) => route.connector.id));
-    instance.labelElements.forEach((labelElement, connectorId) => {
-      if (!renderedConnectorIds.has(connectorId)) {
-        labelElement.style.display = "none";
-      } else {
-        labelElement.style.display = "";
-      }
+    const nodeRects = new Map();
+    instance.nodeElements.forEach((element, id) => {
+      nodeRects.set(id, relativeRect(element, flowRect));
     });
 
-    const placedLabels = [];
-    for (const { connector, geometry } of routes) {
-      const labelElement = instance.labelElements.get(connector.id);
-      if (!labelElement) continue;
-      const placed = placeLabel(
-        labelElement,
-        geometry.labelAnchor,
-        nodeRects,
-        placedLabels,
-        connectorSamples,
-        metrics,
-        stageBox,
-        flowWidth,
-        flowHeight
-      );
-      placedLabels.push(placed);
+    for (const connector of instance.spec.connectors) {
+      const geometry = computeGeometry(connector, nodeRects, stageBoxFinal, metrics);
+      if (geometry) renderConnector(instance.svg, connector, geometry, metrics);
     }
+
+    placedEntries.forEach(({ labelElement, placed }) => {
+      labelElement.style.transform = `translate3d(${round(placed.x + stageBoxFinal.left)}px, ${round(placed.y + stageBoxFinal.top)}px, 0)`;
+    });
   }
 
   function scheduleRender(flow) {

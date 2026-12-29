@@ -17,7 +17,7 @@
   /* FlowContainer */
   --uf-container-bg: #f3f3f3;
   --uf-container-radius: var(--card-radius, 12px);
-  --uf-container-padding-block: 56px;
+  --uf-container-padding-block: 60px;
   --uf-container-padding-inline: 32px;
   --uf-flow-column-gap: 72px;
   --uf-flow-row-gap: 56px;
@@ -51,8 +51,9 @@
 
 /* ------------------------------------------------------------
    FlowContainer
-   Sizes itself to the grid of nodes; labels and routes live in
-   the container padding, so loops never increase its outer box.
+   The content box hugs the full scheme composition: nodes,
+   connectors, loops and labels. The container padding is outer
+   spacing only; no scheme element is placed inside it.
    ------------------------------------------------------------ */
 .uf-flow {
   /* Derived locally so an instance-level --uf-container-bg override also
@@ -60,7 +61,7 @@
   --uf-connector-port-fill: var(--uf-container-bg);
 
   position: relative;
-  display: block;
+  display: flow-root;
   width: fit-content;
   max-width: 100%;
   margin: 0;
@@ -88,7 +89,7 @@
   align-items: center;
   justify-items: center;
   width: max-content;
-  margin: 0;
+  margin: var(--uf-flow-extend-top, 0px) 0 var(--uf-flow-extend-bottom, 0px);
 }
 
 .uf-flow__edges {
@@ -202,6 +203,13 @@
   letter-spacing: var(--uf-letter-spacing);
   white-space: nowrap;
   pointer-events: none;
+}
+
+/* Portfolio case pages: the gray Image Frame hosting a User Flow scheme
+   owns the mandatory 60px vertical padding. Scheme content stays inside
+   the frame content box; horizontal padding remains the frame token. */
+.core-page .case-body .image-frame:has(> .image-frame__item > .uf-flow) {
+  padding-block: 60px;
 }
 
 @media (prefers-reduced-motion: reduce) {
