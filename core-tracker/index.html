@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="../styles.css?v=469-table-header-bg" />
   <link rel="stylesheet" href="../case-tabs/case-tabs.css?v=5" />
   <link rel="stylesheet" href="../user-flow/user-flow.css?v=4" />
-  <link rel="stylesheet" href="./clicks-microcase.css?v=6" />
+  <link rel="stylesheet" href="./clicks-microcase.css?v=7" />
 <style>
 .x5-page .case-body :is(.case-heading,.case-lead,.case-highlight,.x5-copy,.x5-table-wrap){width:min(100%,720px);max-width:720px;margin-left:auto;margin-right:auto;box-sizing:border-box}
 .x5-page .x5-copy{font:400 var(--text-size)/1.4 "Arial Portfolio",Arial,sans-serif}
@@ -430,25 +430,29 @@ body.core-page.core-tracker2-page .case-body .core-tracker-task-gallery .echo-de
                 <h2 class="case-heading">Гипотеза, переросшая в To-Be</h2>
               </div>
               <div class="semantic-block__body">
-                <p class="case-lead x5-copy">Предположил, что создание задач и управление их связями в едином интерфейсе позволит сократить количество действий, снизить когнитивную нагрузку и сохранить контекст.</p>
                 <p class="case-lead x5-copy">В основу нового сценария заложил естественную последовательность действий пользователя: сначала формирование структуры задач, затем их детализация.</p>
               </div>
             </div>
-            <div class="case-block">
-              <h3 class="case-subheading">Вход в сценарий</h3>
-            </div>
             <div class="case-block case-block--visual">
               <div class="case-media image-frame">
                 <div class="image-frame__item clicks-diagram__item">
-                  <figure class="uf-flow clicks-flow" data-uf-flow aria-label="Схема 05. Вход в сценарий">
+                  <figure class="uf-flow clicks-flow" data-uf-flow data-clicks-diagram="scheme-tobe" aria-label="Схема To-Be — создание и детализация задач">
                     <script type="application/json" data-uf-spec>
                       {
                         "nodes": [
-                          { "id": "create", "label": "Нажать Create", "row": 0, "column": 0 },
-                          { "id": "drawer", "label": "Открытие полной формы\nDrawer с деревом задач", "row": 0, "column": 1 }
+                          { "id": "open-form", "label": "Открыть форму", "row": 0, "column": 0 },
+                          { "id": "add-link", "label": "Добавить связь", "row": 0, "column": 1 },
+                          { "id": "enter-name", "label": "Ввести название", "row": 0, "column": 2 },
+                          { "id": "select-task", "label": "Выбрать задачу в дереве", "row": 0, "column": 3 },
+                          { "id": "fill", "label": "Заполнить", "row": 0, "column": 4 }
                         ],
                         "connectors": [
-                          { "id": "create-drawer", "from": "create", "to": "drawer", "route": "straight" }
+                          { "id": "open-form-add-link", "from": "open-form", "to": "add-link", "route": "straight" },
+                          { "id": "add-link-enter-name", "from": "add-link", "to": "enter-name", "route": "straight" },
+                          { "id": "enter-name-select-task", "from": "enter-name", "to": "select-task", "route": "straight" },
+                          { "id": "select-task-fill", "from": "select-task", "to": "fill", "route": "straight" },
+                          { "id": "enter-name-add-link-loop", "from": "enter-name", "to": "add-link", "route": "loop", "side": "top", "variant": "secondary", "label": "Цикл" },
+                          { "id": "fill-select-task-loop", "from": "fill", "to": "select-task", "route": "loop", "side": "top", "variant": "secondary", "label": "Цикл" }
                         ]
                       }
                     </script>
@@ -457,104 +461,6 @@ body.core-page.core-tracker2-page .case-body .core-tracker-task-gallery .echo-de
               </div>
             </div>
             <div class="case-block">
-              <ul class="core-intro__value core-tracker-intro__value-list x5-copy">
-                <li>Исключён промежуточный попап создания задачи.</li>
-                <li>Сразу доступны все поля задачи.</li>
-              </ul>
-            </div>
-            <div class="case-block">
-              <h3 class="case-subheading">1 этап. Формирование структуры</h3>
-            </div>
-            <div class="case-block case-block--visual">
-              <div class="case-media image-frame">
-                <div class="image-frame__item clicks-diagram__item">
-                  <figure class="uf-flow clicks-flow" data-uf-flow aria-label="Схема 06. Формирование структуры">
-                    <script type="application/json" data-uf-spec>
-                      {
-                        "nodes": [
-                          { "id": "plus", "label": "Нажать «+»\nв дереве", "row": 0, "column": 0 },
-                          { "id": "title", "label": "Ввести\nназвание", "row": 0, "column": 1 },
-                          { "id": "task", "label": "Создать\nзадачу", "row": 0, "column": 2 }
-                        ],
-                        "connectors": [
-                          { "id": "plus-title", "from": "plus", "to": "title", "route": "straight" },
-                          { "id": "title-task", "from": "title", "to": "task", "route": "straight" },
-                          { "id": "task-plus-repeat", "from": "task", "to": "plus", "route": "loop", "side": "bottom", "label": "Для каждой новой связи" }
-                        ]
-                      }
-                    </script>
-                  </figure>
-                </div>
-              </div>
-            </div>
-            <div class="case-block">
-              <ul class="core-intro__value core-tracker-intro__value-list x5-copy">
-                <li>Создание задач непосредственно в дереве.</li>
-                <li>Возможность привязать существующую задачу вместо создания новой.</li>
-                <li>Не требуется отдельно устанавливать связи.</li>
-              </ul>
-            </div>
-            <div class="case-block">
-              <h3 class="case-subheading">2 этап. Детализация задач</h3>
-            </div>
-            <div class="case-block case-block--visual">
-              <div class="case-media image-frame">
-                <div class="image-frame__item clicks-diagram__item">
-                  <figure class="uf-flow clicks-flow" data-uf-flow aria-label="Схема 07. Детализация задач">
-                    <script type="application/json" data-uf-spec>
-                      {
-                        "nodes": [
-                          { "id": "select", "label": "Выбрать задачу в дереве\nПереход в её drawer", "row": 0, "column": 0 },
-                          { "id": "fill", "label": "Заполнить данные", "row": 0, "column": 1 }
-                        ],
-                        "connectors": [
-                          { "id": "select-fill", "from": "select", "to": "fill", "route": "straight" },
-                          { "id": "fill-select-repeat", "from": "fill", "to": "select", "route": "loop", "side": "bottom", "label": "Для каждой задачи" }
-                        ]
-                      }
-                    </script>
-                  </figure>
-                </div>
-              </div>
-            </div>
-            <div class="case-block">
-              <ul class="core-intro__value core-tracker-intro__value-list x5-copy">
-                <li>Исключён поиск ранее созданных задач в списке.</li>
-                <li>Прямой переход между связанными задачами.</li>
-              </ul>
-            </div>
-            <div class="case-block">
-              <h3 class="case-subheading">На протяжении всего сценария</h3>
-            </div>
-            <div class="case-block case-block--visual">
-              <div class="case-media image-frame">
-                <div class="image-frame__item clicks-diagram__item">
-                  <div class="clicks-scheme08">
-                    <figure class="uf-flow clicks-flow" data-uf-flow aria-label="Схема 08. Постоянная визуализация структуры">
-                      <script type="application/json" data-uf-spec>
-                        {
-                          "nodes": [
-                            { "id": "task-a", "label": "Задача А", "row": 1, "column": 0 },
-                            { "id": "task-b", "label": "Задача B", "row": 0, "column": 1 },
-                            { "id": "task-c", "label": "Задача C", "row": 1, "column": 1 }
-                          ],
-                          "connectors": [
-                            { "id": "a-b", "from": "task-a", "to": "task-b", "route": "branch" },
-                            { "id": "a-c", "from": "task-a", "to": "task-c", "route": "straight" }
-                          ]
-                        }
-                      </script>
-                    </figure>
-                    <div class="clicks-scheme08__note">
-                      <p><strong>Вся структура остаётся видимой</strong></p>
-                      <p>Независимо от того, с какой задачей работает пользователь</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="case-block">
-              <h3 class="case-subheading">Сравнение сценариев</h3>
               <div class="case-outline-table-wrap x5-table-wrap">
                 <table class="case-outline-table x5-table">
                   <colgroup><col style="width:56%"><col style="width:22%"><col style="width:22%"></colgroup>

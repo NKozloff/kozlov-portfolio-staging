@@ -62,24 +62,28 @@
   stroke-dasharray: none;
 }
 
-/* Scheme 02: unified seven-step As-Is horizontal flow with two secondary top loops. */
-.clicks-case [data-clicks-diagram="scheme02"] {
+/* Scheme 02 and To-Be: unified horizontal flows with secondary top loops. */
+.clicks-case [data-clicks-diagram="scheme02"],
+.clicks-case [data-clicks-diagram="scheme-tobe"] {
   --uf-container-padding-inline: 0px;
   --uf-flow-column-gap: clamp(24px, 3vw, 64px);
   --uf-loop-rail-offset: 48px;
 }
 
-.clicks-case [data-clicks-diagram="scheme02"] .uf-node {
+.clicks-case [data-clicks-diagram="scheme02"] .uf-node,
+.clicks-case [data-clicks-diagram="scheme-tobe"] .uf-node {
   max-width: none;
   white-space: nowrap;
 }
 
 @media (max-width: 1220px) {
-  .clicks-case [data-clicks-diagram="scheme02"] {
+  .clicks-case [data-clicks-diagram="scheme02"],
+  .clicks-case [data-clicks-diagram="scheme-tobe"] {
     --uf-flow-column-gap: clamp(16px, 2vw, 24px);
   }
 
-  .clicks-case [data-clicks-diagram="scheme02"] .uf-node {
+  .clicks-case [data-clicks-diagram="scheme02"] .uf-node,
+  .clicks-case [data-clicks-diagram="scheme-tobe"] .uf-node {
     padding-inline: 16px;
   }
 }
@@ -98,38 +102,6 @@
 #clicks-discovery .clicks-observation-table th:last-child,
 #clicks-discovery .clicks-observation-table td:last-child {
   width: auto !important;
-}
-
-/* Scheme 08: task tree on the left, statement on the right. */
-.clicks-case .clicks-scheme08 {
-  display: grid;
-  grid-template-columns: minmax(0, auto) minmax(0, 320px);
-  align-items: center;
-  justify-content: center;
-  gap: clamp(32px, 5vw, 80px);
-  width: 100%;
-}
-
-.clicks-scheme08__note {
-  margin: 0;
-  font-family: var(--p1-font-family, "Arial Portfolio", Arial, sans-serif);
-  font-size: var(--p1-font-size, var(--text-size, 1rem));
-  font-weight: var(--p1-font-weight, 400);
-  line-height: var(--p1-line-height, 1.4);
-  letter-spacing: var(--p1-letter-spacing, 0);
-  color: var(--visual-secondary-text-color, #717171);
-}
-
-.clicks-scheme08__note strong {
-  color: var(--ink);
-}
-
-.clicks-scheme08__note p {
-  margin: 0;
-}
-
-.clicks-scheme08__note p + p {
-  margin-top: 4px;
 }
 
 /* Horizontal comparison chart (As-Is 7 clicks, To-Be 4 clicks). */
@@ -181,16 +153,4 @@
 /* Reserved space for the future interactive prototype. */
 .clicks-prototype-slot {
   min-height: clamp(240px, 28vw, 420px);
-}
-
-@media (max-width: 900px) {
-  .clicks-case .clicks-scheme08 {
-    grid-template-columns: minmax(0, 1fr);
-    justify-items: center;
-    gap: 24px;
-  }
-
-  .clicks-scheme08__note {
-    text-align: center;
-  }
 }
