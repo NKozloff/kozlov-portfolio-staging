@@ -8,7 +8,7 @@
   <title>Переосмыслил UX UI консьерж-сервиса и упростил ключевые рабочие сценарии, используя AI вместо Figma — Козлов Никита</title>
   <link rel="icon" href="../favicon.ico?v=240" sizes="any" />
   <link rel="stylesheet" href="../styles.css?v=467-case-anchor-bottom" />
-  <link rel="stylesheet" href="../case-tabs/case-tabs.css?v=2" />
+  <link rel="stylesheet" href="../case-tabs/case-tabs.css?v=3" />
 <style>
 .x5-page .case-body :is(.case-heading,.case-lead,.case-highlight,.x5-copy,.x5-table-wrap){width:min(100%,720px);max-width:720px;margin-left:auto;margin-right:auto;box-sizing:border-box}
 .x5-page .x5-copy{font:400 var(--text-size)/1.4 "Arial Portfolio",Arial,sans-serif}
@@ -188,8 +188,6 @@ body.core-page.core-tracker2-page .case-body .core-tracker-task-gallery .echo-de
 /* On narrow screens descriptors sit above their headings in the 720px column.
    On desktop they return to the left column (positioning comes from the base styles). */
 
-/* Keep the fixed close button clear of the sticky tabs on the right. */
-.core-tracker2-page .case-tabs { --ct-nav-inline-end: calc(3rem + 18px); }
 </style>
 </head>
 <body class="case-page core-page core-page--condensed typography-only x5-page core-tracker2-page">
@@ -230,7 +228,7 @@ body.core-page.core-tracker2-page .case-body .core-tracker-task-gallery .echo-de
     <img src="../assets/icon-close.svg" alt="" width="24" height="24" />
   </a>
   <div class="case-body">
-    <div class="case-tabs" data-case-tabs>
+    <div class="case-tabs" data-case-tabs data-ct-close-clear>
       <div class="case-tabs__nav">
         <div class="case-tabs__list" role="tablist" aria-label="Разделы кейса" aria-orientation="horizontal">
           <button class="case-tabs__tab" type="button" role="tab" id="case-tab-intro" aria-controls="case-panel-intro" aria-selected="true" tabindex="0"><span class="case-tabs__label">Вводная</span></button>
@@ -408,6 +406,6 @@ body.core-page.core-tracker2-page .case-body .core-tracker-task-gallery .echo-de
     </div>
   </div>
 <main class="mobile-note"><div class="mobile-note__content"><h1>Проекты лучше смотреть на большом экране</h1><p>Откройте сайт на компьютере — так макеты сохранят все детали.</p></div></main>
-  <script src="../case-tabs/case-tabs.js?v=2" defer></script>
+  <script src="../case-tabs/case-tabs.js?v=3" defer></script>
 </body>
 </html>

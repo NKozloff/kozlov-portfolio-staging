@@ -1,6 +1,6 @@
 /* ============================================================
    CaseTabs — reusable sticky article tabs for a case study
-   TabList / Tab / TabPanel
+   TabList / Tab / TabPanel + Expanded / Collapsed states
 
    Visual decisions live in the --ct-* token set below. Existing
    global design-system tokens are read as fallbacks, never redefined.
@@ -24,7 +24,8 @@
   --ct-tab-padding-block: 12px;
   --ct-tab-padding-inline: 16px;
   --ct-tab-gap: 12px;
-  --ct-tab-max-lines: 2;
+  --ct-state-duration: 200ms;
+  --ct-state-easing: ease-in-out;
 
   /* Sticky navigation bar and panels */
   --ct-surface: #ffffff;
@@ -43,15 +44,26 @@
   letter-spacing: var(--ct-letter-spacing);
 }
 
-/* The whole horizontal bar sticks to the top viewport edge. */
+/* Optional page-chrome modifier: reserve room for a fixed close button. */
+.case-tabs[data-ct-close-clear] {
+  --ct-nav-inline-end: calc(3rem + 18px);
+}
+
+/* The whole horizontal bar sticks to the top viewport edge.
+   Its height + bottom margin always add up to the Expanded height,
+   so switching between Expanded and Collapsed never moves the panels below. */
 .case-tabs__nav {
   position: sticky;
   top: 0;
   z-index: var(--ct-nav-z-index);
   width: 100%;
   box-sizing: border-box;
+  margin-bottom: 0;
   padding: var(--ct-nav-padding-block) var(--ct-nav-inline-end) var(--ct-nav-padding-block) var(--ct-nav-inline-start);
   background: var(--ct-surface);
+  transition:
+    height var(--ct-state-duration) var(--ct-state-easing),
+    margin-bottom var(--ct-state-duration) var(--ct-state-easing);
 }
 
 /* One horizontal row; all tabs share the full width and equal columns. */
@@ -76,7 +88,7 @@
   box-sizing: border-box;
   width: 100%;
   min-width: 0;
-  height: 100%;
+  height: auto;
   margin: 0;
   padding: var(--ct-tab-padding-block) var(--ct-tab-padding-inline);
   border: 1px solid var(--ct-border);
@@ -88,7 +100,8 @@
   line-height: var(--ct-line-height);
   text-align: left;
   cursor: pointer;
-  transition: none;
+  overflow: hidden;
+  transition: height var(--ct-state-duration) var(--ct-state-easing);
 }
 
 /* Hover changes only the text color. */
@@ -109,17 +122,71 @@
   outline-offset: 2px;
 }
 
+/* Expanded: full titles, wrapped as needed. */
 .case-tabs__label {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: var(--ct-tab-max-lines);
-  line-clamp: var(--ct-tab-max-lines);
+  display: block;
   width: 100%;
   min-width: 0;
   overflow: hidden;
-  text-overflow: ellipsis;
+  text-overflow: clip;
   text-align: left;
+  white-space: normal;
   overflow-wrap: anywhere;
+}
+
+/* Collapsed: one line with a trailing ellipsis. */
+.case-tabs[data-ct-state="collapsed"] .case-tabs__label {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* JS supplies exact pixel heights after measuring the content. */
+.case-tabs[data-ct-ready][data-ct-state="expanded"] .case-tabs__nav {
+  height: calc(var(--ct-tab-height-expanded) + var(--ct-nav-padding-block) * 2);
+}
+
+.case-tabs[data-ct-ready][data-ct-state="expanded"] .case-tabs__tab {
+  height: var(--ct-tab-height-expanded);
+}
+
+.case-tabs[data-ct-ready][data-ct-state="collapsed"] .case-tabs__nav {
+  height: calc(var(--ct-tab-height-collapsed) + var(--ct-nav-padding-block) * 2);
+  margin-bottom: calc(var(--ct-tab-height-expanded) - var(--ct-tab-height-collapsed));
+}
+
+.case-tabs[data-ct-ready][data-ct-state="collapsed"] .case-tabs__tab {
+  height: var(--ct-tab-height-collapsed);
+}
+
+/* Hidden probe used to measure the full Expanded height at the current width. */
+.case-tabs__list--measure {
+  position: absolute !important;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  height: auto !important;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.case-tabs__list--measure .case-tabs__tab {
+  height: auto !important;
+  transition: none !important;
+}
+
+.case-tabs__list--measure .case-tabs__label {
+  display: block !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  white-space: normal !important;
+  -webkit-line-clamp: unset !important;
+  line-clamp: unset !important;
+}
+
+/* Disable transitions while the component takes its first measurements. */
+.case-tabs[data-ct-initializing] .case-tabs__nav,
+.case-tabs[data-ct-initializing] .case-tabs__tab {
+  transition: none !important;
 }
 
 .case-tabs__panels {
@@ -147,6 +214,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .case-tabs__nav,
   .case-tabs__tab {
     transition: none;
   }
