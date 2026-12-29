@@ -1,0 +1,153 @@
+/* ============================================================
+   CaseTabs — reusable sticky article tabs for a case study
+   TabList / Tab / TabPanel
+
+   Visual decisions live in the --ct-* token set below. Existing
+   global design-system tokens are read as fallbacks, never redefined.
+   ============================================================ */
+
+.case-tabs {
+  /* Typography — P1 from the design system (fallback keeps staging compatible). */
+  --ct-font-family: var(--p1-font-family, "Arial Portfolio", Arial, sans-serif);
+  --ct-font-size: var(--p1-font-size, var(--text-size, 1rem));
+  --ct-font-weight: var(--p1-font-weight, 400);
+  --ct-line-height: var(--p1-line-height, 1.4);
+  --ct-letter-spacing: var(--p1-letter-spacing, 0);
+
+  /* Tab */
+  --ct-color: var(--muted);
+  --ct-color-active: #000000;
+  --ct-border: #dadada;
+  --ct-border-active: #000000;
+  --ct-tab-background: transparent;
+  --ct-tab-radius: 8px;
+  --ct-tab-padding-block: 12px;
+  --ct-tab-padding-inline: 16px;
+  --ct-tab-gap: 12px;
+  --ct-tab-max-lines: 2;
+
+  /* Sticky navigation bar and panels */
+  --ct-surface: #ffffff;
+  --ct-nav-z-index: 100;
+  --ct-nav-padding-block: 12px;
+  --ct-nav-inline-start: var(--page-space, 24px);
+  --ct-nav-inline-end: var(--page-space, 24px);
+  --ct-panels-gap: var(--case-gap-heading, 48px);
+
+  display: block;
+  width: 100%;
+  font-family: var(--ct-font-family);
+  font-size: var(--ct-font-size);
+  font-weight: var(--ct-font-weight);
+  line-height: var(--ct-line-height);
+  letter-spacing: var(--ct-letter-spacing);
+}
+
+/* The whole horizontal bar sticks to the top viewport edge. */
+.case-tabs__nav {
+  position: sticky;
+  top: 0;
+  z-index: var(--ct-nav-z-index);
+  width: 100%;
+  box-sizing: border-box;
+  padding: var(--ct-nav-padding-block) var(--ct-nav-inline-end) var(--ct-nav-padding-block) var(--ct-nav-inline-start);
+  background: var(--ct-surface);
+}
+
+/* One horizontal row; all tabs share the full width and equal columns. */
+.case-tabs__list {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  align-items: stretch;
+  gap: var(--ct-tab-gap);
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.case-tabs__tab {
+  appearance: none;
+  -webkit-appearance: none;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  margin: 0;
+  padding: var(--ct-tab-padding-block) var(--ct-tab-padding-inline);
+  border: 1px solid var(--ct-border);
+  border-radius: var(--ct-tab-radius);
+  background: var(--ct-tab-background);
+  color: var(--ct-color);
+  font: inherit;
+  letter-spacing: inherit;
+  line-height: var(--ct-line-height);
+  text-align: left;
+  cursor: pointer;
+  transition: none;
+}
+
+/* Hover changes only the text color. */
+.case-tabs__tab:hover {
+  color: var(--ct-color-active);
+}
+
+/* Selected has priority over hover. */
+.case-tabs__tab[aria-selected="true"],
+.case-tabs__tab[aria-selected="true"]:hover {
+  color: var(--ct-color-active);
+  border-color: var(--ct-border-active);
+  background: var(--ct-tab-background);
+}
+
+.case-tabs__tab:focus-visible {
+  outline: 2px solid var(--ct-color-active);
+  outline-offset: 2px;
+}
+
+.case-tabs__label {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--ct-tab-max-lines);
+  line-clamp: var(--ct-tab-max-lines);
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.case-tabs__panels {
+  display: block;
+  width: 100%;
+  padding-top: var(--ct-panels-gap);
+}
+
+.case-tabs__panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--case-gap-section, 120px);
+  width: 100%;
+  min-width: 0;
+}
+
+.case-tabs__panel[hidden] {
+  display: none !important;
+}
+
+@media (max-device-width: 1023px) {
+  .case-tabs {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .case-tabs__tab {
+    transition: none;
+  }
+}
