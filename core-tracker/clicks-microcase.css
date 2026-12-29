@@ -9,7 +9,7 @@
 .clicks-case .clicks-flow {
   --uf-container-bg: transparent;
   --uf-container-radius: 0;
-  --uf-container-padding-block: 100px;
+  --uf-container-padding-block: 0px;
   --uf-connector-port-fill: var(--image-frame-bg, #f4f4f4);
   --uf-node-height: auto;
   --uf-flow-column-gap: 56px;
@@ -46,7 +46,6 @@
 /* Scheme 01: horizontal participant flow with a secondary bottom loop. */
 .clicks-case [data-clicks-diagram="scheme01"] {
   --uf-node-icon-size: 19px;
-  --uf-container-padding-block: 0px;
   --uf-container-padding-inline: 0px;
   --uf-flow-column-gap: clamp(40px, 6.5vw, 104px);
   --uf-flow-row-gap: 40px;
@@ -105,15 +104,9 @@
 }
 
 /* Validation task tree: single-line hug cards, left-aligned central column.
-   The scheme itself owns no vertical padding; the gray Image Frame below is
-   the single source of the 54px top/bottom spacing. */
+   The gray Image Frame host owns the unified 60px vertical padding. */
 .clicks-case [data-clicks-diagram="validation"] {
-  --uf-container-padding-block: 0px;
   --uf-container-padding-inline: 0px;
-}
-
-#clicks-validation .case-block--visual .case-media.image-frame {
-  padding-block: 54px;
 }
 
 .clicks-case [data-clicks-diagram="validation"] .uf-flow__stage {

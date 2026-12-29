@@ -7,7 +7,7 @@
   <link rel="icon" href="../favicon.ico?v=240" sizes="any" />
   <title>User Flow — компонентная система</title>
   <link rel="stylesheet" href="../styles.css" />
-  <link rel="stylesheet" href="./user-flow.css?v=3" />
+  <link rel="stylesheet" href="./user-flow.css?v=4" />
   <style>
     :root {
       color-scheme: light;
@@ -122,6 +122,7 @@
       <code>FlowPort</code>
       <code>FlowLabel</code>
       <code>--visual-secondary-text-color · #717171</code>
+      <code>--uf-container-padding-block · 60px</code>
     </div>
 
     <section class="docs__section">
@@ -130,6 +131,7 @@
       <p>Стандарт FlowNode: белая карточка со скруглением <code>16px</code> по всем четырём углам (токен <code>--uf-node-radius</code>).</p>
       <p>Горизонтальный отступ между иконкой и текстом внутри узла всегда составляет <code>8px</code> (токен <code>--uf-node-icon-gap</code>).</p>
       <p>Вторичный текст визуальных материалов — подписи коннекторов, легенды, пояснения и дополнительные строки узлов после первого переноса — использует общий токен <code>--visual-secondary-text-color: #717171</code>. Цвет линий, точек, стрелок, иконок, границ, фонов и основного текста не меняется.</p>
+      <p>Обязательное правило вертикальных отступов: <code>padding-block: 60px</code> у контейнера схемы, высота контейнера hug content и включает все узлы, коннекторы, циклы и подписи; элементы схемы не заходят в область padding.</p>
       <div class="docs__example">
         <figure class="uf-flow" data-uf-flow aria-label="Пример прямого направленного потока">
           <script type="application/json" data-uf-spec class="docs__spec">
@@ -251,6 +253,6 @@
     </section>
   </main>
 
-  <script src="./user-flow.js?v=2" defer></script>
+  <script src="./user-flow.js?v=3" defer></script>
 </body>
 </html>
