@@ -89,6 +89,10 @@
   font-weight: var(--p1-font-weight, 400);
   line-height: var(--p1-line-height, 1.4);
   letter-spacing: var(--p1-letter-spacing, 0);
+  color: var(--visual-secondary-text-color, #717171);
+}
+
+.clicks-scheme08__note strong {
   color: var(--ink);
 }
 
@@ -115,7 +119,7 @@
   font-weight: var(--p1-font-weight, 400);
   line-height: var(--p1-line-height, 1.4);
   letter-spacing: var(--p1-letter-spacing, 0);
-  color: var(--ink);
+  color: var(--visual-secondary-text-color, #717171);
 }
 
 .clicks-bar-chart__label,
