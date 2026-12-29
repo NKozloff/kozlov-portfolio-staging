@@ -125,6 +125,26 @@
   white-space: nowrap;
 }
 
+/* Result chart: gray frame sits in the existing 720px text column,
+   with 24px inner padding and height driven by its content. */
+#clicks-result .clicks-chart-frame {
+  width: min(100%, 720px);
+  max-width: 720px;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 24px;
+}
+
+#clicks-result .clicks-chart-frame .image-frame__item {
+  margin: 0;
+  padding: 0;
+}
+
+#clicks-result .clicks-chart-frame .clicks-bar-chart {
+  max-width: none;
+  margin: 0;
+}
+
 /* Horizontal comparison chart (As-Is 7 clicks, To-Be 4 clicks). */
 .clicks-bar-chart {
   display: grid;
