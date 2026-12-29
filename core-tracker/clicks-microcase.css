@@ -177,10 +177,6 @@
   margin-top: 4px;
 }
 
-.clicks-diagram__footnote {
-  margin: 0 !important;
-}
-
 /* Horizontal comparison chart (As-Is 7 clicks, To-Be 4 clicks). */
 .clicks-bar-chart {
   display: grid;
