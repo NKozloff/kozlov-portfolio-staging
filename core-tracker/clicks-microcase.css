@@ -84,6 +84,22 @@
   }
 }
 
+/* Discovery observations table: first column hugs its content, second takes the rest. */
+#clicks-discovery .clicks-observation-table {
+  table-layout: auto !important;
+}
+
+#clicks-discovery .clicks-observation-table th:first-child,
+#clicks-discovery .clicks-observation-table td:first-child {
+  width: 1% !important;
+  white-space: nowrap;
+}
+
+#clicks-discovery .clicks-observation-table th:last-child,
+#clicks-discovery .clicks-observation-table td:last-child {
+  width: auto !important;
+}
+
 /* Scheme 08: task tree on the left, statement on the right. */
 .clicks-case .clicks-scheme08 {
   display: grid;
