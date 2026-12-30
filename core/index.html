@@ -13,7 +13,7 @@
     <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png?v=240" />
     <link rel="icon" type="image/png" sizes="192x192" href="../favicon-192.png?v=240" />
     <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png?v=240" />
-<link rel="stylesheet" href="../styles.css?v=473-subsection-heading-padding" />
+<link rel="stylesheet" href="../styles.css?v=474-rhythm-hierarchy" />
     <style>
       /* CORE layout surface. Shared vertical rhythm and tokens live in styles.css. */
       .core-case-page .case-body .content-group {
@@ -26,7 +26,7 @@
       #proxy .proxy-flow {
         display: flex;
         flex-direction: column;
-        gap: var(--case-gap-block);
+        gap: var(--case-rhythm-subsection);
       }
 
       @media (max-width: 1279px) {
@@ -218,7 +218,7 @@
     <div class="case-body">
       <!-- CORE — начало кейса: проблема и задача -->
       <div class="core-opening-sections scenario-group">
-        <section class="case-section" id="problem" data-case-section data-nav-anchor="problem">
+        <section class="case-section" id="problem" data-case-section="" data-nav-anchor="problem">
           <div class="case-block case-block--section-start case-block--intro-text">
             <p class="case-section__label">Проблема</p>
             <h2 class="case-heading">Риск раскрытия данных ограничивал рабочие коммуникации заказчика в собственном мессенджере</h2>
@@ -226,7 +226,7 @@
           </div>
         </section>
 
-        <section class="case-section" id="task" data-case-section data-nav-anchor="task">
+        <section class="case-section" id="task" data-case-section="" data-nav-anchor="task">
           <div class="case-block case-block--section-start case-block--intro-text">
             <p class="case-section__label">Задача</p>
             <h2 class="case-heading">Закрыть точки раскрытия пользовательских данных</h2>
@@ -242,7 +242,7 @@
 
       <!-- Ранее опубликованный блок «Проблема» сохранён без изменений для возможного возврата. -->
       <template id="core-previous-problem-backup">
-      <section class="case-section" id="task" data-case-section data-nav-anchor="task">
+      <section class="case-section" id="task" data-case-section="" data-nav-anchor="task">
         <div class="case-block case-block--section-start">
           <p class="case-section__label">Проблема</p>
           <h2 class="case-heading">Частный мессенджер заказчика имел высокий риск утечки пользовательских данных</h2>
@@ -258,7 +258,7 @@
       <!-- Исходная редакция раздела «Задача». Сохранена как резервная копия;
          template не отображается и не влияет на структуру страницы. -->
       <template id="core-original-task-backup">
-      <section class="case-section" id="task" data-case-section data-nav-anchor="task">
+      <section class="case-section" id="task" data-case-section="" data-nav-anchor="task">
         <div class="case-block case-block--section-start">
           <p class="case-section__label">Задача</p>
           <h2 class="case-heading">«Хочу отдельное приложение для общения со своим кругом — и чтобы оно было максимально безопасным»</h2>
@@ -275,7 +275,7 @@
       </section>
       </template>
 
-      <section class="case-section" id="discovery" data-case-section data-nav-anchor="discovery">
+      <section class="case-section" id="discovery" data-case-section="" data-nav-anchor="discovery">
         <div class="case-block case-block--section-start">
           <p class="case-section__label">Discovery</p>
           <h2 class="case-heading">Выявил 4 точки раскрытия данных</h2>
@@ -311,7 +311,12 @@
           <p class="case-section__label">Проектирование / Прокси</p>
           <h2 class="case-heading">Предусмотрел защиту данных при потере соединения с прокси</h2>
 
-          <div class="content-group">
+
+
+
+
+
+        <div class="case-subsection"><div class="content-group">
             <div class="semantic-block">
               <p class="proxy-copy">Проанализировал существующую логику работы прокси, построил User Flow и выявил три проблемы:</p>
               <ul class="core-intro__value core-tracker-intro__value-list">
@@ -330,19 +335,9 @@
                 <li>Блокировка передачи данных при отсутствии защищённого соединения.</li>
               </ul>
             </div>
-          </div>
-
-          <div class="proxy-flow">
+          </div><div class="proxy-flow">
             <div class="case-media proxy-visual proxy-visual--flow" data-asset-slot="proxy-fallback-flow">
-            <img
-              class="proxy-visual__flow-image"
-              src="../assets/core-proxy-fallback-flow-v1.png"
-              width="2047"
-              height="1173"
-              loading="lazy"
-              decoding="async"
-              alt="Схема резервных маршрутов Proxy: переключение серверов, переподключение и действия при отсутствии соединения"
-            />
+            <img class="proxy-visual__flow-image" src="../assets/core-proxy-fallback-flow-v1.png" width="2047" height="1173" loading="lazy" decoding="async" alt="Схема резервных маршрутов Proxy: переключение серверов, переподключение и действия при отсутствии соединения">
           </div>
             <div class="content-group">
               <div class="semantic-block">
@@ -366,21 +361,19 @@
                 <p class="case-highlight proxy-conclusion"><span class="case-conclusion-mark">Выбрал второй подход: пользователь не отвлекается от рабочих коммуникаций, но при необходимости может самостоятельно управлять подключением.</span></p>
               </div>
             </div>
-          </div>
-
-          <div class="case-block case-block--proxy-new case-block--prototype-showcase">
+          </div><div class="case-block case-block--proxy-new case-block--prototype-showcase">
           <div class="case-media proxy-visual proxy-visual--prototype proxy-prototype-stage proxy-prototype-stage--single-scenario" data-asset-slot="proxy-interactive-prototype" aria-label="Демонстрация успешного подключения Proxy">
             <div class="proxy-scenario-list" role="group" aria-label="Сценарии подключения">
               <button class="proxy-scenario is-active" type="button" data-proxy-scenario="success" aria-pressed="true" title="Остановить демонстрацию">
-                <svg class="proxy-scenario__play" aria-hidden="true" width="12" height="14" viewBox="0 0 12 14"><path d="M1 1.25L11 7L1 12.75V1.25Z" fill="currentColor"/></svg>
+                <svg class="proxy-scenario__play" aria-hidden="true" width="12" height="14" viewBox="0 0 12 14"><path d="M1 1.25L11 7L1 12.75V1.25Z" fill="currentColor"></path></svg>
                 <span>Успешное подключение</span>
               </button>
               <button class="proxy-scenario" type="button" data-proxy-scenario="failure" aria-pressed="false" title="Запустить сценарий">
-                <svg class="proxy-scenario__play" aria-hidden="true" width="12" height="14" viewBox="0 0 12 14"><path d="M1 1.25L11 7L1 12.75V1.25Z" fill="currentColor"/></svg>
+                <svg class="proxy-scenario__play" aria-hidden="true" width="12" height="14" viewBox="0 0 12 14"><path d="M1 1.25L11 7L1 12.75V1.25Z" fill="currentColor"></path></svg>
                 <span>Сбой соединения</span>
               </button>
               <button class="proxy-scenario" type="button" data-proxy-scenario="offline" aria-pressed="false" title="Запустить сценарий">
-                <svg class="proxy-scenario__play" aria-hidden="true" width="12" height="14" viewBox="0 0 12 14"><path d="M1 1.25L11 7L1 12.75V1.25Z" fill="currentColor"/></svg>
+                <svg class="proxy-scenario__play" aria-hidden="true" width="12" height="14" viewBox="0 0 12 14"><path d="M1 1.25L11 7L1 12.75V1.25Z" fill="currentColor"></path></svg>
                 <span>Нет подключения</span>
               </button>
 
@@ -388,34 +381,33 @@
             <div class="proxy-app case-ui-device" role="group" aria-label="Настройки прокси, демонстрационный интерактивный экран">
               <div class="proxy-app__top-blur" aria-hidden="true"></div>
               <div class="proxy-app__ios-status" aria-hidden="true">
-                <img class="proxy-app__ios-time" src="../assets/core-proxy-ios-time-v1.svg" alt="" />
+                <img class="proxy-app__ios-time" src="../assets/core-proxy-ios-time-v1.svg" alt="">
                 <span class="proxy-app__island"></span>
-                <img class="proxy-app__ios-cell" src="../assets/core-proxy-ios-cell-v1.svg" alt="" />
-                <img class="proxy-app__ios-wifi" src="../assets/core-proxy-ios-wifi-v1.svg" alt="" />
-                <img class="proxy-app__ios-battery" src="../assets/core-proxy-ios-battery-v1.svg" alt="" />
+                <img class="proxy-app__ios-cell" src="../assets/core-proxy-ios-cell-v1.svg" alt="">
+                <img class="proxy-app__ios-wifi" src="../assets/core-proxy-ios-wifi-v1.svg" alt="">
+                <img class="proxy-app__ios-battery" src="../assets/core-proxy-ios-battery-v1.svg" alt="">
               </div>
               <div class="proxy-app__nav">
-                <span class="proxy-app__back" aria-hidden="true"><img src="../assets/core-proxy-ios-back-v1.svg" alt="" /></span>
+                <span class="proxy-app__back" aria-hidden="true"><img src="../assets/core-proxy-ios-back-v1.svg" alt=""></span>
                 <span class="proxy-app__nav-title">Proxy</span>
               </div>
               <div class="proxy-app__status"><span class="proxy-app__status-dot"></span><span class="proxy-app__status-text" aria-live="polite">Connected: Local</span></div>
               <div class="proxy-app__servers" role="radiogroup" aria-label="Выбор прокси-сервера">
-                <button class="proxy-app__server is-current" type="button" role="radio" aria-checked="true" aria-label="Local server" data-server="local" disabled>
+                <button class="proxy-app__server is-current" type="button" role="radio" aria-checked="true" aria-label="Local server" data-server="local" disabled="">
                   <span class="proxy-app__server-text"><strong>Local server</strong><span>Optimized for Russia</span></span><span class="proxy-app__radio" aria-hidden="true"><span></span></span>
                 </button>
-                <button class="proxy-app__server" type="button" role="radio" aria-checked="false" aria-label="Global server" data-server="global" disabled>
+                <button class="proxy-app__server" type="button" role="radio" aria-checked="false" aria-label="Global server" data-server="global" disabled="">
                   <span class="proxy-app__server-text"><strong>Global server</strong><span>Worldwide route</span></span><span class="proxy-app__radio" aria-hidden="true"><span></span></span>
                 </button>
               </div>
-              <label class="proxy-app__automatic"><input type="checkbox" class="proxy-app__auto-input" checked aria-label="Auto-selection"><span class="proxy-app__switch" aria-hidden="true"><span class="proxy-app__switch-knob"></span></span><span>Auto-selection</span></label>
+              <label class="proxy-app__automatic"><input type="checkbox" class="proxy-app__auto-input" checked="" aria-label="Auto-selection"><span class="proxy-app__switch" aria-hidden="true"><span class="proxy-app__switch-knob"></span></span><span>Auto-selection</span></label>
               <div class="proxy-app__footer"><span>Proxy — connection point.</span><span>Bypasses blockages</span></div>
               <div class="proxy-app__home-indicator" aria-hidden="true"></div>
-              <img class="proxy-app__demo-cursor" src="../assets/core-proxy-demo-cursor.svg" alt="" aria-hidden="true" draggable="false" />
+              <img class="proxy-app__demo-cursor" src="../assets/core-proxy-demo-cursor.svg" alt="" aria-hidden="true" draggable="false">
             </div>
-            <div class="proxy-demo-bubble" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+            <div class="proxy-demo-bubble" role="status" aria-live="polite" aria-atomic="true" hidden=""></div>
           </div>
-        </div>
-        </div>
+        </div></div></div>
 
         <!-- Согласованный раздел: Добавление контакта -->
         <div class="case-block case-block--agreed case-block--section-start" id="agreed-contact">
@@ -424,7 +416,12 @@
             <h2 class="case-heading">Исключил необходимость обмена персональными данными при добавлении контакта</h2>
           </div>
 
-          <div class="content-group">
+
+
+
+
+
+        <div class="case-subsection"><div class="content-group">
             <div class="semantic-block">
               <p class="case-agreed-copy">На брифинге выяснил, что заказчик добавляет новые контакты раз в 1–2 месяца. Зафиксировал 3 требования к сценарию:</p>
               <ul class="core-intro__value core-tracker-intro__value-list">
@@ -470,20 +467,18 @@
                 <li>Каждый пользователь самостоятельно задаёт локальное имя собеседника без обмена персональными данными.</li>
               </ul>
             </div>
-          </div>
-
-          <div class="case-block case-block--agreed case-block--prototype-showcase">
+          </div><div class="case-block case-block--agreed case-block--prototype-showcase">
           <div class="case-media proxy-visual proxy-visual--prototype proxy-prototype-stage contact-prototype-stage" data-asset-slot="contact-prototype" aria-label="Интерактивный прототип добавления контакта через QR">
   <div class="proxy-app case-ui-device contact-app" role="group" aria-label="Contacts — QR contact addition">
     <section class="contact-app__contacts" data-contact-state="contacts" aria-label="Contacts">
       <div class="proxy-app__top-blur" aria-hidden="true"></div>
       <div class="contact-app__fixed-header">
         <div class="proxy-app__ios-status" aria-hidden="true">
-          <img class="proxy-app__ios-time" src="../assets/core-proxy-ios-time-v1.svg" alt="" />
+          <img class="proxy-app__ios-time" src="../assets/core-proxy-ios-time-v1.svg" alt="">
           <span class="proxy-app__island"></span>
-          <img class="proxy-app__ios-cell" src="../assets/core-proxy-ios-cell-v1.svg" alt="" />
-          <img class="proxy-app__ios-wifi" src="../assets/core-proxy-ios-wifi-v1.svg" alt="" />
-          <img class="proxy-app__ios-battery" src="../assets/core-proxy-ios-battery-v1.svg" alt="" />
+          <img class="proxy-app__ios-cell" src="../assets/core-proxy-ios-cell-v1.svg" alt="">
+          <img class="proxy-app__ios-wifi" src="../assets/core-proxy-ios-wifi-v1.svg" alt="">
+          <img class="proxy-app__ios-battery" src="../assets/core-proxy-ios-battery-v1.svg" alt="">
         </div>
         <div class="contact-app__local"><span class="contact-app__local-dot"></span><span class="contact-app__local-label">Local</span></div>
       </div>
@@ -518,54 +513,54 @@
         <div class="contact-app__letter">Z</div><div class="contact-app__name">Zoe</div>
       </div>
       <div class="contact-app__tabs" aria-hidden="true">
-        <span class="contact-app__tab is-active"><img src="../assets/core-contact-tab-1-v397.svg" alt="" width="28" height="28" draggable="false" /></span>
-        <span class="contact-app__tab"><img src="../assets/core-contact-tab-2-v397.svg" alt="" width="28" height="28" draggable="false" /></span>
-        <span class="contact-app__tab"><img src="../assets/core-contact-tab-3-v397.svg" alt="" width="28" height="28" draggable="false" /></span>
-        <span class="contact-app__tab"><img src="../assets/core-contact-tab-4-v397.svg" alt="" width="28" height="28" draggable="false" /></span>
+        <span class="contact-app__tab is-active"><img src="../assets/core-contact-tab-1-v397.svg" alt="" width="28" height="28" draggable="false"></span>
+        <span class="contact-app__tab"><img src="../assets/core-contact-tab-2-v397.svg" alt="" width="28" height="28" draggable="false"></span>
+        <span class="contact-app__tab"><img src="../assets/core-contact-tab-3-v397.svg" alt="" width="28" height="28" draggable="false"></span>
+        <span class="contact-app__tab"><img src="../assets/core-contact-tab-4-v397.svg" alt="" width="28" height="28" draggable="false"></span>
       </div>
-      <div class="contact-app__scrim" hidden></div>
-      <div class="contact-app__sheet" data-contact-sheet role="dialog" aria-modal="true" aria-label="Add contact by scanning each other's QR" hidden>
+      <div class="contact-app__scrim" hidden=""></div>
+      <div class="contact-app__sheet" data-contact-sheet="" role="dialog" aria-modal="true" aria-label="Add contact by scanning each other's QR" hidden="">
         <div class="contact-app__sheet-surface" aria-hidden="true">
           <div class="contact-app__sheet-handle"></div>
         </div>
         <div class="contact-app__sheet-content">
         <h3>Add contact by scanning<br>each other’s QR</h3>
-        <img class="contact-app__qr-art" src="../assets/core-contact-qr-v398.svg" width="264" height="264" alt="QR-код для добавления контакта" draggable="false" />
+        <img class="contact-app__qr-art" src="../assets/core-contact-qr-v398.svg" width="264" height="264" alt="QR-код для добавления контакта" draggable="false">
         <div class="contact-app__qr-caption">Your QR-code</div>
-        <button class="contact-app__scan-button" type="button"><img class="contact-app__scan-icon" src="../assets/core-contact-scan-icon-v398.svg" alt="" width="22" height="22" draggable="false" />Scan</button>
+        <button class="contact-app__scan-button" type="button"><img class="contact-app__scan-icon" src="../assets/core-contact-scan-icon-v398.svg" alt="" width="22" height="22" draggable="false">Scan</button>
         </div>
       </div>
       <div class="proxy-app__home-indicator" aria-hidden="true"></div>
     </section>
-    <section class="contact-app__camera" data-contact-state="scan" aria-label="Scan QR camera preview" hidden>
-      <div class="contact-app__camera-scene" aria-hidden="true"><img class="contact-app__camera-actor" src="../assets/core-scan-hand-v405-lossless.webp" alt="" draggable="false" decoding="async" /></div>
+    <section class="contact-app__camera" data-contact-state="scan" aria-label="Scan QR camera preview" hidden="">
+      <div class="contact-app__camera-scene" aria-hidden="true"><img class="contact-app__camera-actor" src="../assets/core-scan-hand-v405-lossless.webp" alt="" draggable="false" decoding="async"></div>
       <div class="contact-app__camera-window" aria-hidden="true"></div>
       <div class="proxy-app__ios-status" aria-hidden="true">
-        <img class="proxy-app__ios-time" src="../assets/core-proxy-ios-time-v1.svg" alt="" />
+        <img class="proxy-app__ios-time" src="../assets/core-proxy-ios-time-v1.svg" alt="">
         <span class="proxy-app__island"></span>
-        <img class="proxy-app__ios-cell" src="../assets/core-proxy-ios-cell-v1.svg" alt="" />
-        <img class="proxy-app__ios-wifi" src="../assets/core-proxy-ios-wifi-v1.svg" alt="" />
-        <img class="proxy-app__ios-battery" src="../assets/core-proxy-ios-battery-v1.svg" alt="" />
+        <img class="proxy-app__ios-cell" src="../assets/core-proxy-ios-cell-v1.svg" alt="">
+        <img class="proxy-app__ios-wifi" src="../assets/core-proxy-ios-wifi-v1.svg" alt="">
+        <img class="proxy-app__ios-battery" src="../assets/core-proxy-ios-battery-v1.svg" alt="">
       </div>
       <h3 class="contact-app__camera-heading">Scan QR</h3>
-      <svg class="contact-app__scan-frame" viewBox="0 0 306 306" fill="none" aria-hidden="true"><path d="M2.5 70V62C2.5 29.1 29.1 2.5 62 2.5h9M235 2.5h9c32.9 0 59.5 26.6 59.5 59.5v8M303.5 235v9c0 32.9-26.6 59.5-59.5 59.5h-9M71 303.5h-9c-32.9 0-59.5-26.6-59.5-59.5v-9" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>
+      <svg class="contact-app__scan-frame" viewBox="0 0 306 306" fill="none" aria-hidden="true"><path d="M2.5 70V62C2.5 29.1 29.1 2.5 62 2.5h9M235 2.5h9c32.9 0 59.5 26.6 59.5 59.5v8M303.5 235v9c0 32.9-26.6 59.5-59.5 59.5h-9M71 303.5h-9c-32.9 0-59.5-26.6-59.5-59.5v-9" stroke="#fff" stroke-width="5" stroke-linecap="round"></path></svg>
       <button class="contact-app__cancel" type="button">Cancel</button>
       <div class="proxy-app__home-indicator" aria-hidden="true"></div>
     </section>
-    <section class="contact-app__found" data-contact-state="found" aria-label="Contact found. Name it" hidden>
+    <section class="contact-app__found" data-contact-state="found" aria-label="Contact found. Name it" hidden="">
       <div class="proxy-app__ios-status" aria-hidden="true">
-        <img class="proxy-app__ios-time" src="../assets/core-proxy-ios-time-v1.svg" alt="" />
+        <img class="proxy-app__ios-time" src="../assets/core-proxy-ios-time-v1.svg" alt="">
         <span class="proxy-app__island"></span>
-        <img class="proxy-app__ios-cell" src="../assets/core-proxy-ios-cell-v1.svg" alt="" />
-        <img class="proxy-app__ios-wifi" src="../assets/core-proxy-ios-wifi-v1.svg" alt="" />
-        <img class="proxy-app__ios-battery" src="../assets/core-proxy-ios-battery-v1.svg" alt="" />
+        <img class="proxy-app__ios-cell" src="../assets/core-proxy-ios-cell-v1.svg" alt="">
+        <img class="proxy-app__ios-wifi" src="../assets/core-proxy-ios-wifi-v1.svg" alt="">
+        <img class="proxy-app__ios-battery" src="../assets/core-proxy-ios-battery-v1.svg" alt="">
       </div>
       <h3 class="contact-app__found-heading">Contact found.<br>Name it</h3>
-      <video class="contact-app__found-video" loop muted playsinline preload="metadata" disablepictureinpicture aria-hidden="true" tabindex="-1">
-        <source src="../assets/head-v208.mp4?v=221" type="video/mp4" />
+      <video class="contact-app__found-video" loop="" muted="" playsinline="" preload="metadata" disablepictureinpicture="" aria-hidden="true" tabindex="-1">
+        <source src="../assets/head-v208.mp4?v=221" type="video/mp4">
       </video>
       <form class="contact-app__found-form" autocomplete="off">
-        <input class="contact-app__found-name" type="text" name="contactName" placeholder="Name" aria-label="Contact name" maxlength="70" required />
+        <input class="contact-app__found-name" type="text" name="contactName" placeholder="Name" aria-label="Contact name" maxlength="70" required="">
         <button class="contact-app__create-button" type="submit">Create contact</button>
       </form>
       <div class="contact-app__keyboard" aria-hidden="true">
@@ -593,12 +588,10 @@
       </div>
       <div class="proxy-app__home-indicator" aria-hidden="true"></div>
     </section>
-    <img class="proxy-app__demo-cursor" src="../assets/core-proxy-demo-cursor.svg" alt="" aria-hidden="true" draggable="false" />
+    <img class="proxy-app__demo-cursor" src="../assets/core-proxy-demo-cursor.svg" alt="" aria-hidden="true" draggable="false">
   </div>
 </div>
-        </div>
-
-          <div class="content-group">
+        </div><div class="content-group">
             <div class="semantic-block">
               <p class="case-agreed-copy">Дополнительно проработал fallback-сценарии: прерывание подключения, отмену и повторную попытку.</p>
             </div>
@@ -606,8 +599,7 @@
             <div class="semantic-block">
               <p class="case-highlight case-agreed-conclusion"><span class="case-conclusion-mark">Контакт создаётся только после успешного завершения всех обязательных этапов обоими пользователями.</span></p>
             </div>
-          </div>
-        </div>
+          </div></div></div>
 
         <!-- Согласованный раздел: Чаты -->
         <div class="case-block case-block--agreed case-block--section-start" id="agreed-chats">
@@ -616,7 +608,10 @@
             <h2 class="case-heading">Дал пользователю возможность отслеживать распространение содержимого переписки</h2>
           </div>
 
-          <div class="content-group">
+
+
+
+        <div class="case-subsection"><div class="content-group">
             <div class="semantic-block">
               <p class="case-agreed-copy">Изучил сценарии взаимодействия пользователей внутри чатов и выявил два способа распространения данных без ведома отправителя:</p>
               <ul class="core-intro__value core-tracker-intro__value-list">
@@ -670,53 +665,20 @@
                 </table>
               </div>
             </div>
-          </div>
-
-          <div class="case-media case-agreed-visual case-agreed-visual--chats-gallery" data-asset-slot="chats-mocks" aria-label="Индикаторы скриншотов и пересылки в чатах">
+          </div><div class="case-media case-agreed-visual case-agreed-visual--chats-gallery" data-asset-slot="chats-mocks" aria-label="Индикаторы скриншотов и пересылки в чатах">
             <figure class="chats-gallery__item">
               <figcaption class="chats-gallery__caption">Индикаторы в чатах</figcaption>
-              <img
-                class="chats-gallery__image"
-                src="../assets/optimized-v425/core-chats-list-945w.webp"
-                srcset="../assets/optimized-v425/core-chats-list-480w.webp 480w, ../assets/optimized-v425/core-chats-list-945w.webp 945w"
-                sizes="(max-width: 920px) min(82vw, 400px), (max-width: 1400px) 28vw, 29vw"
-                alt="Список чатов CORE: индикаторы скриншота и пересылки сообщений рядом с диалогом"
-                width="945"
-                height="2048"
-                loading="lazy"
-                decoding="async"
-              />
+              <img class="chats-gallery__image" src="../assets/optimized-v425/core-chats-list-945w.webp" srcset="../assets/optimized-v425/core-chats-list-480w.webp 480w, ../assets/optimized-v425/core-chats-list-945w.webp 945w" sizes="(max-width: 920px) min(82vw, 400px), (max-width: 1400px) 28vw, 29vw" alt="Список чатов CORE: индикаторы скриншота и пересылки сообщений рядом с диалогом" width="945" height="2048" loading="lazy" decoding="async">
             </figure>
             <figure class="chats-gallery__item">
               <figcaption class="chats-gallery__caption">Скриншот сделан</figcaption>
-              <img
-                class="chats-gallery__image"
-                src="../assets/optimized-v425/core-chats-screenshot-945w.webp"
-                srcset="../assets/optimized-v425/core-chats-screenshot-480w.webp 480w, ../assets/optimized-v425/core-chats-screenshot-945w.webp 945w"
-                sizes="(max-width: 920px) min(82vw, 400px), (max-width: 1400px) 28vw, 29vw"
-                alt="Экран переписки CORE: системное уведомление о сделанном собеседником скриншоте"
-                width="945"
-                height="2048"
-                loading="lazy"
-                decoding="async"
-              />
+              <img class="chats-gallery__image" src="../assets/optimized-v425/core-chats-screenshot-945w.webp" srcset="../assets/optimized-v425/core-chats-screenshot-480w.webp 480w, ../assets/optimized-v425/core-chats-screenshot-945w.webp 945w" sizes="(max-width: 920px) min(82vw, 400px), (max-width: 1400px) 28vw, 29vw" alt="Экран переписки CORE: системное уведомление о сделанном собеседником скриншоте" width="945" height="2048" loading="lazy" decoding="async">
             </figure>
             <figure class="chats-gallery__item">
               <figcaption class="chats-gallery__caption">Сообщение переслано</figcaption>
-              <img
-                class="chats-gallery__image"
-                src="../assets/optimized-v425/core-chats-forward-945w.webp"
-                srcset="../assets/optimized-v425/core-chats-forward-480w.webp 480w, ../assets/optimized-v425/core-chats-forward-945w.webp 945w"
-                sizes="(max-width: 920px) min(82vw, 400px), (max-width: 1400px) 28vw, 29vw"
-                alt="Экран переписки CORE: системное уведомление о пересылке собеседником сообщения"
-                width="945"
-                height="2048"
-                loading="lazy"
-                decoding="async"
-              />
+              <img class="chats-gallery__image" src="../assets/optimized-v425/core-chats-forward-945w.webp" srcset="../assets/optimized-v425/core-chats-forward-480w.webp 480w, ../assets/optimized-v425/core-chats-forward-945w.webp 945w" sizes="(max-width: 920px) min(82vw, 400px), (max-width: 1400px) 28vw, 29vw" alt="Экран переписки CORE: системное уведомление о пересылке собеседником сообщения" width="945" height="2048" loading="lazy" decoding="async">
             </figure>
-          </div>
-        </div>
+          </div></div></div>
 
         <!-- Согласованный раздел: Уведомления -->
         <div class="case-block case-block--agreed case-block--section-start" id="agreed-notifications">
@@ -725,7 +687,10 @@
             <h2 class="case-heading">Предусмотрел защиту содержимого переписки от раскрытия через системные уведомления</h2>
           </div>
 
-          <div class="content-group">
+
+
+
+        <div class="case-subsection"><div class="content-group">
             <div class="semantic-block">
               <p class="case-agreed-copy">Проанализировал содержимое системных уведомлений и выделил 2 типа данных, которые могут стать доступны посторонним:</p>
               <ul class="core-intro__value core-tracker-intro__value-list">
@@ -774,21 +739,19 @@
             <div class="semantic-block">
               <p class="case-highlight case-agreed-conclusion"><span class="case-conclusion-mark">Выбрал Live Preview с анимированным изменением состояния уведомления, чтобы пользователь сразу видел результат своих настроек.</span></p>
             </div>
-          </div>
-
-          <div class="case-block case-block--agreed case-block--prototype-showcase">
+          </div><div class="case-block case-block--agreed case-block--prototype-showcase">
           <div class="case-media proxy-visual proxy-visual--prototype proxy-prototype-stage notification-prototype-stage" data-asset-slot="notifications-live-preview" aria-label="Анимированный интерактивный прототип настроек уведомлений CORE">
   <div class="proxy-app case-ui-device notification-app" role="group" aria-label="Notifications, interactive preview">
     <div class="proxy-app__top-blur" aria-hidden="true"></div>
     <div class="proxy-app__ios-status" aria-hidden="true">
-      <img class="proxy-app__ios-time" src="../assets/core-proxy-ios-time-v1.svg" alt="" />
+      <img class="proxy-app__ios-time" src="../assets/core-proxy-ios-time-v1.svg" alt="">
       <span class="proxy-app__island"></span>
-      <img class="proxy-app__ios-cell" src="../assets/core-proxy-ios-cell-v1.svg" alt="" />
-      <img class="proxy-app__ios-wifi" src="../assets/core-proxy-ios-wifi-v1.svg" alt="" />
-      <img class="proxy-app__ios-battery" src="../assets/core-proxy-ios-battery-v1.svg" alt="" />
+      <img class="proxy-app__ios-cell" src="../assets/core-proxy-ios-cell-v1.svg" alt="">
+      <img class="proxy-app__ios-wifi" src="../assets/core-proxy-ios-wifi-v1.svg" alt="">
+      <img class="proxy-app__ios-battery" src="../assets/core-proxy-ios-battery-v1.svg" alt="">
     </div>
     <div class="proxy-app__nav">
-      <span class="proxy-app__back" aria-hidden="true"><img src="../assets/core-proxy-ios-back-v1.svg" alt="" /></span>
+      <span class="proxy-app__back" aria-hidden="true"><img src="../assets/core-proxy-ios-back-v1.svg" alt=""></span>
       <span class="proxy-app__nav-title">Notifications</span>
     </div>
     <div class="notification-app__subhead">Only message &amp; system</div>
@@ -796,19 +759,18 @@
       <div class="notification-app__stack notification-app__stack--one" aria-hidden="true"></div>
       <div class="notification-app__stack notification-app__stack--two" aria-hidden="true"></div>
       <div class="notification-app__toast">
-        <span class="notification-app__logo"><img src="../assets/core-notification-logo.svg" alt="" /></span>
+        <span class="notification-app__logo"><img src="../assets/core-notification-logo.svg" alt=""></span>
         <span class="notification-app__message"><strong class="notification-app__sender">Anna</strong><span class="notification-app__content">Hi, how are you?</span></span>
       </div>
     </div>
-    <label class="notification-app__setting notification-app__setting--sender"><input class="notification-app__checkbox notification-app__checkbox--sender" type="checkbox" checked aria-label="Show sender"><span class="notification-app__switch" aria-hidden="true"><span class="notification-app__knob"></span></span><span>Show sender</span></label>
-    <label class="notification-app__setting notification-app__setting--content"><input class="notification-app__checkbox notification-app__checkbox--content" type="checkbox" checked aria-label="Show message content"><span class="notification-app__switch" aria-hidden="true"><span class="notification-app__knob"></span></span><span>Show message content</span></label>
+    <label class="notification-app__setting notification-app__setting--sender"><input class="notification-app__checkbox notification-app__checkbox--sender" type="checkbox" checked="" aria-label="Show sender"><span class="notification-app__switch" aria-hidden="true"><span class="notification-app__knob"></span></span><span>Show sender</span></label>
+    <label class="notification-app__setting notification-app__setting--content"><input class="notification-app__checkbox notification-app__checkbox--content" type="checkbox" checked="" aria-label="Show message content"><span class="notification-app__switch" aria-hidden="true"><span class="notification-app__knob"></span></span><span>Show message content</span></label>
     <div class="notification-app__disable">Turn off notifications</div>
     <div class="proxy-app__home-indicator" aria-hidden="true"></div>
-    <img class="proxy-app__demo-cursor" src="../assets/core-proxy-demo-cursor.svg" alt="" aria-hidden="true" draggable="false" />
+    <img class="proxy-app__demo-cursor" src="../assets/core-proxy-demo-cursor.svg" alt="" aria-hidden="true" draggable="false">
   </div>
 </div>
-        </div>
-        </div>
+        </div></div></div>
 
         <!-- Согласованный раздел: Онбординг -->
         <div class="case-block case-block--onboarding case-block--agreed case-block--section-start" id="onboarding">
@@ -817,7 +779,10 @@
             <h2 class="case-heading">Заложил основу доверия партнёров заказчика к мессенджеру через онбординг</h2>
           </div>
 
-          <div class="content-group">
+
+
+
+        <div class="case-subsection"><div class="content-group">
             <div class="semantic-block">
               <p class="case-agreed-copy">Прежде чем приступать к проектированию, решил оценить востребованность онбординга. Для этого выделил 2 сценария первого знакомства с продуктом:</p>
               <div class="case-outline-table-wrap case-agreed-table-wrap case-agreed-table-wrap--three onboarding-table-wrap">
@@ -869,75 +834,24 @@
             <div class="semantic-block">
               <p class="case-highlight case-agreed-conclusion"><span class="case-conclusion-mark">Разделил онбординг на 3 смысловых блока, последовательно раскрывающих каждый из этих аспектов.</span></p>
             </div>
-          </div>
-
-          <div class="case-block case-block--onboarding case-block--prototype-showcase">
+          </div><div class="case-block case-block--onboarding case-block--prototype-showcase">
           <div class="case-media case-scenario-gallery" aria-label="Онбординг приложения CORE">
               <div class="case-scenario-gallery__item case-scenario-gallery__item--animated case-scenario-gallery__item--onboarding">
-                <img
-                  class="case-scenario-gallery__image"
-                  src="../assets/optimized-v201/core-onboarding-step-1-v66-458w.png"
-                  srcset="../assets/optimized-v201/core-onboarding-step-1-v66-229w.png 229w, ../assets/optimized-v201/core-onboarding-step-1-v66-458w.png 458w"
-                  sizes="229px"
-                  alt="Онбординг CORE, экран 1"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <video
-                  class="case-animated-screen__video case-animated-screen__video--symbolic"
-                  autoplay
-                  loop
-                  muted
-                  playsinline
-                  preload="auto"
-                  aria-hidden="true"
-                >
-                  <source src="../assets/head-v208.mp4?v=223" type="video/mp4" />
+                <img class="case-scenario-gallery__image" src="../assets/optimized-v201/core-onboarding-step-1-v66-458w.png" srcset="../assets/optimized-v201/core-onboarding-step-1-v66-229w.png 229w, ../assets/optimized-v201/core-onboarding-step-1-v66-458w.png 458w" sizes="229px" alt="Онбординг CORE, экран 1" loading="lazy" decoding="async">
+                <video class="case-animated-screen__video case-animated-screen__video--symbolic" autoplay="" loop="" muted="" playsinline="" preload="auto" aria-hidden="true">
+                  <source src="../assets/head-v208.mp4?v=223" type="video/mp4">
                 </video>
               </div>
               <div class="case-scenario-gallery__item case-scenario-gallery__item--animated case-scenario-gallery__item--onboarding case-scenario-gallery__item--onboarding-planet">
-                <img
-                  class="case-scenario-gallery__image"
-                  src="../assets/optimized-v201/core-onboarding-step-2-v66-458w.png"
-                  srcset="../assets/optimized-v201/core-onboarding-step-2-v66-229w.png 229w, ../assets/optimized-v201/core-onboarding-step-2-v66-458w.png 458w"
-                  sizes="229px"
-                  alt="Онбординг CORE, экран 2"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <video
-                  class="case-animated-screen__video case-animated-screen__video--symbolic"
-                  autoplay
-                  loop
-                  muted
-                  playsinline
-                  preload="auto"
-                  aria-hidden="true"
-                >
-                  <source src="../assets/planet-v245.mp4" type="video/mp4" />
+                <img class="case-scenario-gallery__image" src="../assets/optimized-v201/core-onboarding-step-2-v66-458w.png" srcset="../assets/optimized-v201/core-onboarding-step-2-v66-229w.png 229w, ../assets/optimized-v201/core-onboarding-step-2-v66-458w.png 458w" sizes="229px" alt="Онбординг CORE, экран 2" loading="lazy" decoding="async">
+                <video class="case-animated-screen__video case-animated-screen__video--symbolic" autoplay="" loop="" muted="" playsinline="" preload="auto" aria-hidden="true">
+                  <source src="../assets/planet-v245.mp4" type="video/mp4">
                 </video>
               </div>
-              <img
-                class="case-scenario-gallery__image"
-                src="../assets/optimized-v201/core-onboarding-step-3-v51-458w.png"
-                srcset="../assets/optimized-v201/core-onboarding-step-3-v51-229w.png 229w, ../assets/optimized-v201/core-onboarding-step-3-v51-458w.png 458w"
-                sizes="229px"
-                alt="Онбординг CORE, экран 3"
-                loading="lazy"
-                decoding="async"
-              />
-              <img
-                class="case-scenario-gallery__image"
-                src="../assets/optimized-v201/core-onboarding-step-4-v51-458w.png"
-                srcset="../assets/optimized-v201/core-onboarding-step-4-v51-229w.png 229w, ../assets/optimized-v201/core-onboarding-step-4-v51-458w.png 458w"
-                sizes="229px"
-                alt="Онбординг CORE, экран 4"
-                loading="lazy"
-                decoding="async"
-              />
+              <img class="case-scenario-gallery__image" src="../assets/optimized-v201/core-onboarding-step-3-v51-458w.png" srcset="../assets/optimized-v201/core-onboarding-step-3-v51-229w.png 229w, ../assets/optimized-v201/core-onboarding-step-3-v51-458w.png 458w" sizes="229px" alt="Онбординг CORE, экран 3" loading="lazy" decoding="async">
+              <img class="case-scenario-gallery__image" src="../assets/optimized-v201/core-onboarding-step-4-v51-458w.png" srcset="../assets/optimized-v201/core-onboarding-step-4-v51-229w.png 229w, ../assets/optimized-v201/core-onboarding-step-4-v51-458w.png 458w" sizes="229px" alt="Онбординг CORE, экран 4" loading="lazy" decoding="async">
             </div>
-        </div>
-        </div>
+        </div></div></div>
 
         <!-- TEMPORARILY HIDDEN: Call scenario; restore by removing the surrounding template. -->
         <template id="core-hidden-call-scenario">
@@ -1120,7 +1034,7 @@
 
       </section>
 
-      <section class="case-section" id="branding" data-case-section data-nav-anchor="branding">
+      <section class="case-section" id="branding" data-case-section="" data-nav-anchor="branding">
         <div class="case-block case-block--section-start">
           <div class="branding-header case-section__header">
             <p class="case-section__label">Брендинг</p>

@@ -75,8 +75,7 @@
 
   /* Case vertical rhythm — single source of truth.
      Base scale: 4 / 8 / 16 / 24 / 32 / 48 / 56 / 120.
-     24 is the approved descriptor-to-heading gap and caption spacing,
-     not a general content gap. */
+     Body rhythm uses exclusively the four hierarchical tokens below. */
   --case-space-4: 4px;
   --case-space-8: 8px;
   --case-space-16: 16px;
@@ -86,15 +85,16 @@
   --case-space-56: 56px;
   --case-space-120: 120px;
 
-  /* Semantic aliases used by the shared case layout primitives. */
+  /* Four hierarchical vertical levels of the case body. */
+  --case-rhythm-body: var(--case-space-120);       /* Case Body — 120px */
+  --case-rhythm-section: var(--case-space-56);     /* Section — 56px */
+  --case-rhythm-subsection: var(--case-space-24);  /* Subsection — 24px */
+  --case-rhythm-group: var(--case-space-16);       /* Semantic Group — 16px */
+
   --case-gap-list: var(--case-space-4);
-  --case-gap-content: var(--case-space-16);
   --case-gap-label: var(--case-space-24);
-  --case-gap-block: var(--case-space-32);
-  --case-gap-heading: var(--case-space-48);
-  /* Gap from preceding content to a subsection heading (H3). */
-  --case-gap-subsection-heading: var(--case-space-56);
-  --case-gap-section: var(--case-space-120);
+  /* Legacy alias retained for CaseTabs, not used by Case Body rhythm. */
+  --case-gap-section: var(--case-rhythm-body);
   --case-padding-body: var(--case-space-120);
 
   /* Homepage case catalog component geometry */
@@ -852,7 +852,6 @@ a:focus-visible {
 .case-subsection-heading {
   max-width: 58rem;
   margin: 0;
-  padding-bottom: var(--case-space-8);
   color: var(--case-subsection-heading-color);
   font-family: var(--case-subsection-heading-font-family);
   font-size: var(--case-subsection-heading-font-size);
@@ -4533,56 +4532,62 @@ body.core-page--condensed:not(.case-page) > .core-intro {
 }
 
 /* ============================================================
-   Shared case vertical rhythm — single source of truth.
-   Case Body 120 -> Section 48 -> Content Group 32 ->
-   Semantic Block 16 (headed 48) -> elements 16; list 4.
-   Only parent gap owns vertical spacing; component internals
-   (table cell padding, Image Frame padding/caption, bullet size)
-   stay untouched.
+   Shared case vertical hierarchy — single source of truth.
+   Level 1 — Case Body: 120px between sections.
+   Level 2 — Section: 56px between section heading/content blocks.
+   Level 3 — Subsection/Content container: 24px between content groups.
+   Level 4 — Semantic Group: 16px between directly related elements.
+   Only parent containers own vertical spacing via flex gap.
+   Component internals (table cells, Image Frame padding/caption,
+   User Flow padding, chart internals) stay untouched.
    ============================================================ */
 .core-page .case-body {
   display: flex;
   flex-direction: column;
-  gap: var(--case-gap-section);
+  gap: var(--case-rhythm-body);
   padding-top: var(--case-padding-body);
   padding-bottom: var(--case-padding-body);
+}
+.core-page .case-tabs__panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--case-rhythm-body);
 }
 .core-page .case-section {
   display: flex;
   flex-direction: column;
-  gap: var(--case-gap-heading);
+  gap: var(--case-rhythm-section);
 }
 .core-page .scenario-group {
   display: flex;
   flex-direction: column;
-  gap: var(--case-gap-section);
+  gap: var(--case-rhythm-body);
+}
+.core-page .case-subsection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--case-rhythm-subsection);
 }
 .core-page .content-group {
   display: flex;
   flex-direction: column;
-  gap: var(--case-gap-block);
+  gap: var(--case-rhythm-subsection);
 }
-.core-page .semantic-block {
-  display: flex;
-  flex-direction: column;
-  gap: var(--case-gap-content);
-}
-.core-page .semantic-block.semantic-block--headed,
-.core-page .case-block.semantic-block--headed {
-  gap: var(--case-gap-heading);
-}
-.core-page .semantic-block__body {
-  display: flex;
-  flex-direction: column;
-  gap: var(--case-gap-content);
-}
+.core-page .case-group,
+.core-page .semantic-block,
+.core-page .semantic-block__body,
 .core-page .case-block {
   display: flex;
   flex-direction: column;
-  gap: var(--case-gap-content);
+  gap: var(--case-rhythm-group);
 }
-.core-page .case-block.case-block--section-start {
-  gap: var(--case-gap-heading);
+/* Legacy headed blocks: header H2 + first semantic group at Section level. */
+.core-page .case-block.case-block--section-start,
+.core-page .case-block.semantic-block--headed,
+.core-page .semantic-block.semantic-block--headed,
+.core-page .case-block:has(> h2.case-heading),
+.core-page .case-subsection:has(> .case-section__header > h2.case-heading) {
+  gap: var(--case-rhythm-section);
 }
 .core-page .case-body > .case-section:last-child {
   padding-bottom: 0 !important;
@@ -4615,33 +4620,51 @@ body.core-page--condensed:not(.case-page) > .core-intro {
   margin: 0 auto !important;
 }
 
-/* Structural containers own no vertical padding; parent gaps own rhythm. */
+/* Structural containers own no vertical padding and no vertical margins.
+   The inert #case-rhythm-reset branch raises specificity above legacy
+   per-case selectors; it is not expected to match any element. */
 .core-page .case-body :is(
+  #case-rhythm-reset,
   .case-section,
   .scenario-group,
-  .content-group,
-  .semantic-block,
-  .semantic-block__body
-) {
-  padding-block: 0 !important;
-}
-
-/* Zero every inter-content vertical margin. Internal component spacing
-   (table cell padding, Image Frame padding/caption, bullet marker) stays. */
-.core-page .case-body :is(
-  .case-section,
-  .scenario-group,
+  .case-subsection,
   .content-group,
   .semantic-block,
   .semantic-block__body,
   .case-block,
-  .case-block--section-start,
+  .case-group
+) {
+  margin-block: 0 !important;
+  padding-block: 0 !important;
+}
+
+/* Zero vertical margins on structural content elements.
+   Internal component padding (tables, Image Frame, User Flow, charts)
+   is intentionally not touched. */
+.core-page .case-body :is(
+  #case-rhythm-reset,
+  .case-section,
+  .scenario-group,
+  .case-subsection,
+  .content-group,
+  .semantic-block,
+  .semantic-block__body,
+  .case-block,
+  .case-group,
   .case-section__header,
   .case-heading,
   .case-subsection-heading,
   .case-lead,
   .case-copy,
   .case-article-copy,
+  .case-task-copy,
+  .case-subblock,
+  .case-ai-callout,
+  .media-grid,
+  .media-placeholder,
+  .case-scenario-placeholder,
+  .echo-collaboration-limit-visual,
+  .echo-mvp-cycle-visual,
   .x5-copy,
   .case-outline-table-wrap,
   .case-table-wrap,
@@ -4655,20 +4678,12 @@ body.core-page--condensed:not(.case-page) > .core-intro {
   .case-agreed-visual,
   .core-opening-sections,
   .image-frame,
+  .case-media,
   .case-scenario-gallery,
   h1, h2, h3, h4, h5, h6,
   p, ul, ol, li, figure, blockquote
 ) {
   margin-block: 0 !important;
-}
-
-/* Subsection headings (H3) are separated from preceding content by the
-   dedicated 56px semantic token. The content group already contributes
-   --case-gap-block (32px) between its children, so this rule adds only the
-   difference (56 - 32 = 24px), producing an exact 56px gap without summing
-   two full gaps. --case-gap-block itself remains 32px. */
-.core-page .case-body .content-group > .case-block:not(:first-child):has(> .case-subsection-heading:first-child) {
-  margin-top: calc(var(--case-gap-subsection-heading) - var(--case-gap-block)) !important;
 }
 
 /* v427 — unified light anchor navigation, promoted from the CORE Tracker case.
