@@ -70,3 +70,34 @@
   font-weight: 700;
   line-height: inherit;
 }
+
+/* Final Notes module interface: fit the screenshot inside the shared
+   full-width Image Frame, constrained by the desktop viewport below the
+   sticky CaseTabs bar. The frame keeps its own adaptive padding and height. */
+.notes-case #notes-module .image-frame {
+  --notes-module-nav-space: calc(2.533333rem + 24px + 24px);
+  --notes-module-media-height: max(
+    120px,
+    calc(100svh - var(--image-frame-padding) - var(--image-frame-padding) - var(--notes-module-nav-space))
+  );
+}
+@supports (height: 100dvh) {
+  .notes-case #notes-module .image-frame {
+    --notes-module-media-height: max(
+      120px,
+      calc(100dvh - var(--image-frame-padding) - var(--image-frame-padding) - var(--notes-module-nav-space))
+    );
+  }
+}
+.notes-case #notes-module .image-frame__image {
+  max-height: var(--notes-module-media-height);
+  object-fit: contain;
+}
+@media (max-width: 900px) {
+  .notes-case #notes-module .image-frame {
+    --notes-module-media-height: none;
+  }
+  .notes-case #notes-module .image-frame__image {
+    max-height: none;
+  }
+}
