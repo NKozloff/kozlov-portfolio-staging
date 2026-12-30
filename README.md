@@ -47,7 +47,7 @@
 - межбуквенный интервал — `-0.025em`, межстрочный интервал — `0.98` (при 28px — `27.44px`), как у основных заголовков;
 - ширина и выравнивание наследуются от общей 720px сетки текста кейса;
 - отступ от предшествующего контента до заголовка подраздела — `56px`, задаётся отдельным семантическим токеном `--case-gap-subsection-heading: var(--case-space-56)`;
-- отступ после заголовка до следующего элемента — `16px` через существующий gap `.case-block` (`--case-gap-content`);
+- отступ после заголовка до следующего элемента — итоговый `24px`: собственный `padding-bottom: 8px` (`--case-space-8`) + существующий gap `.case-block` `16px` (`--case-gap-content`); `padding-bottom` задан непосредственно классу `.case-subsection-heading`, gap и вложенность не изменяются;
 - заголовок размещается первым дочерним элементом `.case-block` внутри `.content-group`; общее правило `.core-page .case-body .content-group > .case-block:not(:first-child):has(> .case-subsection-heading:first-child)` применяет `margin-top: calc(var(--case-gap-subsection-heading) - var(--case-gap-block))`, то есть добавляет только разницу `56 - 32 = 24px` к существующему gap `32px`. Итоговое фактическое расстояние — ровно `56px`, без суммирования двух полных отступов;
 - глобальный токен `--case-gap-block` остаётся `32px` и продолжает задавать расстояние между группами контента;
 - параметры объявлены токенами `--case-subsection-heading-*` и `--case-gap-subsection-heading` в `:root` файла `styles.css`; локальные переопределения в кейсах не используются.
@@ -67,7 +67,7 @@
 ### Вертикальный ритм заголовков подразделов
 
 - перед заголовком подраздела (H3) от предшествующего контента — `56px` (`--case-gap-subsection-heading` → `--case-space-56`);
-- после заголовка подраздела — `16px` (`--case-gap-content` → `--case-space-16`);
+- после заголовка подраздела — `24px`: `padding-bottom: 8px` (`--case-space-8`) у `.case-subsection-heading` + существующий gap `16px` (`--case-gap-content` → `--case-space-16`);
 - между группами контента — `32px` (`--case-gap-block` → `--case-space-32`) без изменений;
 - между элементами одной группы — `16px` (`--case-gap-content` → `--case-space-16`) без изменений;
 - между основными смысловыми блоками — `120px` (`--case-gap-section` → `--case-space-120`) без изменений;
