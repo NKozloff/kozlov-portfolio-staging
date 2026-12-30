@@ -74,7 +74,7 @@
   --image-frame-caption-gap: var(--case-space-24);
 
   /* Case vertical rhythm — single source of truth.
-     Base scale: 4 / 16 / 24 / 32 / 48 / 120.
+     Base scale: 4 / 16 / 24 / 32 / 48 / 56 / 120.
      24 is the approved descriptor-to-heading gap and caption spacing,
      not a general content gap. */
   --case-space-4: 4px;
@@ -82,6 +82,7 @@
   --case-space-24: 24px;
   --case-space-32: 32px;
   --case-space-48: 48px;
+  --case-space-56: 56px;
   --case-space-120: 120px;
 
   /* Semantic aliases used by the shared case layout primitives. */
@@ -91,7 +92,7 @@
   --case-gap-block: var(--case-space-32);
   --case-gap-heading: var(--case-space-48);
   /* Gap from preceding content to a subsection heading (H3). */
-  --case-gap-subsection-heading: var(--case-space-48);
+  --case-gap-subsection-heading: var(--case-space-56);
   --case-gap-section: var(--case-space-120);
   --case-padding-body: var(--case-space-120);
 
@@ -4660,9 +4661,9 @@ body.core-page--condensed:not(.case-page) > .core-intro {
 }
 
 /* Subsection headings (H3) are separated from preceding content by the
-   dedicated 48px semantic token. The content group already contributes
+   dedicated 56px semantic token. The content group already contributes
    --case-gap-block (32px) between its children, so this rule adds only the
-   difference (48 - 32 = 16px), producing an exact 48px gap without summing
+   difference (56 - 32 = 24px), producing an exact 56px gap without summing
    two full gaps. --case-gap-block itself remains 32px. */
 .core-page .case-body .content-group > .case-block:not(:first-child):has(> .case-subsection-heading:first-child) {
   margin-top: calc(var(--case-gap-subsection-heading) - var(--case-gap-block)) !important;
