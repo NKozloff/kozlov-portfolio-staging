@@ -54,6 +54,14 @@
   --p1-line-height: 1.4;
   --p1-letter-spacing: 0;
 
+  /* Case subsection heading (H3 inside a semantic block) */
+  --case-subsection-heading-font-family: "Singel Portfolio", sans-serif;
+  --case-subsection-heading-font-size: 24px;
+  --case-subsection-heading-font-weight: 700;
+  --case-subsection-heading-line-height: 0.98;
+  --case-subsection-heading-letter-spacing: -0.025em;
+  --case-subsection-heading-color: var(--ink);
+
   --page-space: 1.333333rem;
   /* Secondary text inside visual materials: schemes, charts and diagrams. */
   --visual-secondary-text-color: #717171;
@@ -835,6 +843,17 @@ a:focus-visible {
 
 .case-heading--wide {
   max-width: 72rem;
+}
+
+.case-subsection-heading {
+  max-width: 58rem;
+  margin: 0;
+  color: var(--case-subsection-heading-color);
+  font-family: var(--case-subsection-heading-font-family);
+  font-size: var(--case-subsection-heading-font-size);
+  font-weight: var(--case-subsection-heading-font-weight);
+  line-height: var(--case-subsection-heading-line-height);
+  letter-spacing: var(--case-subsection-heading-letter-spacing);
 }
 
 .case-context-heading {
@@ -2292,6 +2311,7 @@ body:not(.case-page) .core-intro__media {
 /* v188: one 720px editorial grid for all case text and tables */
 .core-page .case-body .case-heading,
 .core-page .case-body .case-context-heading,
+.core-page .case-body .case-subsection-heading,
 .core-page .case-body .case-lead,
 .core-page .case-body .case-context,
 .core-page .case-body .case-copy,
@@ -4613,6 +4633,7 @@ body.core-page--condensed:not(.case-page) > .core-intro {
   .case-block--section-start,
   .case-section__header,
   .case-heading,
+  .case-subsection-heading,
   .case-lead,
   .case-copy,
   .case-article-copy,
