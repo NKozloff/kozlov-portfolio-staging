@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="../user-flow/user-flow.css?v=10" />
   <link rel="stylesheet" href="./clicks-microcase.css?v=13" />
   <link rel="stylesheet" href="./notes-microcase.css?v=4" />
+  <link rel="stylesheet" href="../scroll-reveal/scroll-reveal.css?v=1" />
 <style>
 .x5-page .case-body :is(.case-heading,.case-lead,.case-highlight,.x5-copy,.x5-table-wrap){width:min(100%,720px);max-width:720px;margin-left:auto;margin-right:auto;box-sizing:border-box}
 .x5-page .x5-copy{font:400 var(--text-size)/1.4 "Arial Portfolio",Arial,sans-serif}
@@ -278,10 +279,10 @@ body.core-page.core-tracker2-page .case-body .core-tracker-task-gallery .echo-de
 </section>
         </div>
 
-        <div class="case-tabs__panel clicks-case" id="case-panel-clicks" role="tabpanel" aria-labelledby="case-tab-clicks" tabindex="0" hidden>
+        <div class="case-tabs__panel clicks-case" id="case-panel-clicks" data-scroll-reveal-root role="tabpanel" aria-labelledby="case-tab-clicks" tabindex="0" hidden>
         <section class="case-section" id="clicks-context" data-case-section="">
           <div class="content-group">
-            <div class="case-block case-block--section-start semantic-block--headed">
+            <div class="case-block case-block--section-start semantic-block--headed" data-scroll-reveal-group>
               <div class="case-section__header">
                 <h2 class="case-heading">Контекст</h2>
               </div>
@@ -294,7 +295,7 @@ body.core-page.core-tracker2-page .case-body .core-tracker-task-gallery .echo-de
 
         <section class="case-section" id="scenario-overview" data-case-section="">
           <div class="content-group">
-            <div class="case-block case-block--section-start semantic-block--headed">
+            <div class="case-block case-block--section-start semantic-block--headed" data-scroll-reveal-group>
               <div class="case-section__header">
                 <h2 class="case-heading">Проблема</h2>
               </div>
@@ -319,7 +320,7 @@ body.core-page.core-tracker2-page .case-body .core-tracker-task-gallery .echo-de
 
         <section class="case-section" id="clicks-discovery" data-case-section="">
           <div class="content-group">
-            <div class="case-block case-block--section-start semantic-block--headed">
+            <div class="case-block case-block--section-start semantic-block--headed" data-scroll-reveal-group>
               <div class="case-section__header">
                 <h2 class="case-heading">Discovery</h2>
               </div>
@@ -327,7 +328,7 @@ body.core-page.core-tracker2-page .case-body .core-tracker-task-gallery .echo-de
                 <p class="case-lead x5-copy">Рабочий процесс бизнес-ассистента выглядел следующим образом:</p>
               </div>
             </div>
-            <div class="case-block case-block--visual">
+            <div class="case-block case-block--visual" data-scroll-reveal-group>
               <div class="case-media image-frame">
                 <div class="image-frame__item clicks-diagram__item">
                   <figure class="uf-flow clicks-flow" data-uf-flow data-clicks-diagram="scheme01" aria-label="Схема 01. Участники и сценарии">
@@ -355,10 +356,10 @@ body.core-page.core-tracker2-page .case-body .core-tracker-task-gallery .echo-de
                 </div>
               </div>
             </div>
-            <div class="case-block">
+            <div class="case-block" data-scroll-reveal-group>
               <p class="case-lead x5-copy">Процесс создания связки из задач состоял из 2 этапов с повторяющимися действиями.</p>
             </div>
-            <div class="case-block case-block--visual">
+            <div class="case-block case-block--visual" data-scroll-reveal-group>
               <div class="case-media image-frame">
                 <div class="image-frame__item clicks-diagram__item">
                   <figure class="uf-flow clicks-flow" data-uf-flow data-clicks-diagram="scheme02" aria-label="Схема 02. As-Is — создание и установление связей">
@@ -389,7 +390,7 @@ body.core-page.core-tracker2-page .case-body .core-tracker-task-gallery .echo-de
                 </div>
               </div>
             </div>
-            <div class="case-block">
+            <div class="case-block" data-scroll-reveal-group>
               <p class="case-lead x5-copy">Выявил 5 проблем текущего сценария:</p>
               <div class="case-outline-table-wrap x5-table-wrap">
                 <table class="case-outline-table x5-table">
@@ -407,7 +408,7 @@ body.core-page.core-tracker2-page .case-body .core-tracker-task-gallery .echo-de
                 </table>
               </div>
             </div>
-            <div class="case-block">
+            <div class="case-block" data-scroll-reveal-group>
               <p class="case-lead x5-copy">Выявил 2 ключевых наблюдения:</p>
               <div class="case-outline-table-wrap x5-table-wrap">
                 <table class="case-outline-table x5-table clicks-observation-table">
@@ -426,7 +427,7 @@ body.core-page.core-tracker2-page .case-body .core-tracker-task-gallery .echo-de
 
         <section class="case-section" id="clicks-to-be" data-case-section="">
           <div class="content-group">
-            <div class="case-block case-block--section-start semantic-block--headed">
+            <div class="case-block case-block--section-start semantic-block--headed" data-scroll-reveal-group>
               <div class="case-section__header">
                 <h2 class="case-heading">Гипотеза, переросшая в To-Be</h2>
               </div>
@@ -434,7 +435,7 @@ body.core-page.core-tracker2-page .case-body .core-tracker-task-gallery .echo-de
                 <p class="case-lead x5-copy">В основу нового сценария заложил естественную последовательность действий пользователя: сначала формирование структуры задач, затем их детализация.</p>
               </div>
             </div>
-            <div class="case-block case-block--visual">
+            <div class="case-block case-block--visual" data-scroll-reveal-group>
               <div class="case-media image-frame">
                 <div class="image-frame__item clicks-diagram__item">
                   <figure class="uf-flow clicks-flow" data-uf-flow data-clicks-diagram="scheme-tobe" aria-label="Схема To-Be — создание и детализация задач">
@@ -461,7 +462,7 @@ body.core-page.core-tracker2-page .case-body .core-tracker-task-gallery .echo-de
                 </div>
               </div>
             </div>
-            <div class="case-block">
+            <div class="case-block" data-scroll-reveal-group>
               <div class="case-outline-table-wrap x5-table-wrap">
                 <table class="case-outline-table x5-table">
                   <colgroup><col style="width:56%"><col style="width:22%"><col style="width:22%"></colgroup>
@@ -484,7 +485,7 @@ body.core-page.core-tracker2-page .case-body .core-tracker-task-gallery .echo-de
 
         <section class="case-section" id="clicks-validation" data-case-section="">
           <div class="content-group">
-            <div class="case-block case-block--section-start semantic-block--headed">
+            <div class="case-block case-block--section-start semantic-block--headed" data-scroll-reveal-group>
               <div class="case-section__header">
                 <h2 class="case-heading">Валидация решения</h2>
               </div>
@@ -493,7 +494,7 @@ body.core-page.core-tracker2-page .case-body .core-tracker-task-gallery .echo-de
                 <p class="case-lead x5-copy">Моя роль — наблюдение за действиями пользователя без пояснений и подсказок.</p>
               </div>
             </div>
-            <div class="case-block case-block--visual">
+            <div class="case-block case-block--visual" data-scroll-reveal-group>
               <div class="case-media image-frame">
                 <div class="image-frame__item clicks-diagram__item">
                   <figure class="uf-flow clicks-flow" data-uf-flow data-clicks-diagram="validation" aria-label="Схема 09. Дерево задач для тестирования">
@@ -518,7 +519,7 @@ body.core-page.core-tracker2-page .case-body .core-tracker-task-gallery .echo-de
                 </div>
               </div>
             </div>
-            <div class="case-block">
+            <div class="case-block" data-scroll-reveal-group>
               <p class="case-lead x5-copy">Результаты тестирования:</p>
               <div class="case-outline-table-wrap x5-table-wrap">
                 <table class="case-outline-table x5-table">
@@ -541,7 +542,7 @@ body.core-page.core-tracker2-page .case-body .core-tracker-task-gallery .echo-de
 
         <section class="case-section" id="clicks-result" data-case-section="">
           <div class="content-group">
-            <div class="case-block case-block--section-start semantic-block--headed">
+            <div class="case-block case-block--section-start semantic-block--headed" data-scroll-reveal-group>
               <div class="case-section__header">
                 <h2 class="case-heading">Результат</h2>
               </div>
@@ -550,7 +551,7 @@ body.core-page.core-tracker2-page .case-body .core-tracker-task-gallery .echo-de
                 <p class="case-lead x5-copy">Сокращение количества кликов при создании связанной задачи</p>
               </div>
             </div>
-            <div class="case-block">
+            <div class="case-block" data-scroll-reveal-group>
               <div class="case-media image-frame clicks-chart-frame">
                 <div class="image-frame__item">
                   <div class="clicks-bar-chart" role="img" aria-label="As-Is — 7 кликов. To-Be — 4 клика.">
@@ -941,6 +942,7 @@ body.core-page.core-tracker2-page .case-body .core-tracker-task-gallery .echo-de
   </div>
 <main class="mobile-note"><div class="mobile-note__content"><h1>Проекты лучше смотреть на большом экране</h1><p>Откройте сайт на компьютере — так макеты сохранят все детали.</p></div></main>
   <script src="../user-flow/user-flow.js?v=6" defer></script>
+  <script src="../scroll-reveal/scroll-reveal.js?v=1" defer></script>
   <script src="./clicks-microcase.js?v=2" defer></script>
   <script src="./notes-microcase.js?v=2" defer></script>
   <script src="../case-tabs/case-tabs.js?v=3" defer></script>

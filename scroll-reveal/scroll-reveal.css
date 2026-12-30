@@ -1,0 +1,36 @@
+/* ============================================================
+   Scroll Reveal — reusable vertical scroll entrance animation
+   Motion tokens: Fade In + Slide Up only, no blur/scale/extra effects.
+
+   The hidden state is applied only after scroll-reveal.js adds
+   [data-scroll-reveal-ready], so content remains visible without JS.
+   ============================================================ */
+
+:root {
+  --scroll-reveal-offset: 12px;
+  --scroll-reveal-duration: 500ms;
+  --scroll-reveal-easing: cubic-bezier(0.22, 1, 0.36, 1);
+  --scroll-reveal-delay: 0ms;
+}
+
+[data-scroll-reveal-root][data-scroll-reveal-ready] [data-scroll-reveal-group] {
+  opacity: 0;
+  transform: translateY(var(--scroll-reveal-offset, 12px));
+}
+
+[data-scroll-reveal-root][data-scroll-reveal-ready] [data-scroll-reveal-group].is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity var(--scroll-reveal-duration, 500ms) var(--scroll-reveal-easing, cubic-bezier(0.22, 1, 0.36, 1)) var(--scroll-reveal-delay, 0ms),
+    transform var(--scroll-reveal-duration, 500ms) var(--scroll-reveal-easing, cubic-bezier(0.22, 1, 0.36, 1)) var(--scroll-reveal-delay, 0ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-scroll-reveal-root][data-scroll-reveal-ready] [data-scroll-reveal-group],
+  [data-scroll-reveal-root][data-scroll-reveal-ready] [data-scroll-reveal-group].is-revealed {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
