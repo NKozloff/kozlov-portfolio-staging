@@ -14,12 +14,7 @@
   --uf-connector-port-fill: var(--image-frame-bg, #f4f4f4);
   --uf-node-height: auto;
   --uf-flow-column-gap: clamp(32px, 4vw, 72px);
-  --uf-flow-row-gap: 40px;
   max-width: 100%;
-}
-
-.notes-case .notes-flow .uf-flow__stage {
-  justify-items: start;
 }
 
 .notes-case .notes-flow .uf-node {

@@ -13,7 +13,6 @@
   --uf-connector-port-fill: var(--image-frame-bg, #f4f4f4);
   --uf-node-height: auto;
   --uf-flow-column-gap: 56px;
-  --uf-flow-row-gap: 40px;
   max-width: 100%;
 }
 
@@ -48,7 +47,6 @@
   --uf-node-icon-size: 19px;
   --uf-container-padding-inline: 0px;
   --uf-flow-column-gap: clamp(40px, 6.5vw, 104px);
-  --uf-flow-row-gap: 40px;
   --uf-connector-corner-radius: 24px;
   --uf-loop-rail-offset: -67px;
 }
@@ -107,10 +105,6 @@
    The gray Image Frame host owns the unified 60px vertical padding. */
 .clicks-case [data-clicks-diagram="validation"] {
   --uf-container-padding-inline: 0px;
-}
-
-.clicks-case [data-clicks-diagram="validation"] .uf-flow__stage {
-  justify-items: start;
 }
 
 .clicks-case [data-clicks-diagram="validation"] .uf-node {
