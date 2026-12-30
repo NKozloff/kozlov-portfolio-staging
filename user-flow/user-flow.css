@@ -27,12 +27,12 @@
   /* FlowPair — two FlowContainer instances in one horizontal row */
   --uf-pair-gap: 8px;
   --uf-pair-container-padding: 32px;
-  --uf-pair-descriptor-gap: var(--case-space-32, 32px);
+  --uf-pair-descriptor-gap: var(--case-space-24, 24px);
   --uf-status-icon-gap: 8px;
   --uf-status-icon-size: 24px;
   --uf-status-approved-color: #23884c;
   --uf-status-rejected-color: #d72727;
-  --uf-pair-flow-column-gap: clamp(14px, calc(2vw - 8px), 32px);
+  --uf-pair-flow-column-gap: 40px;
 
   /* FlowNode */
   --uf-node-bg: #ffffff;
@@ -111,7 +111,7 @@
 .uf-flow-pair > .uf-flow {
   --uf-container-padding-block: var(--uf-pair-container-padding, 32px);
   --uf-container-padding-inline: var(--uf-pair-container-padding, 32px);
-  --uf-flow-column-gap: var(--uf-pair-flow-column-gap, 32px);
+  --uf-flow-column-gap: var(--uf-pair-flow-column-gap, 40px);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -138,7 +138,7 @@
 .uf-flow:has(> .uf-flow__header) {
   display: flex;
   flex-direction: column;
-  gap: var(--uf-pair-descriptor-gap, 32px);
+  gap: var(--uf-pair-descriptor-gap, 24px);
 }
 
 .uf-flow__header {
