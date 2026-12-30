@@ -24,6 +24,13 @@
      child cards of one parent, measured from card bounds. */
   --uf-sibling-gap: 32px;
 
+  /* FlowPair — two FlowContainer instances in one horizontal row */
+  --uf-pair-gap: 8px;
+  --uf-container-header-gap: var(--case-space-32, 32px);
+  --uf-status-icon-size: 24px;
+  --uf-status-approved-color: #23884c;
+  --uf-status-rejected-color: #d72727;
+
   /* FlowNode */
   --uf-node-bg: #ffffff;
   --uf-node-color: #000000;
@@ -84,6 +91,81 @@
   line-height: var(--uf-line-height);
   letter-spacing: var(--uf-letter-spacing);
   -webkit-font-smoothing: antialiased;
+}
+
+/* FlowPair — two equal FlowContainer instances in a horizontal row.
+   Each child remains a regular .uf-flow, inheriting its background,
+   radius and padding; the row owns only the 8px gap and equal tracks. */
+.uf-flow-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: var(--uf-pair-gap, 8px);
+  width: 100%;
+  min-width: 0;
+}
+
+.uf-flow-pair > .uf-flow {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  margin: 0;
+  align-self: stretch;
+}
+
+/* Portfolio case pages: the pair occupies the same full width available
+   for images and schemes in the case body. */
+.core-page .case-body .case-block--visual > .uf-flow-pair {
+  width: calc(
+    100% + var(--page-space) + var(--page-space) - var(--page-padding) - var(--page-padding)
+  );
+  margin-left: calc(var(--page-padding) - var(--page-space));
+  margin-right: calc(var(--page-padding) - var(--page-space));
+  box-sizing: border-box;
+}
+
+/* Optional FlowContainer header: title at top-left, status icon at top-right.
+   The title inherits P1 and uses the shared secondary-text token. */
+.uf-flow:has(> .uf-flow__header) {
+  display: flex;
+  flex-direction: column;
+  gap: var(--uf-container-header-gap, 32px);
+}
+
+.uf-flow__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  margin: 0;
+}
+
+.uf-flow__title {
+  margin: 0;
+  color: var(--visual-secondary-text-color, #717171);
+  font: inherit;
+}
+
+.uf-flow__status {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: var(--uf-status-icon-size, 24px);
+  height: var(--uf-status-icon-size, 24px);
+  font-family: var(--uf-font-family);
+  font-size: var(--uf-status-icon-size, 24px);
+  font-weight: 400;
+  line-height: 1;
+}
+
+.uf-flow__status--approved {
+  color: var(--uf-status-approved-color, #23884c);
+}
+
+.uf-flow__status--rejected {
+  color: var(--uf-status-rejected-color, #d72727);
 }
 
 .uf-flow__stage {

@@ -9,7 +9,7 @@
   <link rel="icon" href="../favicon.ico?v=240" sizes="any" />
   <link rel="stylesheet" href="../styles.css?v=472-subsection-heading-gap" />
   <link rel="stylesheet" href="../case-tabs/case-tabs.css?v=5" />
-  <link rel="stylesheet" href="../user-flow/user-flow.css?v=7" />
+  <link rel="stylesheet" href="../user-flow/user-flow.css?v=8" />
   <link rel="stylesheet" href="./clicks-microcase.css?v=13" />
   <link rel="stylesheet" href="./notes-microcase.css?v=3" />
 <style>
@@ -709,6 +709,53 @@ body.core-page.core-tracker2-page .case-body .core-tracker-task-gallery .echo-de
                 <p class="case-lead x5-copy">Отправной точкой для выбора решения стал сценарий работы со связанными задачами.</p>
               </div>
               <div class="case-block">
+                <h3 class="case-subsection-heading">Миграция данных</h3>
+                <p class="case-lead x5-copy">Рассмотрел 2 варианта перехода на новый модуль: с переносом заметок из Apple Notes и без переноса.</p>
+              </div>
+              <div class="case-block case-block--visual">
+                <div class="uf-flow-pair" data-uf-flow-pair>
+                  <figure class="uf-flow" data-uf-flow aria-label="Перенос заметок из Apple Notes">
+                    <div class="uf-flow__header">
+                      <span class="uf-flow__title">Перенос заметок из Apple Notes</span>
+                      <span class="uf-flow__status uf-flow__status--rejected" role="img" aria-label="Отклонено">✕</span>
+                    </div>
+                    <script type="application/json" data-uf-spec>
+                      {
+                        "nodes": [
+                          { "id": "apple-notes", "label": "Накопленные заметки в Apple Notes", "row": 0, "column": 0 },
+                          { "id": "migration", "label": "Миграция данных", "row": 1, "column": 0 },
+                          { "id": "notes-module", "label": "Модуль Notes", "row": 2, "column": 0 }
+                        ],
+                        "connectors": [
+                          { "id": "apple-notes-migration", "from": "apple-notes", "to": "migration", "route": "vertical" },
+                          { "id": "migration-notes-module", "from": "migration", "to": "notes-module", "route": "vertical" }
+                        ]
+                      }
+                    </script>
+                  </figure>
+                  <figure class="uf-flow" data-uf-flow aria-label="Без переноса">
+                    <div class="uf-flow__header">
+                      <span class="uf-flow__title">Без переноса</span>
+                      <span class="uf-flow__status uf-flow__status--approved" role="img" aria-label="Согласовано">✓</span>
+                    </div>
+                    <script type="application/json" data-uf-spec>
+                      {
+                        "nodes": [
+                          { "id": "new-notes", "label": "Новые заметки", "row": 0, "column": 0 },
+                          { "id": "notes-module", "label": "Модуль Notes", "row": 1, "column": 0 }
+                        ],
+                        "connectors": [
+                          { "id": "new-notes-notes-module", "from": "new-notes", "to": "notes-module", "route": "vertical" }
+                        ]
+                      }
+                    </script>
+                  </figure>
+                </div>
+              </div>
+              <div class="case-block">
+                <p class="case-lead x5-copy">Результат: клиент отказался от переноса данных.</p>
+              </div>
+              <div class="case-block">
                 <h3 class="case-subsection-heading">To-Be</h3>
                 <p class="case-lead x5-copy">В основу решения заложил уже изученную последовательность действий бизнес-ассистента, предусмотрев создание заметок непосредственно на этапе заполнения задач.</p>
               </div>
@@ -807,7 +854,7 @@ body.core-page.core-tracker2-page .case-body .core-tracker-task-gallery .echo-de
     </div>
   </div>
 <main class="mobile-note"><div class="mobile-note__content"><h1>Проекты лучше смотреть на большом экране</h1><p>Откройте сайт на компьютере — так макеты сохранят все детали.</p></div></main>
-  <script src="../user-flow/user-flow.js?v=5" defer></script>
+  <script src="../user-flow/user-flow.js?v=6" defer></script>
   <script src="./clicks-microcase.js?v=2" defer></script>
   <script src="./notes-microcase.js?v=2" defer></script>
   <script src="../case-tabs/case-tabs.js?v=3" defer></script>
