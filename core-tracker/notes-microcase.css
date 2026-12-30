@@ -54,3 +54,19 @@
     padding-inline: 16px;
   }
 }
+
+/* Result table: To-Be cells reuse the existing green check glyph.
+   Only the icon is green; text stays in the standard table color. */
+.notes-result-value {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  column-gap: 8px;
+  align-items: start;
+  width: 100%;
+}
+
+.notes-result-mark {
+  color: #23884c;
+  font-weight: 700;
+  line-height: inherit;
+}
