@@ -9,7 +9,7 @@
   <link rel="icon" href="../favicon.ico?v=240" sizes="any" />
   <link rel="stylesheet" href="../styles.css?v=472-subsection-heading-gap" />
   <link rel="stylesheet" href="../case-tabs/case-tabs.css?v=5" />
-  <link rel="stylesheet" href="../user-flow/user-flow.css?v=8" />
+  <link rel="stylesheet" href="../user-flow/user-flow.css?v=9" />
   <link rel="stylesheet" href="./clicks-microcase.css?v=13" />
   <link rel="stylesheet" href="./notes-microcase.css?v=4" />
 <style>
@@ -716,36 +716,36 @@ body.core-page.core-tracker2-page .case-body .core-tracker-task-gallery .echo-de
                 <div class="uf-flow-pair" data-uf-flow-pair>
                   <figure class="uf-flow" data-uf-flow aria-label="Перенос заметок из Apple Notes">
                     <div class="uf-flow__header">
-                      <span class="uf-flow__title">Перенос заметок из Apple Notes</span>
                       <span class="uf-flow__status uf-flow__status--rejected" role="img" aria-label="Отклонено">✕</span>
+                      <span class="uf-flow__title">Перенос заметок из Apple Notes</span>
                     </div>
                     <script type="application/json" data-uf-spec>
                       {
                         "nodes": [
-                          { "id": "apple-notes", "label": "Накопленные заметки в Apple Notes", "row": 0, "column": 0 },
-                          { "id": "migration", "label": "Миграция данных", "row": 1, "column": 0 },
-                          { "id": "notes-module", "label": "Модуль Notes", "row": 2, "column": 0 }
+                          { "id": "apple-notes", "label": "Apple Notes", "row": 0, "column": 0 },
+                          { "id": "migration", "label": "Миграция", "row": 0, "column": 1 },
+                          { "id": "notes-module", "label": "Модуль Notes", "row": 0, "column": 2 }
                         ],
                         "connectors": [
-                          { "id": "apple-notes-migration", "from": "apple-notes", "to": "migration", "route": "vertical" },
-                          { "id": "migration-notes-module", "from": "migration", "to": "notes-module", "route": "vertical" }
+                          { "id": "apple-notes-migration", "from": "apple-notes", "to": "migration", "route": "straight" },
+                          { "id": "migration-notes-module", "from": "migration", "to": "notes-module", "route": "straight" }
                         ]
                       }
                     </script>
                   </figure>
                   <figure class="uf-flow" data-uf-flow aria-label="Без переноса">
                     <div class="uf-flow__header">
-                      <span class="uf-flow__title">Без переноса</span>
                       <span class="uf-flow__status uf-flow__status--approved" role="img" aria-label="Согласовано">✓</span>
+                      <span class="uf-flow__title">Без переноса</span>
                     </div>
                     <script type="application/json" data-uf-spec>
                       {
                         "nodes": [
                           { "id": "new-notes", "label": "Новые заметки", "row": 0, "column": 0 },
-                          { "id": "notes-module", "label": "Модуль Notes", "row": 1, "column": 0 }
+                          { "id": "notes-module", "label": "Модуль Notes", "row": 0, "column": 1 }
                         ],
                         "connectors": [
-                          { "id": "new-notes-notes-module", "from": "new-notes", "to": "notes-module", "route": "vertical" }
+                          { "id": "new-notes-notes-module", "from": "new-notes", "to": "notes-module", "route": "straight" }
                         ]
                       }
                     </script>
