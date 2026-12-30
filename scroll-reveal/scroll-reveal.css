@@ -10,7 +10,7 @@
   --scroll-reveal-offset: 12px;
   --scroll-reveal-duration: 500ms;
   --scroll-reveal-easing: cubic-bezier(0.22, 1, 0.36, 1);
-  --scroll-reveal-delay: 500ms;
+  --scroll-reveal-delay: 150ms;
 }
 
 [data-scroll-reveal-root][data-scroll-reveal-ready] [data-scroll-reveal-group] {
@@ -22,8 +22,8 @@
   opacity: 1;
   transform: translateY(0);
   transition:
-    opacity var(--scroll-reveal-duration, 500ms) var(--scroll-reveal-easing, cubic-bezier(0.22, 1, 0.36, 1)) var(--scroll-reveal-delay, 500ms),
-    transform var(--scroll-reveal-duration, 500ms) var(--scroll-reveal-easing, cubic-bezier(0.22, 1, 0.36, 1)) var(--scroll-reveal-delay, 500ms);
+    opacity var(--scroll-reveal-duration, 500ms) var(--scroll-reveal-easing, cubic-bezier(0.22, 1, 0.36, 1)) var(--scroll-reveal-delay, 150ms),
+    transform var(--scroll-reveal-duration, 500ms) var(--scroll-reveal-easing, cubic-bezier(0.22, 1, 0.36, 1)) var(--scroll-reveal-delay, 150ms);
 }
 
 @media (prefers-reduced-motion: reduce) {
