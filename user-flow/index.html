@@ -7,7 +7,7 @@
   <link rel="icon" href="../favicon.ico?v=240" sizes="any" />
   <title>User Flow — компонентная система</title>
   <link rel="stylesheet" href="../styles.css" />
-  <link rel="stylesheet" href="./user-flow.css?v=8" />
+  <link rel="stylesheet" href="./user-flow.css?v=9" />
   <style>
     :root {
       color-scheme: light;
@@ -278,7 +278,7 @@
     <section class="docs__section">
       <h2>FlowPair: два контейнера в одной горизонтали</h2>
       <p>Композиция <code>.uf-flow-pair</code> размещает два самостоятельных FlowContainer одинаковой ширины и высоты. Gap между контейнерами — <code>8px</code> (<code>--uf-pair-gap</code>), padding каждого серого контейнера со всех сторон — <code>32px</code> (<code>--uf-pair-container-padding</code>), высота обоих равна содержимому самого высокого, фон и скругление наследуются от базового <code>.uf-flow</code>. В теле кейса пара занимает полную ширину, предусмотренную для визуальных материалов.</p>
-      <p>Группа дескриптора центрируется по горизонтали: иконка статуса слева, текст P1 цветом <code>#000000</code> справа, gap <code>8px</code> (<code>--uf-status-icon-gap</code>), выравнивание по вертикальному центру. Gap между группой дескриптора и User Flow — <code>32px</code> (<code>--uf-pair-descriptor-gap</code>). Горизонтальный User Flow центрируется по горизонтали внутри контейнера; белые плашки и коннекторы сохраняют базовые свойства, без уменьшения типографики и внутренних отступов.</p>
+      <p>Группа дескриптора центрируется по горизонтали: иконка статуса слева, текст P1 цветом <code>#000000</code> справа, gap <code>8px</code> (<code>--uf-status-icon-gap</code>), выравнивание по вертикальному центру. Gap между группой дескриптора и User Flow — <code>24px</code> (<code>--uf-pair-descriptor-gap</code>). Горизонтальный User Flow центрируется по горизонтали внутри контейнера; column gap между белыми плашками — <code>40px</code> (<code>--uf-pair-flow-column-gap</code>). Белые плашки и коннекторы сохраняют базовые свойства, без уменьшения типографики и внутренних отступов.</p>
       <div class="docs__example">
         <div class="uf-flow-pair" data-uf-flow-pair>
           <figure class="uf-flow" data-uf-flow aria-label="Пример переноса заметок">
