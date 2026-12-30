@@ -10,7 +10,7 @@
   const SVG_NS = "http://www.w3.org/2000/svg";
   const FLOW_SELECTOR = "[data-uf-flow]";
   const instances = new WeakMap();
-  const ROUTES = new Set(["straight", "curved", "branch", "loop"]);
+  const ROUTES = new Set(["straight", "curved", "branch", "loop", "vertical"]);
   const SIDES = new Set(["left", "right", "top", "bottom"]);
 
   const round = (value) => Math.round(value * 1000) / 1000;
@@ -454,6 +454,17 @@
     };
   }
 
+  function routeVertical(fromRect, toRect) {
+    const overlapLeft = Math.max(fromRect.left, toRect.left);
+    const overlapRight = Math.min(fromRect.right, toRect.right);
+    const x = overlapRight >= overlapLeft
+      ? (overlapLeft + overlapRight) / 2
+      : (fromRect.cx + toRect.cx) / 2;
+    const start = { x, y: fromRect.bottom, nx: 0, ny: 1, side: "bottom" };
+    const end = { x, y: toRect.top, nx: 0, ny: -1, side: "top" };
+    return routeStraight(start, end);
+  }
+
   function routeLoop(connector, fromRect, toRect, stageBox, metrics) {
     const side = connector.side === "top" ? "top" : "bottom";
     const fromSide = connector.fromSide || side;
@@ -493,6 +504,10 @@
 
     if (connector.route === "loop") {
       return routeLoop(connector, fromRect, toRect, stageBox, metrics);
+    }
+
+    if (connector.route === "vertical") {
+      return routeVertical(fromRect, toRect);
     }
 
     const fromSide = connector.fromSide || "right";
@@ -709,9 +724,12 @@
     const order = new Map(spec.nodes.map((node, index) => [node.id, index]));
     const childrenByParent = new Map(spec.nodes.map((node) => [node.id, []]));
     const parentByChild = new Map();
+    const verticalEdges = spec.connectors.filter((connector) => (
+      connector.route === "vertical" && connector.from !== connector.to
+    ));
 
     spec.connectors.forEach((connector) => {
-      if (connector.route === "loop") return;
+      if (connector.route === "loop" || connector.route === "vertical") return;
       if (connector.from === connector.to) return;
       if (!childrenByParent.has(connector.from) || !childrenByParent.has(connector.to)) return;
       if (parentByChild.has(connector.to)) return;
@@ -738,54 +756,117 @@
     });
 
     const centers = new Map();
-    const place = (id, centerY, component) => {
-      if (centers.has(id)) return;
-      centers.set(id, centerY);
-      component.push(id);
 
-      const children = childrenByParent.get(id) || [];
-      if (!children.length) return;
+    if (verticalEdges.length) {
+      /* Vertical chains: nodes stack top-down in their column with the
+         mandatory sibling gap; cards stay left-aligned via the stage grid. */
+      const verticalChildren = new Map(spec.nodes.map((node) => [node.id, []]));
+      const verticalParent = new Map();
 
-      const totalHeight = children.reduce((sum, childId) => sum + metrics.get(childId).cardHeight, 0)
-        + siblingGap * (children.length - 1);
-      let cursor = centerY - totalHeight / 2;
-      children.forEach((childId) => {
-        const childHeight = metrics.get(childId).cardHeight;
-        place(childId, cursor + childHeight / 2, component);
-        cursor += childHeight + siblingGap;
+      verticalEdges.forEach((connector) => {
+        if (!verticalChildren.has(connector.from) || !verticalChildren.has(connector.to)) return;
+        if (verticalParent.has(connector.to)) return;
+        verticalParent.set(connector.to, connector.from);
+        verticalChildren.get(connector.from).push(connector.to);
       });
-    };
 
-    const componentBounds = (component) => {
-      let minTop = Infinity;
-      let maxBottom = -Infinity;
-      component.forEach((id) => {
-        const metric = metrics.get(id);
-        const cardTop = centers.get(id) - metric.cardHeight / 2;
-        const groupTop = cardTop - metric.extraTop;
-        minTop = Math.min(minTop, groupTop);
-        maxBottom = Math.max(maxBottom, groupTop + metric.groupHeight, cardTop + metric.cardHeight);
+      verticalChildren.forEach((children) => {
+        children.sort((a, b) => {
+          const rowDelta = nodeById.get(a).row - nodeById.get(b).row;
+          return rowDelta || order.get(a) - order.get(b);
+        });
       });
-      return { minTop, maxBottom };
-    };
 
-    let cursorTop = 0;
-    const roots = spec.nodes
-      .filter((node) => !parentByChild.has(node.id))
-      .sort((a, b) => (a.row - b.row) || (order.get(a.id) - order.get(b.id)));
+      const tops = new Map();
+      let cursorTop = 0;
 
-    const placeComponent = (id) => {
-      if (centers.has(id)) return;
-      const component = [];
-      place(id, 0, component);
-      const bounds = componentBounds(component);
-      const shift = cursorTop - bounds.minTop;
-      component.forEach((nodeId) => centers.set(nodeId, centers.get(nodeId) + shift));
-      cursorTop += (bounds.maxBottom - bounds.minTop) + siblingGap;
-    };
+      const placeVertical = (id, top, component) => {
+        if (tops.has(id)) return;
+        tops.set(id, top);
+        component.push(id);
+        let childTop = top + metrics.get(id).cardHeight + siblingGap;
+        (verticalChildren.get(id) || []).forEach((childId) => {
+          placeVertical(childId, childTop, component);
+          childTop = tops.get(childId) + metrics.get(childId).cardHeight + siblingGap;
+        });
+      };
 
-    roots.forEach((root) => placeComponent(root.id));
-    spec.nodes.forEach((node) => placeComponent(node.id));
+      const placeVerticalComponent = (id) => {
+        if (tops.has(id)) return;
+        const component = [];
+        placeVertical(id, cursorTop, component);
+        let minTop = Infinity;
+        let maxBottom = -Infinity;
+        component.forEach((nodeId) => {
+          const metric = metrics.get(nodeId);
+          const cardTop = tops.get(nodeId);
+          const groupTop = cardTop - metric.extraTop;
+          minTop = Math.min(minTop, groupTop);
+          maxBottom = Math.max(maxBottom, groupTop + metric.groupHeight, cardTop + metric.cardHeight);
+        });
+        const shift = cursorTop - minTop;
+        component.forEach((nodeId) => tops.set(nodeId, tops.get(nodeId) + shift));
+        cursorTop += (maxBottom - minTop) + siblingGap;
+      };
+
+      spec.nodes
+        .filter((node) => !verticalParent.has(node.id))
+        .sort((a, b) => (a.column - b.column) || (a.row - b.row) || (order.get(a.id) - order.get(b.id)))
+        .forEach((root) => placeVerticalComponent(root.id));
+      spec.nodes.forEach((node) => placeVerticalComponent(node.id));
+      spec.nodes.forEach((node) => {
+        centers.set(node.id, tops.get(node.id) + metrics.get(node.id).cardHeight / 2);
+      });
+    } else {
+      const place = (id, centerY, component) => {
+        if (centers.has(id)) return;
+        centers.set(id, centerY);
+        component.push(id);
+
+        const children = childrenByParent.get(id) || [];
+        if (!children.length) return;
+
+        const totalHeight = children.reduce((sum, childId) => sum + metrics.get(childId).cardHeight, 0)
+          + siblingGap * (children.length - 1);
+        let cursor = centerY - totalHeight / 2;
+        children.forEach((childId) => {
+          const childHeight = metrics.get(childId).cardHeight;
+          place(childId, cursor + childHeight / 2, component);
+          cursor += childHeight + siblingGap;
+        });
+      };
+
+      const componentBounds = (component) => {
+        let minTop = Infinity;
+        let maxBottom = -Infinity;
+        component.forEach((id) => {
+          const metric = metrics.get(id);
+          const cardTop = centers.get(id) - metric.cardHeight / 2;
+          const groupTop = cardTop - metric.extraTop;
+          minTop = Math.min(minTop, groupTop);
+          maxBottom = Math.max(maxBottom, groupTop + metric.groupHeight, cardTop + metric.cardHeight);
+        });
+        return { minTop, maxBottom };
+      };
+
+      let cursorTop = 0;
+      const roots = spec.nodes
+        .filter((node) => !parentByChild.has(node.id))
+        .sort((a, b) => (a.row - b.row) || (order.get(a.id) - order.get(b.id)));
+
+      const placeComponent = (id) => {
+        if (centers.has(id)) return;
+        const component = [];
+        place(id, 0, component);
+        const bounds = componentBounds(component);
+        const shift = cursorTop - bounds.minTop;
+        component.forEach((nodeId) => centers.set(nodeId, centers.get(nodeId) + shift));
+        cursorTop += (bounds.maxBottom - bounds.minTop) + siblingGap;
+      };
+
+      roots.forEach((root) => placeComponent(root.id));
+      spec.nodes.forEach((node) => placeComponent(node.id));
+    }
 
     let minTop = Infinity;
     let maxBottom = -Infinity;
