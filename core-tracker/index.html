@@ -709,6 +709,100 @@ body.core-page.core-tracker2-page .case-body .core-tracker-task-gallery .echo-de
                 <p class="case-lead x5-copy">Отправной точкой для выбора решения стал сценарий работы со связанными задачами.</p>
               </div>
               <div class="case-block">
+                <h3 class="case-subsection-heading">To-Be</h3>
+                <p class="case-lead x5-copy">В основу решения заложил уже изученную последовательность действий бизнес-ассистента, предусмотрев создание заметок непосредственно на этапе заполнения задач.</p>
+              </div>
+              <div class="case-block case-block--visual">
+                <div class="case-media image-frame">
+                  <div class="image-frame__item clicks-diagram__item">
+                    <figure class="uf-flow notes-flow" data-uf-flow data-notes-flow="integration" aria-label="Сценарий интеграции заметок в задачи">
+                      <script type="application/json" data-uf-spec>
+                        {
+                          "nodes": [
+                            { "id": "open-detail", "label": "Открыть детальную страницу задачи", "row": 1, "column": 0 },
+                            { "id": "form-tree", "label": "Сформировать дерево задач", "row": 1, "column": 1 },
+                            { "id": "fill-fields", "label": "Заполнение полей задачи", "row": 0, "column": 2 },
+                            { "id": "fill-notes", "label": "Заполнение заметок", "row": 2, "column": 2 }
+                          ],
+                          "connectors": [
+                            { "id": "open-detail-form-tree", "from": "open-detail", "to": "form-tree", "route": "straight" },
+                            { "id": "form-tree-fill-fields", "from": "form-tree", "to": "fill-fields", "route": "branch" },
+                            { "id": "form-tree-fill-notes", "from": "form-tree", "to": "fill-notes", "route": "branch" }
+                          ]
+                        }
+                      </script>
+                    </figure>
+                  </div>
+                </div>
+              </div>
+              <div class="case-block">
+                <p class="case-lead x5-copy">Решающим фактором при выборе отдельной боковой панели стал объём заметок.</p>
+                <p class="case-lead x5-copy">Средний объём заметки составлял около 1 листа А4. Поэтому редактор разместил на всю высоту drawer, сохранив задачу в поле зрения пользователя.</p>
+              </div>
+              <div class="case-block">
+                <h3 class="case-subsection-heading">Результат</h3>
+                <div class="case-outline-table-wrap x5-table-wrap">
+                  <table class="case-outline-table x5-table notes-result-table">
+                    <colgroup><col style="width:44%"><col style="width:28%"><col style="width:28%"></colgroup>
+                    <thead>
+                      <tr><th scope="col">Критерий</th><th scope="col">As-Is</th><th scope="col">To-Be</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr><td>Переходы между приложениями</td><td>Необходимы</td><td><span class="notes-result-value"><span class="notes-result-mark" aria-hidden="true">✓</span><span>Исключены</span></span></td></tr>
+                      <tr><td>Ручной перенос данных</td><td>Необходим</td><td><span class="notes-result-value"><span class="notes-result-mark" aria-hidden="true">✓</span><span>Исключён</span></span></td></tr>
+                      <tr><td>Использование внешнего сервиса</td><td>Необходимо</td><td><span class="notes-result-value"><span class="notes-result-mark" aria-hidden="true">✓</span><span>Исключено</span></span></td></tr>
+                      <tr><td>Форматирование содержимого</td><td>Недоступно</td><td><span class="notes-result-value"><span class="notes-result-mark" aria-hidden="true">✓</span><span>Доступно</span></span></td></tr>
+                      <tr><td>Рабочее пространство для объёмных заметок</td><td>Ограничено полем ввода</td><td><span class="notes-result-value"><span class="notes-result-mark" aria-hidden="true">✓</span><span>Отдельная панель</span></span></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="case-section" id="notes-module" data-case-section="">
+            <div class="content-group">
+              <div class="case-block case-block--section-start semantic-block--headed">
+                <div class="case-section__header">
+                  <h2 class="case-heading">Создание самостоятельного модуля заметок</h2>
+                </div>
+              </div>
+              <div class="case-block">
+                <h3 class="case-subsection-heading">JTBD</h3>
+                <p class="case-lead x5-copy">Определил потребности при самостоятельной работе с заметками:</p>
+                <div class="case-outline-table-wrap x5-table-wrap">
+                  <table class="case-outline-table x5-table">
+                    <colgroup><col style="width:32%"><col style="width:68%"></colgroup>
+                    <thead>
+                      <tr><th scope="col">Контекст</th><th scope="col">Job to be Done</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr><td>Фиксация информации</td><td>Быстро сохранять мысли, идеи и данные без привязки к задачам.</td></tr>
+                      <tr><td>Организация и поиск информации</td><td>Систематизировать накопленные заметки по темам.</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <div class="case-block">
+                <p class="case-lead x5-copy">На основе выявленных потребностей определил состав навигации:</p>
+                <div class="case-outline-table-wrap x5-table-wrap">
+                  <table class="case-outline-table x5-table">
+                    <colgroup><col style="width:72%"><col style="width:28%"></colgroup>
+                    <thead>
+                      <tr><th scope="col">Job to be Done</th><th scope="col">Решение</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr><td>Объединять заметки по направлениям деятельности</td><td>Папки</td></tr>
+                      <tr><td>Группировать заметки по общим признакам независимо от их расположения</td><td>Теги</td></tr>
+                      <tr><td>Просматривать все доступные заметки</td><td>All</td></tr>
+                      <tr><td>Отделять собственные заметки от остальных</td><td>Mine</td></tr>
+                      <tr><td>Иметь быстрый доступ к приоритетным заметкам</td><td>Pinned</td></tr>
+                      <tr><td>Восстанавливать случайно удалённые заметки</td><td>Deleted</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <div class="case-block">
                 <h3 class="case-subsection-heading">Миграция данных</h3>
                 <p class="case-lead x5-copy">Рассмотрел 2 варианта перехода на новый модуль: с переносом заметок из Apple Notes и без переноса.</p>
               </div>
@@ -757,34 +851,8 @@ body.core-page.core-tracker2-page .case-body .core-tracker-task-gallery .echo-de
               </div>
               <div class="case-block">
                 <h3 class="case-subsection-heading">To-Be</h3>
-                <p class="case-lead x5-copy">В основу решения заложил уже изученную последовательность действий бизнес-ассистента, предусмотрев создание заметок непосредственно на этапе заполнения задач.</p>
-              </div>
-              <div class="case-block case-block--visual">
-                <div class="case-media image-frame">
-                  <div class="image-frame__item clicks-diagram__item">
-                    <figure class="uf-flow notes-flow" data-uf-flow data-notes-flow="integration" aria-label="Сценарий интеграции заметок в задачи">
-                      <script type="application/json" data-uf-spec>
-                        {
-                          "nodes": [
-                            { "id": "open-detail", "label": "Открыть детальную страницу задачи", "row": 1, "column": 0 },
-                            { "id": "form-tree", "label": "Сформировать дерево задач", "row": 1, "column": 1 },
-                            { "id": "fill-fields", "label": "Заполнение полей задачи", "row": 0, "column": 2 },
-                            { "id": "fill-notes", "label": "Заполнение заметок", "row": 2, "column": 2 }
-                          ],
-                          "connectors": [
-                            { "id": "open-detail-form-tree", "from": "open-detail", "to": "form-tree", "route": "straight" },
-                            { "id": "form-tree-fill-fields", "from": "form-tree", "to": "fill-fields", "route": "branch" },
-                            { "id": "form-tree-fill-notes", "from": "form-tree", "to": "fill-notes", "route": "branch" }
-                          ]
-                        }
-                      </script>
-                    </figure>
-                  </div>
-                </div>
-              </div>
-              <div class="case-block">
-                <p class="case-lead x5-copy">Решающим фактором при выборе отдельной боковой панели стал объём заметок.</p>
-                <p class="case-lead x5-copy">Средний объём заметки составлял около 1 листа А4. Поэтому редактор разместил на всю высоту drawer, сохранив задачу в поле зрения пользователя.</p>
+                <p class="case-lead x5-copy">Спроектировал единый модуль для работы с заметками.</p>
+                <p class="case-lead x5-copy">Заложил 3-колоночную сетку, объединив навигацию, поиск и редактирование заметок в одном рабочем пространстве без лишних переходов.</p>
               </div>
               <div class="case-block">
                 <h3 class="case-subsection-heading">Результат</h3>
@@ -795,11 +863,11 @@ body.core-page.core-tracker2-page .case-body .core-tracker-task-gallery .echo-de
                       <tr><th scope="col">Критерий</th><th scope="col">As-Is</th><th scope="col">To-Be</th></tr>
                     </thead>
                     <tbody>
-                      <tr><td>Переходы между приложениями</td><td>Необходимы</td><td><span class="notes-result-value"><span class="notes-result-mark" aria-hidden="true">✓</span><span>Исключены</span></span></td></tr>
-                      <tr><td>Ручной перенос данных</td><td>Необходим</td><td><span class="notes-result-value"><span class="notes-result-mark" aria-hidden="true">✓</span><span>Исключён</span></span></td></tr>
                       <tr><td>Использование внешнего сервиса</td><td>Необходимо</td><td><span class="notes-result-value"><span class="notes-result-mark" aria-hidden="true">✓</span><span>Исключено</span></span></td></tr>
-                      <tr><td>Форматирование содержимого</td><td>Недоступно</td><td><span class="notes-result-value"><span class="notes-result-mark" aria-hidden="true">✓</span><span>Доступно</span></span></td></tr>
-                      <tr><td>Рабочее пространство для объёмных заметок</td><td>Ограничено полем ввода</td><td><span class="notes-result-value"><span class="notes-result-mark" aria-hidden="true">✓</span><span>Отдельная панель</span></span></td></tr>
+                      <tr><td>Организация заметок</td><td>Не отвечала потребностям клиента</td><td><span class="notes-result-value"><span class="notes-result-mark" aria-hidden="true">✓</span><span>Папки и теги</span></span></td></tr>
+                      <tr><td>Навигация по заметкам</td><td>Затруднена</td><td><span class="notes-result-value"><span class="notes-result-mark" aria-hidden="true">✓</span><span>Фильтрация по категориям</span></span></td></tr>
+                      <tr><td>Связь заметок с задачами</td><td>Отсутствует</td><td><span class="notes-result-value"><span class="notes-result-mark" aria-hidden="true">✓</span><span>Доступна</span></span></td></tr>
+                      <tr><td>Хранение конфиденциальных данных</td><td>Во внешнем сервисе</td><td><span class="notes-result-value"><span class="notes-result-mark" aria-hidden="true">✓</span><span>Внутри платформы</span></span></td></tr>
                     </tbody>
                   </table>
                 </div>
