@@ -31,34 +31,6 @@
   text-align: center;
 }
 
-/* Existing User Flow problem variant: red outline and red text. */
-.notes-case .notes-flow .uf-node[data-uf-node^="problem-"] {
-  color: #d72727;
-  box-shadow: inset 0 0 0 1px #d72727;
-}
-
-/* Space under the problem cards is part of the scheme composition so the
-   caption bounds are included in the User Flow runtime height calculation. */
-.notes-case [data-notes-flow="architecture"] .uf-flow__stage {
-  padding-bottom: var(--notes-caption-space, calc(var(--uf-label-gap, 8px) + 1.4em));
-}
-
-.notes-case .notes-node-caption {
-  position: absolute;
-  z-index: 3;
-  display: block;
-  margin: 0;
-  padding: 0;
-  color: var(--visual-secondary-text-color, #717171);
-  font-family: var(--uf-font-family);
-  font-size: var(--uf-font-size);
-  font-weight: var(--uf-font-weight);
-  line-height: var(--uf-line-height);
-  letter-spacing: var(--uf-letter-spacing);
-  white-space: nowrap;
-  pointer-events: none;
-  text-align: left;
-}
 
 /* Priority table: the first column hugs its content, the remaining space is
    split between direction and rationale columns. */

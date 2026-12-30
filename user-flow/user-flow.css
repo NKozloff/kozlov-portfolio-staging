@@ -31,6 +31,12 @@
   --uf-node-icon-size: 20px;
   --uf-node-icon-gap: 8px;
 
+  /* FlowNode — Error state */
+  --uf-node-error-border-width: 2px;
+  --uf-node-error-border-color: #FF5A5A;
+  --uf-node-error-text-color: #E93232;
+  --uf-node-error-gap: 20px;
+
   /* FlowConnector / FlowPort */
   --uf-connector-primary-color: #2d2d2d;
   --uf-connector-secondary-color: #b4b4b4;
@@ -147,6 +153,41 @@
 
 .uf-node__label-secondary {
   color: var(--visual-secondary-text-color, #717171);
+}
+
+/* FlowNode — Error state.
+   The card and its error description form one horizontal group:
+   the card keeps base geometry/typography/colors, the description
+   sits 20px to the right, vertically centered, in error red. */
+.uf-node-group {
+  display: flex;
+  align-items: center;
+  gap: var(--uf-node-error-gap, 20px);
+  grid-row: var(--uf-node-row);
+  grid-column: var(--uf-node-column);
+  width: max-content;
+}
+
+.uf-node-group .uf-node {
+  grid-row: auto;
+  grid-column: auto;
+}
+
+.uf-node[data-state="error"] {
+  background: var(--uf-node-bg);
+  color: var(--uf-node-color);
+  box-shadow: inset 0 0 0 var(--uf-node-error-border-width, 2px) var(--uf-node-error-border-color, #FF5A5A);
+}
+
+.uf-node-error {
+  display: block;
+  color: var(--uf-node-error-text-color, #E93232);
+  font-family: var(--uf-font-family);
+  font-size: var(--uf-font-size);
+  font-weight: var(--uf-font-weight);
+  line-height: var(--uf-line-height);
+  letter-spacing: var(--uf-letter-spacing);
+  white-space: nowrap;
 }
 
 /* ------------------------------------------------------------
