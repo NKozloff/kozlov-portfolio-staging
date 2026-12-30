@@ -90,6 +90,8 @@
   --case-gap-label: var(--case-space-24);
   --case-gap-block: var(--case-space-32);
   --case-gap-heading: var(--case-space-48);
+  /* Gap from preceding content to a subsection heading (H3). */
+  --case-gap-subsection-heading: var(--case-space-48);
   --case-gap-section: var(--case-space-120);
   --case-padding-body: var(--case-space-120);
 
@@ -4655,6 +4657,15 @@ body.core-page--condensed:not(.case-page) > .core-intro {
   p, ul, ol, li, figure, blockquote
 ) {
   margin-block: 0 !important;
+}
+
+/* Subsection headings (H3) are separated from preceding content by the
+   dedicated 48px semantic token. The content group already contributes
+   --case-gap-block (32px) between its children, so this rule adds only the
+   difference (48 - 32 = 16px), producing an exact 48px gap without summing
+   two full gaps. --case-gap-block itself remains 32px. */
+.core-page .case-body .content-group > .case-block:not(:first-child):has(> .case-subsection-heading:first-child) {
+  margin-top: calc(var(--case-gap-subsection-heading) - var(--case-gap-block)) !important;
 }
 
 /* v427 — unified light anchor navigation, promoted from the CORE Tracker case.
