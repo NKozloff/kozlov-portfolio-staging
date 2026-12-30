@@ -74,10 +74,11 @@
   --image-frame-caption-gap: var(--case-space-24);
 
   /* Case vertical rhythm — single source of truth.
-     Base scale: 4 / 16 / 24 / 32 / 48 / 56 / 120.
+     Base scale: 4 / 8 / 16 / 24 / 32 / 48 / 56 / 120.
      24 is the approved descriptor-to-heading gap and caption spacing,
      not a general content gap. */
   --case-space-4: 4px;
+  --case-space-8: 8px;
   --case-space-16: 16px;
   --case-space-24: 24px;
   --case-space-32: 32px;
@@ -851,6 +852,7 @@ a:focus-visible {
 .case-subsection-heading {
   max-width: 58rem;
   margin: 0;
+  padding-bottom: var(--case-space-8);
   color: var(--case-subsection-heading-color);
   font-family: var(--case-subsection-heading-font-family);
   font-size: var(--case-subsection-heading-font-size);
