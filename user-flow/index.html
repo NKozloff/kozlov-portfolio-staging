@@ -7,7 +7,7 @@
   <link rel="icon" href="../favicon.ico?v=240" sizes="any" />
   <title>User Flow — компонентная система</title>
   <link rel="stylesheet" href="../styles.css" />
-  <link rel="stylesheet" href="./user-flow.css?v=4" />
+  <link rel="stylesheet" href="./user-flow.css?v=5" />
   <style>
     :root {
       color-scheme: light;
@@ -123,6 +123,7 @@
       <code>FlowLabel</code>
       <code>--visual-secondary-text-color · #717171</code>
       <code>--uf-container-padding-block · 60px</code>
+      <code>FlowNode · Error</code>
     </div>
 
     <section class="docs__section">
@@ -251,8 +252,27 @@
         </figure>
       </div>
     </section>
+    <section class="docs__section">
+      <h2>Состояние Error во FlowNode</h2>
+      <p>Карточка Error: белый фон, обводка <code>2px</code> цветом <code>#FF5A5A</code>, скругление <code>16px</code>; текст и иконки внутри карточки остаются стандартными. Описание ошибки располагается справа от карточки через gap <code>20px</code>, выровнено по центру карточки, использует P1 и цвет <code>#E93232</code>. Карточка и описание образуют единую горизонтальную группу.</p>
+      <div class="docs__example">
+        <figure class="uf-flow" data-uf-flow aria-label="Пример состояния Error">
+          <script type="application/json" data-uf-spec class="docs__spec">
+          {
+            "nodes": [
+              { "id": "context", "label": "В контексте задачи", "row": 0, "column": 0 },
+              { "id": "target", "label": "Поле описания задачи", "row": 0, "column": 1, "state": "error", "error": "Неподходящий инструмент" }
+            ],
+            "connectors": [
+              { "id": "context-target", "from": "context", "to": "target", "route": "straight" }
+            ]
+          }
+          </script>
+        </figure>
+      </div>
+    </section>
   </main>
 
-  <script src="./user-flow.js?v=3" defer></script>
+  <script src="./user-flow.js?v=4" defer></script>
 </body>
 </html>

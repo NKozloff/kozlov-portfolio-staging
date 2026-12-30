@@ -82,7 +82,9 @@
         label: String(node.label ?? node.id),
         icon: typeof node.icon === "string" ? node.icon : "",
         row,
-        column
+        column,
+        state: node.state === "error" ? "error" : "",
+        error: typeof node.error === "string" ? node.error : ""
       };
     });
 
@@ -170,8 +172,6 @@
       const nodeElement = document.createElement("div");
       nodeElement.className = "uf-node";
       nodeElement.dataset.ufNode = node.id;
-      nodeElement.style.setProperty("--uf-node-row", String(node.row + 1));
-      nodeElement.style.setProperty("--uf-node-column", String(node.column + 1));
 
       if (node.icon) {
         const iconElement = document.createElement("span");
@@ -194,7 +194,24 @@
       }
       nodeElement.appendChild(labelElement);
 
-      stage.appendChild(nodeElement);
+      const isError = node.state === "error";
+      const gridItem = isError ? document.createElement("div") : nodeElement;
+      gridItem.style.setProperty("--uf-node-row", String(node.row + 1));
+      gridItem.style.setProperty("--uf-node-column", String(node.column + 1));
+      if (isError) {
+        gridItem.className = "uf-node-group";
+        gridItem.dataset.ufNodeGroup = node.id;
+        nodeElement.dataset.state = "error";
+        gridItem.appendChild(nodeElement);
+        if (node.error) {
+          const errorElement = document.createElement("span");
+          errorElement.className = "uf-node-error";
+          errorElement.textContent = node.error;
+          gridItem.appendChild(errorElement);
+        }
+      }
+
+      stage.appendChild(gridItem);
       nodeElements.set(node.id, nodeElement);
     }
 
