@@ -89,7 +89,6 @@
     });
 
     const columns = Math.max(...nodes.map((node) => node.column)) + 1;
-    const rows = Math.max(...nodes.map((node) => node.row)) + 1;
 
     const usedConnectorIds = new Set();
     const connectors = [];
@@ -140,7 +139,6 @@
       ariaLabel: typeof raw.ariaLabel === "string" ? raw.ariaLabel : "",
       nodes,
       connectors,
-      rows,
       columns
     };
   }
@@ -165,9 +163,9 @@
     const stage = document.createElement("div");
     stage.className = "uf-flow__stage";
     stage.style.setProperty("--uf-flow-columns", String(spec.columns));
-    stage.style.setProperty("--uf-flow-rows", String(spec.rows));
 
     const nodeElements = new Map();
+    const nodeItems = new Map();
     for (const node of spec.nodes) {
       const nodeElement = document.createElement("div");
       nodeElement.className = "uf-node";
@@ -196,7 +194,6 @@
 
       const isError = node.state === "error";
       const gridItem = isError ? document.createElement("div") : nodeElement;
-      gridItem.style.setProperty("--uf-node-row", String(node.row + 1));
       gridItem.style.setProperty("--uf-node-column", String(node.column + 1));
       if (isError) {
         gridItem.className = "uf-node-group";
@@ -213,6 +210,7 @@
 
       stage.appendChild(gridItem);
       nodeElements.set(node.id, nodeElement);
+      nodeItems.set(node.id, { card: nodeElement, gridItem });
     }
 
     const svg = createSvg("svg", {
@@ -239,6 +237,7 @@
     instance.stage = stage;
     instance.svg = svg;
     instance.nodeElements = nodeElements;
+    instance.nodeItems = nodeItems;
     instance.labelElements = labelElements;
 
     if ("ResizeObserver" in window) {
@@ -693,6 +692,122 @@
   }
 
   /* ------------------------------------------------------------
+     Vertical composition
+     Sibling nodes (non-loop children of one parent) are left-aligned
+     in their shared column and separated by the mandatory vertical
+     gap measured between card bounds. The parent is vertically
+     centered against the full sibling group. Single-child chains
+     inherit the same center line. Loop connectors are feedback edges
+     and do not participate in parent/child composition.
+     ------------------------------------------------------------ */
+  function applyVerticalLayout(instance, styles) {
+    const { spec, stage, nodeItems } = instance;
+    if (!stage || !nodeItems) return;
+
+    const siblingGap = readToken(styles, "--uf-sibling-gap", 32);
+    const nodeById = new Map(spec.nodes.map((node) => [node.id, node]));
+    const order = new Map(spec.nodes.map((node, index) => [node.id, index]));
+    const childrenByParent = new Map(spec.nodes.map((node) => [node.id, []]));
+    const parentByChild = new Map();
+
+    spec.connectors.forEach((connector) => {
+      if (connector.route === "loop") return;
+      if (connector.from === connector.to) return;
+      if (!childrenByParent.has(connector.from) || !childrenByParent.has(connector.to)) return;
+      if (parentByChild.has(connector.to)) return;
+      parentByChild.set(connector.to, connector.from);
+      childrenByParent.get(connector.from).push(connector.to);
+    });
+
+    childrenByParent.forEach((children) => {
+      children.sort((a, b) => {
+        const rowDelta = nodeById.get(a).row - nodeById.get(b).row;
+        return rowDelta || order.get(a) - order.get(b);
+      });
+    });
+
+    const metrics = new Map();
+    nodeItems.forEach((item, id) => {
+      const cardHeight = item.card.getBoundingClientRect().height;
+      const groupHeight = item.gridItem.getBoundingClientRect().height;
+      metrics.set(id, {
+        cardHeight,
+        groupHeight,
+        extraTop: Math.max(0, (groupHeight - cardHeight) / 2)
+      });
+    });
+
+    const centers = new Map();
+    const place = (id, centerY, component) => {
+      if (centers.has(id)) return;
+      centers.set(id, centerY);
+      component.push(id);
+
+      const children = childrenByParent.get(id) || [];
+      if (!children.length) return;
+
+      const totalHeight = children.reduce((sum, childId) => sum + metrics.get(childId).cardHeight, 0)
+        + siblingGap * (children.length - 1);
+      let cursor = centerY - totalHeight / 2;
+      children.forEach((childId) => {
+        const childHeight = metrics.get(childId).cardHeight;
+        place(childId, cursor + childHeight / 2, component);
+        cursor += childHeight + siblingGap;
+      });
+    };
+
+    const componentBounds = (component) => {
+      let minTop = Infinity;
+      let maxBottom = -Infinity;
+      component.forEach((id) => {
+        const metric = metrics.get(id);
+        const cardTop = centers.get(id) - metric.cardHeight / 2;
+        const groupTop = cardTop - metric.extraTop;
+        minTop = Math.min(minTop, groupTop);
+        maxBottom = Math.max(maxBottom, groupTop + metric.groupHeight, cardTop + metric.cardHeight);
+      });
+      return { minTop, maxBottom };
+    };
+
+    let cursorTop = 0;
+    const roots = spec.nodes
+      .filter((node) => !parentByChild.has(node.id))
+      .sort((a, b) => (a.row - b.row) || (order.get(a.id) - order.get(b.id)));
+
+    const placeComponent = (id) => {
+      if (centers.has(id)) return;
+      const component = [];
+      place(id, 0, component);
+      const bounds = componentBounds(component);
+      const shift = cursorTop - bounds.minTop;
+      component.forEach((nodeId) => centers.set(nodeId, centers.get(nodeId) + shift));
+      cursorTop += (bounds.maxBottom - bounds.minTop) + siblingGap;
+    };
+
+    roots.forEach((root) => placeComponent(root.id));
+    spec.nodes.forEach((node) => placeComponent(node.id));
+
+    let minTop = Infinity;
+    let maxBottom = -Infinity;
+    const positions = new Map();
+    spec.nodes.forEach((node) => {
+      const metric = metrics.get(node.id);
+      const cardTop = centers.get(node.id) - metric.cardHeight / 2;
+      const groupTop = cardTop - metric.extraTop;
+      positions.set(node.id, { cardTop, groupTop });
+      minTop = Math.min(minTop, groupTop);
+      maxBottom = Math.max(maxBottom, groupTop + metric.groupHeight, cardTop + metric.cardHeight);
+    });
+
+    spec.nodes.forEach((node) => {
+      const item = nodeItems.get(node.id);
+      const position = positions.get(node.id);
+      item.gridItem.style.setProperty("--uf-node-offset-y", `${round(position.groupTop - minTop)}px`);
+    });
+    stage.style.setProperty("--uf-layout-height", `${round(maxBottom - minTop)}px`);
+  }
+
+  /* ------------------------------------------------------------
      Render loop
      ------------------------------------------------------------ */
   function render(flow) {
@@ -700,10 +815,15 @@
     if (!instance || !instance.stage || !instance.svg) return;
 
     const stage = instance.stage;
+    const stageRectBefore = stage.getBoundingClientRect();
+    if (stageRectBefore.width < 1) return;
+
+    const styles = getComputedStyle(flow);
+    applyVerticalLayout(instance, styles);
+
     const stageRect = stage.getBoundingClientRect();
     if (stageRect.width < 1 || stageRect.height < 1) return;
 
-    const styles = getComputedStyle(flow);
     const metrics = {
       strokeWidth: readToken(styles, "--uf-connector-stroke-width", 2),
       portRadius: readToken(styles, "--uf-connector-port-radius", 4),

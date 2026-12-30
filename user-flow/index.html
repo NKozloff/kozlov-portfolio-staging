@@ -7,7 +7,7 @@
   <link rel="icon" href="../favicon.ico?v=240" sizes="any" />
   <title>User Flow — компонентная система</title>
   <link rel="stylesheet" href="../styles.css" />
-  <link rel="stylesheet" href="./user-flow.css?v=5" />
+  <link rel="stylesheet" href="./user-flow.css?v=6" />
   <style>
     :root {
       color-scheme: light;
@@ -123,6 +123,7 @@
       <code>FlowLabel</code>
       <code>--visual-secondary-text-color · #717171</code>
       <code>--uf-container-padding-block · 60px</code>
+      <code>--uf-sibling-gap · 32px</code>
       <code>FlowNode · Error</code>
     </div>
 
@@ -133,6 +134,7 @@
       <p>Горизонтальный отступ между иконкой и текстом внутри узла всегда составляет <code>8px</code> (токен <code>--uf-node-icon-gap</code>).</p>
       <p>Вторичный текст визуальных материалов — подписи коннекторов, легенды, пояснения и дополнительные строки узлов после первого переноса — использует общий токен <code>--visual-secondary-text-color: #717171</code>. Цвет линий, точек, стрелок, иконок, границ, фонов и основного текста не меняется.</p>
       <p>Обязательное правило вертикальных отступов: <code>padding-block: 60px</code> у контейнера схемы, высота контейнера hug content и включает все узлы, коннекторы, циклы и подписи; элементы схемы не заходят в область padding.</p>
+      <p>Обязательное правило ветвления: соседние дочерние карточки одного родителя (sibling nodes) выравниваются по левому краю, вертикальный gap между их границами — ровно <code>32px</code> (токен <code>--uf-sibling-gap</code>), родитель центрируется по вертикали относительно всей группы. Фиксированные координаты и локальные отступы, нарушающие это правило, запрещены.</p>
       <div class="docs__example">
         <figure class="uf-flow" data-uf-flow aria-label="Пример прямого направленного потока">
           <script type="application/json" data-uf-spec class="docs__spec">
@@ -161,6 +163,7 @@
     <section class="docs__section">
       <h2>Разветвление</h2>
       <p>Два вторичных потока расходятся от одной плашки по ортогональным траекториям со скруглёнными углами.</p>
+      <p>Обязательный шаг между соседними дочерними карточками — <code>32px</code> по границам карточек, дочерние карточки выровнены по левому краю, родитель <code>Автопроверка</code> отцентрирован по вертикали относительно их группы. Это правило действует для всех последующих схем.</p>
       <div class="docs__example">
         <figure class="uf-flow" data-uf-flow aria-label="Пример разветвления">
           <script type="application/json" data-uf-spec class="docs__spec">
@@ -273,6 +276,6 @@
     </section>
   </main>
 
-  <script src="./user-flow.js?v=4" defer></script>
+  <script src="./user-flow.js?v=5" defer></script>
 </body>
 </html>

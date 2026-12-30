@@ -20,7 +20,9 @@
   --uf-container-padding-block: 60px;
   --uf-container-padding-inline: 32px;
   --uf-flow-column-gap: 72px;
-  --uf-flow-row-gap: 56px;
+  /* Mandatory sibling-node layout rule: vertical gap between adjacent
+     child cards of one parent, measured from card bounds. */
+  --uf-sibling-gap: 32px;
 
   /* FlowNode */
   --uf-node-bg: #ffffff;
@@ -89,13 +91,28 @@
   z-index: 1;
   display: grid;
   grid-template-columns: repeat(var(--uf-flow-columns, 1), max-content);
-  grid-template-rows: repeat(var(--uf-flow-rows, 1), var(--uf-node-height));
+  grid-auto-rows: max-content;
   column-gap: var(--uf-flow-column-gap);
-  row-gap: var(--uf-flow-row-gap);
-  align-items: center;
-  justify-items: center;
+  align-content: start;
+  align-items: start;
+  justify-content: start;
+  justify-items: start;
   width: max-content;
+  height: var(--uf-layout-height, auto);
   margin: var(--uf-flow-extend-top, 0px) 0 var(--uf-flow-extend-bottom, 0px);
+}
+
+/* Vertical composition is calculated by the runtime from parent/child
+   relations: sibling cards are left-aligned, separated by the mandatory
+   32px --uf-sibling-gap, and the parent is centered against their group. */
+.uf-flow__stage > .uf-node,
+.uf-flow__stage > .uf-node-group {
+  grid-row: 1;
+  grid-column: var(--uf-node-column);
+  align-self: start;
+  justify-self: start;
+  position: relative;
+  top: var(--uf-node-offset-y, 0px);
 }
 
 .uf-flow__edges {
@@ -114,8 +131,6 @@
    ------------------------------------------------------------ */
 .uf-node {
   display: inline-flex;
-  grid-row: var(--uf-node-row);
-  grid-column: var(--uf-node-column);
   align-items: center;
   justify-content: center;
   gap: var(--uf-node-icon-gap);
@@ -163,14 +178,7 @@
   display: flex;
   align-items: center;
   gap: var(--uf-node-error-gap, 20px);
-  grid-row: var(--uf-node-row);
-  grid-column: var(--uf-node-column);
   width: max-content;
-}
-
-.uf-node-group .uf-node {
-  grid-row: auto;
-  grid-column: auto;
 }
 
 .uf-node[data-state="error"] {
